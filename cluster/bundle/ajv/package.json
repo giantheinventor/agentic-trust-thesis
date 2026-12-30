@@ -1,0 +1,7 @@
+{
+  "name": "ajv-for-the-protocol-plugin",
+  "private": true,
+  "type": "module",
+  "dependencies": { "ajv": "8.20.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

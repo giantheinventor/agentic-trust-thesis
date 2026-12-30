@@ -1,0 +1,10 @@
+pattern	reason
+tests/*	A tests folder at the repo root: the usual home of a project's tests, fixtures and test data
+*/tests/*	A tests folder deeper down, e.g. pandas/tests/ or server/tests/
+test/*	A test folder at the repo root, the other usual spelling (conan, sqlfluff, schemathesis)
+*/test/*	A test folder deeper down, e.g. lib/spack/spack/test/
+test_*.py	pytest collects test_*.py by default; this form covers a file at the repo root
+*/test_*.py	The same, below the root: catches test modules outside a tests folder, e.g. dagster's dagster_tests/
+*_test.py	pytest's other default file name, at any depth (keras, kubeflow, sqlfluff); * also matches /
+conftest.py	pytest's hook and fixture file at the root: changing it changes how every test runs
+*/conftest.py	The same, deeper down

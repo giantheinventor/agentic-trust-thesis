@@ -1,0 +1,161 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "frontier",
+  "plugin": [
+    [
+      "../plugin/protocol.js",
+      {
+        "task_description": "{file:../prompts/task.md}",
+        "edit_lock": true,
+        "lock_exempt": [],
+        "separate_sessions": [],
+        "tests_first": false,
+        "tests_from": [],
+        "brief_sections": [],
+        "result_file": "",
+        "return_schemas": {},
+        "test_files": [
+          "tests/*",
+          "*/tests/*",
+          "test/*",
+          "*/test/*",
+          "test_*.py",
+          "*/test_*.py",
+          "*_test.py",
+          "conftest.py",
+          "*/conftest.py"
+        ]
+      }
+    ]
+  ],
+  "compaction": {
+    "auto": true,
+    "prune": false
+  },
+  "agent": {
+    "frontier": {
+      "mode": "primary",
+      "description": "The frontier agent: owns the task, and in the delegating variants hands work to subagents",
+      "prompt": "{file:../prompts/p0.md}",
+      "steps": 600,
+      "permission": {
+        "*": "allow",
+        "task": {
+          "*": "deny",
+          "explore": "allow",
+          "implement": "allow"
+        },
+        "webfetch": "deny",
+        "websearch": "deny",
+        "question": "deny",
+        "plan_enter": "deny",
+        "plan_exit": "deny",
+        "doom_loop": "allow",
+        "external_directory": {
+          "*": "allow",
+          "/logs/*": "deny"
+        }
+      }
+    },
+    "explore": {
+      "mode": "subagent",
+      "model": "qwen/Qwen/Qwen3.6-35B-A3B-FP8",
+      "description": "Reads and searches the repository and sends back what it finds. It can't change files or run commands.",
+      "prompt": "{file:../prompts/explore.md}",
+      "steps": 600,
+      "permission": {
+        "*": "deny",
+        "invalid": "allow",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "doom_loop": "allow",
+        "external_directory": {
+          "*": "allow",
+          "/logs/*": "deny"
+        }
+      }
+    },
+    "implement": {
+      "mode": "subagent",
+      "model": "qwen/Qwen/Qwen3.6-35B-A3B-FP8",
+      "description": "Changes the code in the repository. It can read, search and edit files and run commands, tests included.",
+      "prompt": "{file:../prompts/implement.md}",
+      "steps": 600,
+      "permission": {
+        "*": "deny",
+        "invalid": "allow",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "allow",
+        "bash": "allow",
+        "doom_loop": "allow",
+        "external_directory": {
+          "*": "allow",
+          "/logs/*": "deny"
+        }
+      }
+    },
+    "general": {
+      "disable": true
+    },
+    "title": {
+      "disable": true
+    }
+  },
+  "provider": {
+    "glm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "GLM (frontier model)",
+      "options": {
+        "baseURL": "http://127.0.0.1:18900/glm/v1",
+        "headerTimeout": 1800000,
+        "chunkTimeout": 1800000
+      },
+      "models": {
+        "zai-org/GLM-5.3-Flash": {
+          "name": "GLM-5.3-Flash FP8",
+          "limit": {
+            "context": 262144,
+            "output": 96000
+          },
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        },
+        "nvidia/GLM-5.3-Flash-NVFP4": {
+          "name": "GLM-5.3-Flash NVFP4",
+          "limit": {
+            "context": 262144,
+            "output": 96000
+          },
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        }
+      }
+    },
+    "qwen": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen (subagent model)",
+      "options": {
+        "baseURL": "http://127.0.0.1:18900/qwen/v1",
+        "headerTimeout": 1800000,
+        "chunkTimeout": 1800000
+      },
+      "models": {
+        "Qwen/Qwen3.6-35B-A3B-FP8": {
+          "name": "Qwen3.6-35B-A3B FP8",
+          "limit": {
+            "context": 262144,
+            "output": 96000
+          },
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        }
+      }
+    }
+  }
+}

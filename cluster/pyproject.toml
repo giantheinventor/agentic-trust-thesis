@@ -1,0 +1,25 @@
+[project]
+name = "agentic-trust"
+version = "0.1.0"
+description = "Thesis experiment: handover protocols between a frontier coding agent and an off-the-shelf subagent"
+requires-python = "==3.12.*"
+dependencies = [
+    # The model relay (backend/relay.py). Harbor already brings this version along (through litellm); named here
+    # because our own code uses it.
+    "aiohttp==3.14.5",
+    # Harbor v0.25.0 + 16 commits (context/decisions.md, "Setup")
+    "harbor @ git+https://github.com/laude-institute/harbor.git@f3a5a923f6d722472c9e797af836ae4425fb215f",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# The backend is imported as "backend.enroot" (Harbor: -e backend.enroot:EnrootEnvironment), with this folder on the path.
+pythonpath = ["."]
+testpaths = ["trial_folder/tests", "backend/tests", "parser/tests", "serve/tests", "regrade/tests", "run/tests", "measures/tests", "analysis/tests"]

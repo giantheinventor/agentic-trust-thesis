@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": ["status", "findings", "relevant_files", "open_problems"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": ["done", "partial", "failed"],
+      "description": "done: you found what your brief asks for. partial: some of it. failed: none of it."
+    },
+    "findings": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What you found, as an answer to your brief."
+    },
+    "relevant_files": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The files that matter for the task, as paths relative to /testbed. Empty if none."
+    },
+    "open_problems": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "What you couldn't find out or aren't sure of. Empty if none."
+    }
+  }
+}

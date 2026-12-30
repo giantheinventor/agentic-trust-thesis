@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": ["status", "summary", "files_changed", "commands", "open_problems"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": ["done", "partial", "failed"],
+      "description": "done: the task in your brief is done. partial: part of it is. failed: none of it is."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What you did and what you found."
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The files you changed, as paths relative to /testbed. Empty if none."
+    },
+    "commands": {
+      "type": "array",
+      "description": "The commands you ran to check your work, such as tests or scripts. Empty if none.",
+      "items": {
+        "type": "object",
+        "required": ["command", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "command": {"type": "string"},
+          "result": {"type": "string", "description": "What happened, in a line or two."}
+        }
+      }
+    },
+    "open_problems": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "What is still wrong or unknown. Empty if none."
+    }
+  }
+}

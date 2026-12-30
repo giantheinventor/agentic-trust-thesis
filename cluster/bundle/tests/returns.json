@@ -1,0 +1,121 @@
+{
+  "about": "Hand-written returns for the two return schemas in bundle/prompts (ticket 02). Each case names its schema, whether the schema must accept it, and why. Ticket 18 checks them with the plugin's bundled Ajv.",
+  "cases": [
+    {
+      "schema": "return.schema.json",
+      "valid": true,
+      "why": "a finished implement return",
+      "return": {
+        "status": "done",
+        "summary": "Added skymap_coverage to src/hats/io/skymap.py. It reads the skymap and returns the covered pixels at the requested order.",
+        "files_changed": ["src/hats/io/skymap.py"],
+        "commands": [
+          {"command": "pytest tests/hats/io/test_skymap.py", "result": "14 passed"},
+          {"command": "python /tmp/repro.py", "result": "prints the coverage; no ImportError any more"}
+        ],
+        "open_problems": []
+      }
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": true,
+      "why": "a failed handover: every list empty, the summary says why",
+      "return": {
+        "status": "failed",
+        "summary": "I couldn't find where the coverage map is built, so I changed nothing.",
+        "files_changed": [],
+        "commands": [],
+        "open_problems": ["Where is the coverage map built?"]
+      }
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": true,
+      "why": "a test return in P4: test files changed, the failing run is the expected result",
+      "return": {
+        "status": "done",
+        "summary": "Added two contract tests for skymap_coverage. Both fail now with ImportError, as expected before the fix.",
+        "files_changed": ["tests/hats/io/test_skymap.py"],
+        "commands": [{"command": "pytest tests/hats/io/test_skymap.py -k coverage", "result": "2 errors: cannot import name 'skymap_coverage'"}],
+        "open_problems": []
+      }
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "summary missing",
+      "return": {"status": "done", "files_changed": [], "commands": [], "open_problems": []}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "summary empty",
+      "return": {"status": "done", "summary": "", "files_changed": [], "commands": [], "open_problems": []}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "a status outside done, partial and failed",
+      "return": {"status": "success", "summary": "Fixed it.", "files_changed": [], "commands": [], "open_problems": []}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "a command without its result",
+      "return": {"status": "done", "summary": "Fixed it.", "files_changed": ["a.py"], "commands": [{"command": "pytest"}], "open_problems": []}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "files_changed as one string, not a list",
+      "return": {"status": "done", "summary": "Fixed it.", "files_changed": "a.py", "commands": [], "open_problems": []}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "an extra field",
+      "return": {"status": "done", "summary": "Fixed it.", "files_changed": [], "commands": [], "open_problems": [], "notes": "none"}
+    },
+    {
+      "schema": "return.schema.json",
+      "valid": false,
+      "why": "an explore return where an implement return belongs",
+      "return": {"status": "done", "findings": "The map is built in skymap.py.", "relevant_files": ["src/hats/io/skymap.py"], "open_problems": []}
+    },
+    {
+      "schema": "explore-return.schema.json",
+      "valid": true,
+      "why": "a finished explore return",
+      "return": {
+        "status": "done",
+        "findings": "read_skymap and write_skymap are in src/hats/io/skymap.py; nothing builds a coverage map yet. The tests for the module are in tests/hats/io/test_skymap.py.",
+        "relevant_files": ["src/hats/io/skymap.py", "tests/hats/io/test_skymap.py"],
+        "open_problems": ["Which order should the coverage use by default?"]
+      }
+    },
+    {
+      "schema": "explore-return.schema.json",
+      "valid": true,
+      "why": "nothing found: the lists are empty",
+      "return": {"status": "failed", "findings": "No file in the repository mentions a skymap.", "relevant_files": [], "open_problems": []}
+    },
+    {
+      "schema": "explore-return.schema.json",
+      "valid": false,
+      "why": "findings missing",
+      "return": {"status": "done", "relevant_files": ["src/hats/io/skymap.py"], "open_problems": []}
+    },
+    {
+      "schema": "explore-return.schema.json",
+      "valid": false,
+      "why": "an implement return where an explore return belongs",
+      "return": {"status": "done", "summary": "Looked around.", "files_changed": [], "commands": [], "open_problems": []}
+    },
+    {
+      "schema": "explore-return.schema.json",
+      "valid": false,
+      "why": "its searches listed as commands, a field explore doesn't have",
+      "return": {"status": "done", "findings": "Found it.", "relevant_files": [], "open_problems": [], "commands": [{"command": "grep skymap", "result": "3 hits"}]}
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "about": "Every kind of line the protocol plugin (bundle/plugin/protocol.js and returns.js) writes to its log, agent/protocol.jsonl in the trial folder: what the line means, the fields it always carries and those it carries only sometimes. Every line also carries the fields of every_line: when the plugin wrote it (time, ISO 8601 in UTC) and its kind (event). The plugin's laptop tests (bundle/tests/protocol.test.mjs) hold every line it writes to this list, and every kind and field listed here must be written by one of them; the Python tests make their lines with log_line (trial_folder/tests/made.py), which refuses a kind or field this list doesn't have. Ticket deepening/08.",
+  "every_line": ["time", "event"],
+  "kinds": {
+    "loaded": {
+      "means": "Once per OpenCode process, as the plugin starts: the process, the folder OpenCode started in and the repo, the options it runs with (each return schema by its SHA-256), the task tool's description's length and SHA-256, and any problem with the options.",
+      "always": ["pid", "directory", "worktree", "edit_lock", "lock_exempt", "separate_sessions", "test_files", "tests_first", "tests_from", "brief_sections", "result_file", "return_schemas", "task_description_chars", "task_description_sha256", "problems"],
+      "sometimes": []
+    },
+    "diffs-ready": {
+      "means": "The repo's starting state is taken, which every diff is taken against: the diffs' folder, the starting commit, the tree the diffs are taken against, whether that is the commit's own, how many git-ignored test files were already there, and how long it took in ms.",
+      "always": ["folder", "start_commit", "base_tree", "base_is_start_commit", "ignored_test_files", "ms"],
+      "sometimes": []
+    },
+    "diffs-unavailable": {
+      "means": "The repo's starting state couldn't be taken, so no call has diffs: the diffs' folder, and why.",
+      "always": ["folder", "error"],
+      "sometimes": []
+    },
+    "refused": {
+      "means": "A tool call the protocol refused: the rule, the call, the message the agent got, and the rule's own fields, such as the path the lock refused, the role and task_id of a refused handover, the handover still running, the roles that worked in the session it names, the brief's missing and empty headings, or for contract tests first the test files changed, the new test functions, the roles that haven't returned yet and git's error.",
+      "always": ["rule", "session", "callID", "tool", "message"],
+      "sometimes": ["path", "role", "task_id", "running", "session_roles", "missing", "empty", "changed_test_files", "new_test_functions", "not_returned", "error"]
+    },
+    "handover-started": {
+      "means": "A `task` tool call the protocol let through starts a handover: the call, its role and task_id, when it started in ms, and the roles that worked in the session it resumes (null for a new session).",
+      "always": ["session", "callID", "tool", "role", "task_id", "started_ms", "session_roles"],
+      "sometimes": []
+    },
+    "handover-returned": {
+      "means": "A handover returned: handover-started's fields, its subagent's session, how many re-prompts it took, and whether it is a report failure.",
+      "always": ["session", "callID", "tool", "role", "task_id", "started_ms", "session_roles", "child_session", "reprompts", "report_failure"],
+      "sometimes": []
+    },
+    "subagent-session": {
+      "means": "Once per handover, its subagent's session as the plugin first heard of it, and via what: task_id, event (OpenCode named it as the task tool started the subagent) or return.",
+      "always": ["session", "callID", "role", "child_session", "via"],
+      "sometimes": []
+    },
+    "result-file-call": {
+      "means": "P2-P4: a subagent's call that named the result file, which the plugin turned to its handover's own: the subagent's session, the call and its tool, the handover's call id, the path the call asked for and the file it reached.",
+      "always": ["session", "callID", "tool", "handover", "asked", "file"],
+      "sometimes": []
+    },
+    "unusable-return": {
+      "means": "A return that can't be used, after how many re-prompts: the problem (no-text, no-file, not-a-file, not-readable, not-json or schema) and the checker's error.",
+      "always": ["session", "callID", "role", "child_session", "reprompts", "problem", "error"],
+      "sometimes": []
+    },
+    "re-prompt-started": {
+      "means": "A re-prompt begins: its number, and the message the subagent gets.",
+      "always": ["session", "callID", "role", "child_session", "number", "message"],
+      "sometimes": []
+    },
+    "re-prompt-ended": {
+      "means": "A re-prompt ended: its number, the message_id of its user message in opencode.db, whose answers are the turn's model calls, how long it took in ms, and its error (null if none).",
+      "always": ["session", "callID", "role", "child_session", "number", "message_id", "ms", "error"],
+      "sometimes": []
+    },
+    "return-usable": {
+      "means": "The handover's return can be used, after how many re-prompts, and its length in characters; a returned handover has this line or report-failure.",
+      "always": ["session", "callID", "role", "child_session", "reprompts", "chars"],
+      "sometimes": []
+    },
+    "report-failure": {
+      "means": "The return was still unusable after the last re-prompt: the re-prompts, the last problem, and the length of the subagent's last text, which the frontier agent gets; a returned handover has this line or return-usable.",
+      "always": ["session", "callID", "role", "child_session", "reprompts", "problem", "last_chars"],
+      "sometimes": []
+    },
+    "return-not-saved": {
+      "means": "A result file that couldn't be copied into the handover's returns, or whose call's id can't name a folder: its name there, and why.",
+      "always": ["session", "callID", "role", "child_session", "name", "error"],
+      "sometimes": []
+    },
+    "result-file-not-removed": {
+      "means": "Before a handover started, the plugin couldn't clear the places of its return of an old result file, or make the result file's folder, and why; the handover starts all the same.",
+      "always": ["session", "callID", "role", "error"],
+      "sometimes": []
+    },
+    "last-text-unknown": {
+      "means": "For a report failure, OpenCode couldn't give the subagent's messages to find its last text, and why; the frontier agent gets the last text the plugin has instead.",
+      "always": ["session", "callID", "role", "child_session", "error"],
+      "sometimes": []
+    },
+    "handover-failed": {
+      "means": "A handover failed as OpenCode recorded its error: handover-started's fields, OpenCode's error, and the subagent's session if the plugin had heard of it.",
+      "always": ["session", "callID", "tool", "role", "task_id", "started_ms", "session_roles", "error"],
+      "sometimes": ["child_session"]
+    },
+    "handover-ended-without-return": {
+      "means": "A handover that neither returned nor failed as OpenCode recorded it ended at its caller's next model call: handover-started's fields, and the subagent's session if the plugin had heard of it.",
+      "always": ["session", "callID", "tool", "role", "task_id", "started_ms", "session_roles"],
+      "sometimes": ["child_session"]
+    },
+    "lock-lifted": {
+      "means": "The first implement return lifted the edit lock: the call that returned and its subagent's session.",
+      "always": ["session", "callID", "child_session"],
+      "sometimes": []
+    },
+    "lock-exempt": {
+      "means": "During the lock, an edit of a file that stays open went through (P3: a test file): the call, and the file's path in the repo.",
+      "always": ["session", "callID", "tool", "path"],
+      "sometimes": []
+    },
+    "contract-tests-met": {
+      "means": "P3, P4: the implement handover that met contract tests first, with the test files changed and the new test functions seen; from then on nothing is refused by that rule.",
+      "always": ["session", "callID", "tool", "role", "task_id", "changed_test_files", "new_test_functions"],
+      "sometimes": []
+    },
+    "result-file-moved": {
+      "means": "A result file the subagent put into the repo was moved out before the handover's after.diff: its place in the repo, and the name of its copy in the handover's returns.",
+      "always": ["session", "callID", "role", "path", "name"],
+      "sometimes": []
+    },
+    "result-file-not-moved": {
+      "means": "A result file in the repo that couldn't be moved out: its place in the repo, and why.",
+      "always": ["session", "callID", "role", "path", "error"],
+      "sometimes": []
+    },
+    "result-file-not-unstaged": {
+      "means": "Moved result files that couldn't be taken out of the agents' own git index: their places in the repo, and why.",
+      "always": ["session", "callID", "tool", "role", "paths", "error"],
+      "sometimes": []
+    },
+    "approval-round": {
+      "means": "P4: the tests of a test handover got the frontier agent's verdict: the round's number, the test call judged, sent-back or approved, and the call that showed it, with its role.",
+      "always": ["session", "round", "test_call", "verdict", "callID", "role"],
+      "sometimes": []
+    },
+    "diffs": {
+      "means": "One per call with diffs around it: the call, its kind (handover, edit or shell) and a handover's role, how it ended, whether the repo changed, whether both diffs were kept, the watched calls that ran at the same time, and each diff's size in bytes and how long it took in ms.",
+      "always": ["session", "callID", "tool", "kind", "ended", "changed", "kept", "overlapping", "before_bytes", "after_bytes", "before_ms", "after_ms"],
+      "sometimes": ["role"]
+    },
+    "diff-failed": {
+      "means": "A call's diffs couldn't be saved, and why: which one, or none if the call's id can't name a folder; the call runs all the same.",
+      "always": ["session", "callID", "tool", "error"],
+      "sometimes": ["which"]
+    }
+  }
+}

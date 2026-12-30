@@ -1,0 +1,4 @@
+name	version	url	archive_sha256	member	sha256	install
+opencode	1.19.5	https://github.com/anomalyco/opencode/releases/download/v1.19.5/opencode-linux-x64-baseline.tar.gz	17c200fd4b2289954cc01552559f9b6d03ec157b2ddfb5eb54144f491656333d	opencode	7df4e4136301f16589b0f30bf91a61380fca5f8ef22dd36570f5ebe1d4ec802c	bin/opencode
+rg	15.1.0	https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz	1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599	ripgrep-15.1.0-x86_64-unknown-linux-musl/rg	ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2	bin/rg
+python	3.12.16+20261026	https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.12.16%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz	ce4f6d0a6cfdb3bed6e44c2f9affd85943c76a42e25ad3a259002f31d6fb8a20	python/bin/python3.12	23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5	python/
