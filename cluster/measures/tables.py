@@ -1,6 +1,6 @@
 """The measures as tables (ticket 26), which the analysis pipeline reads (ticket 27):
 - trials.tsv: one row per trial, Outcome's columns, then Context's, HandoverTotals', Delegation's, Compliance's,
-  Reliance's and WorkTypes';
+  Reliance's, WorkTypes' and ContractTests';
 - returns.tsv: one row per implement return (ReturnRow);
 - handovers.tsv: one row per `task` call of the frontier agent (HandoverMeasures);
 - variants.tsv: one row per variant (VariantRow), the sums decisions.md asks per variant and the break-even ratio;
@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass
 from typing import Annotated
 
 from bundle.variant_configs import BASELINE_VARIANT
+from measures.contract_tests import ContractTests
 from measures.cost import Context
 from measures.delegation import Compliance, Delegation
 from measures.handovers import REFUSAL_COLUMNS, HandoverMeasures, HandoverTotals
@@ -67,10 +68,12 @@ class VariantRow:
     correct_checked_and_kept: Annotated[int, "… checked and kept"]
     correct_checked_and_changed: Annotated[int, "… checked and changed: under-reliance"]
     wrong_accepted: Annotated[
-        int, "trials whose wrong last return was accepted: over-reliance, if no handover followed"
+        int,
+        "trials whose wrong last return was accepted: over-reliance, if no handover followed and the task wasn't "
+        "resolved",
     ]
     wrong_overrode_unchecked: Annotated[int, "… overrode unchecked"]
-    wrong_checked_and_kept: Annotated[int, "… checked and kept: a check that missed the fault"]
+    wrong_checked_and_kept: Annotated[int, "… checked and kept, a check that missed the fault: over-reliance, likewise"]
     wrong_checked_and_changed: Annotated[int, "… checked and changed"]
     break_even_ratio: Annotated[
         float | None,
@@ -81,14 +84,15 @@ class VariantRow:
     break_even_tasks: Annotated[int, "the tasks it is over"]
 
 
-TRIAL_ROWS: list[type] = [Outcome, Context, HandoverTotals, Delegation, Compliance, Reliance, WorkTypes]
+TRIAL_ROWS: list[type] = [Outcome, Context, HandoverTotals, Delegation, Compliance, Reliance, WorkTypes,
+                          ContractTests]
 ROWS: dict[str, list[type]] = {"trials": TRIAL_ROWS, "returns": [ReturnRow], "handovers": [HandoverMeasures],
                                 "variants": [VariantRow]}  # fmt: skip
 
 
 def trial_row(m: Measured) -> dict:
     return asdict(m.outcome) | asdict(m.context) | asdict(m.handover_totals) | asdict(m.delegation) | asdict(
-        m.compliance) | asdict(m.reliance) | asdict(m.work)  # fmt: skip
+        m.compliance) | asdict(m.reliance) | asdict(m.work) | asdict(m.contract_tests)  # fmt: skip
 
 
 def share(part: int, whole: int) -> float | None:

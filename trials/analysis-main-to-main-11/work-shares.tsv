@@ -1,0 +1,55 @@
+variant	work	column	tokens	share
+b	exploring	frontier_exploring_tokens	2610189.1528471527	0.760584414569329
+b	checking subagent work	frontier_checking_tokens	0.0	0.0
+b	fixed prompt	frontier_fixed_overhead_tokens	290013.85814185813	0.08450729337803448
+b	editing	frontier_editing_tokens	465116.51748251746	0.1355305510215953
+b	redoing subagent work	frontier_redo_tokens	0.0	0.0
+b	writing briefs	frontier_briefing_tokens	0.0	0.0
+b	reading returns	frontier_reading_returns_tokens	0.0	0.0
+b	contract tests	frontier_contract_tests_tokens	0.0	0.0
+b	other	frontier_other_tokens	66500.92807192807	0.01937774103104102
+p0	exploring	frontier_exploring_tokens	1098606.3926073925	0.4289549628497592
+p0	checking subagent work	frontier_checking_tokens	803642.6863136863	0.3137852837666515
+p0	fixed prompt	frontier_fixed_overhead_tokens	253126.93806193807	0.09883435691187994
+p0	editing	frontier_editing_tokens	137552.7932067932	0.05370800106111047
+p0	redoing subagent work	frontier_redo_tokens	103078.92007992008	0.040247548740849994
+p0	writing briefs	frontier_briefing_tokens	43160.37562437562	0.01685212961358761
+p0	reading returns	frontier_reading_returns_tokens	43746.24975024975	0.017080886350841352
+p0	contract tests	frontier_contract_tests_tokens	0.0	0.0
+p0	other	frontier_other_tokens	78208.57742257742	0.030536830705319956
+p1	exploring	frontier_exploring_tokens	1126750.815184815	0.4320716396030255
+p1	checking subagent work	frontier_checking_tokens	813033.016983017	0.31177124876685947
+p1	fixed prompt	frontier_fixed_overhead_tokens	255956.36763236762	0.09815079424780546
+p1	editing	frontier_editing_tokens	143961.18881118883	0.05520435046558941
+p1	redoing subagent work	frontier_redo_tokens	105239.8041958042	0.040355981231683505
+p1	writing briefs	frontier_briefing_tokens	41378.354645354644	0.01586722928863499
+p1	reading returns	frontier_reading_returns_tokens	41983.07492507493	0.016099119498288034
+p1	contract tests	frontier_contract_tests_tokens	0.0	0.0
+p1	other	frontier_other_tokens	79484.4015984016	0.03047963689811365
+p2	exploring	frontier_exploring_tokens	1119144.7392607392	0.4308475934023585
+p2	checking subagent work	frontier_checking_tokens	816555.6693306693	0.3143570555874326
+p2	fixed prompt	frontier_fixed_overhead_tokens	258569.2027972028	0.09954379880008196
+p2	editing	frontier_editing_tokens	124759.999000999	0.04803002099439594
+p2	redoing subagent work	frontier_redo_tokens	113733.83516483517	0.04378517581341483
+p2	writing briefs	frontier_briefing_tokens	41431.47752247752	0.015950262513367803
+p2	reading returns	frontier_reading_returns_tokens	41653.86413586413	0.01603587676309015
+p2	contract tests	frontier_contract_tests_tokens	0.0	0.0
+p2	other	frontier_other_tokens	81693.25874125875	0.031450216125858244
+p3	exploring	frontier_exploring_tokens	932506.8351648352	0.3350736490508027
+p3	checking subagent work	frontier_checking_tokens	767688.2027972027	0.27585008253482834
+p3	fixed prompt	frontier_fixed_overhead_tokens	285123.33866133867	0.1024521364477879
+p3	editing	frontier_editing_tokens	182605.5134865135	0.06561484960043859
+p3	redoing subagent work	frontier_redo_tokens	133760.7192807193	0.04806366089652103
+p3	writing briefs	frontier_briefing_tokens	47623.392607392605	0.01711230774873339
+p3	reading returns	frontier_reading_returns_tokens	44195.168831168834	0.015880458922382462
+p3	contract tests	frontier_contract_tests_tokens	317597.76723276725	0.11412103245147755
+p3	other	frontier_other_tokens	71889.72027972028	0.02583182234702802
+p4	exploring	frontier_exploring_tokens	945136.8901098901	0.3581637764209468
+p4	checking subagent work	frontier_checking_tokens	702358.6903096903	0.26616191110066645
+p4	fixed prompt	frontier_fixed_overhead_tokens	270140.1638361638	0.10237080179071645
+p4	editing	frontier_editing_tokens	124771.23376623377	0.04728260714616604
+p4	redoing subagent work	frontier_redo_tokens	110465.61438561439	0.041861429838392576
+p4	writing briefs	frontier_briefing_tokens	115965.60839160839	0.043945676728015456
+p4	reading returns	frontier_reading_returns_tokens	108528.80619380619	0.04112746786585715
+p4	contract tests	frontier_contract_tests_tokens	149303.1178821179	0.05657907239856404
+p4	other	frontier_other_tokens	112169.84815184816	0.04250725671067497

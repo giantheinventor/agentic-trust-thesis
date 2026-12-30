@@ -1,0 +1,55 @@
+check	comparison	measure	tasks	left_out	left_out_why	removed	estimate	low	high	p	p_holm	p_wilcoxon	p_wilcoxon_holm	noise
+interface: spec	P0 vs B	frontier_total	18	0		73	0.7996743357219455	0.7010769749152503	0.9012993436498827					
+interface: spec	P1 vs P0	frontier_total	18	0		73	0.914490041503972	0.8574697130761624	0.9816554554868722					
+interface: spec	P2 vs P0	frontier_total	18	0		73	0.9524973891709017	0.8508692684102928	1.0729666420748318					indistinguishable from run-to-run noise
+interface: spec	P3 vs P2	frontier_total	18	0		73	1.1086489983940346	1.0100995060091094	1.2114545385132867					
+interface: spec	P4 vs P3	frontier_total	18	0		73	0.9494741120296174	0.8630648587567474	1.0404961580088514					indistinguishable from run-to-run noise
+interface: spec	P1 vs P0	subagent_total	18	0		73	0.9899574432279911	0.8075174218778225	1.2217643752421432					indistinguishable from run-to-run noise
+interface: spec	P2 vs P0	subagent_total	18	0		73	1.911548464604228	1.5668224712957355	2.349199837595215					
+interface: spec	P3 vs P2	subagent_total	18	0		73	1.0056357183550113	0.8065158873779653	1.2530877483918663					indistinguishable from run-to-run noise
+interface: spec	P4 vs P3	subagent_total	18	0		73	2.0351941766201413	1.687270706140899	2.46885346597141					
+interface: criteria	P0 vs B	frontier_total	13	0		78	0.7452429305061732	0.653192335394512	0.8476728304885247					
+interface: criteria	P1 vs P0	frontier_total	13	0		78	0.9404783946847092	0.8520304744611118	1.0374536132284664					indistinguishable from run-to-run noise
+interface: criteria	P2 vs P0	frontier_total	13	0		78	0.9733304522830242	0.8701753967745608	1.0905819542150443					indistinguishable from run-to-run noise
+interface: criteria	P3 vs P2	frontier_total	13	0		78	0.985505356916929	0.8850763263685655	1.094185402071148					indistinguishable from run-to-run noise
+interface: criteria	P4 vs P3	frontier_total	13	0		78	1.0642984680120078	0.9622724093624412	1.1834913263549758					indistinguishable from run-to-run noise
+interface: criteria	P1 vs P0	subagent_total	13	0		78	0.9882908100262707	0.8675022729579654	1.160414776170439					indistinguishable from run-to-run noise
+interface: criteria	P2 vs P0	subagent_total	13	0		78	1.8912689159666958	1.5067931720326804	2.357576863148266					
+interface: criteria	P3 vs P2	subagent_total	13	0		78	1.0119173050307408	0.7755124115588836	1.3426800041285072					indistinguishable from run-to-run noise
+interface: criteria	P4 vs P3	subagent_total	13	0		78	2.247809617668464	1.7378981984552466	2.8866786969117753					
+interface: spec or criteria	P0 vs B	frontier_total	31	0		60	0.7763802640013077	0.7063780511055645	0.8486794702417577					
+interface: spec or criteria	P1 vs P0	frontier_total	31	0		60	0.925299788469724	0.8740994250958906	0.9804182096631922					
+interface: spec or criteria	P2 vs P0	frontier_total	31	0		60	0.9611789894394445	0.8863200332428756	1.0427118516115264					indistinguishable from run-to-run noise
+interface: spec or criteria	P3 vs P2	frontier_total	31	0		60	1.055237766171887	0.9785852403998214	1.1326687000259568					indistinguishable from run-to-run noise
+interface: spec or criteria	P4 vs P3	frontier_total	31	0		60	0.9960356214040501	0.9264060734642541	1.068777323783814					indistinguishable from run-to-run noise
+interface: spec or criteria	P1 vs P0	subagent_total	31	0		60	0.989258190620745	0.8649380274528039	1.1318373371817754					indistinguishable from run-to-run noise
+interface: spec or criteria	P2 vs P0	subagent_total	31	0		60	1.9030177968214939	1.6370396011909554	2.208850807189584					
+interface: spec or criteria	P3 vs P2	subagent_total	31	0		60	1.0082651707231656	0.8513307499360501	1.2033839652896678					indistinguishable from run-to-run noise
+interface: spec or criteria	P4 vs P3	subagent_total	31	0		60	2.12179075711263	1.821933725137849	2.48342091337806					
+interface: none	P0 vs B	frontier_total	60	0		31	0.7664749338358021	0.7189478281046617	0.8197818221156243					
+interface: none	P1 vs P0	frontier_total	60	0		31	1.0355699232929167	0.9774874284999654	1.1022177415154113					indistinguishable from run-to-run noise
+interface: none	P2 vs P0	frontier_total	60	0		31	0.9835360883333395	0.9247151183139337	1.0465343954352122					indistinguishable from run-to-run noise
+interface: none	P3 vs P2	frontier_total	60	0		31	1.1727699684488666	1.0945550054208695	1.2551050164086988					
+interface: none	P4 vs P3	frontier_total	60	0		31	0.9570688570749891	0.910155416591667	1.005447583569138					indistinguishable from run-to-run noise
+interface: none	P1 vs P0	subagent_total	60	0		31	1.124960157905205	0.9959941450040241	1.2801808461063229					indistinguishable from run-to-run noise
+interface: none	P2 vs P0	subagent_total	60	0		31	2.0267197874903777	1.794741747480027	2.311775152552308					
+interface: none	P3 vs P2	subagent_total	60	0		31	1.2470575628793186	1.06096969254952	1.4670830510941892					
+interface: none	P4 vs P3	subagent_total	60	0		31	2.1755837962805815	1.893403701921412	2.5014458826021246					
+created after Qwen's release (2026-04-15)	P0 vs B	frontier_total	28	0		63	0.7347819885657758	0.6681903989657059	0.809134494885627					
+created after Qwen's release (2026-04-15)	P1 vs P0	frontier_total	28	0		63	1.0068701166481397	0.9380118112205029	1.0861443338361854					indistinguishable from run-to-run noise
+created after Qwen's release (2026-04-15)	P2 vs P0	frontier_total	28	0		63	0.9282156385069508	0.8498055376230143	1.0128075158938337					indistinguishable from run-to-run noise
+created after Qwen's release (2026-04-15)	P3 vs P2	frontier_total	28	0		63	1.1249668390964573	1.0268550250028903	1.2300894102475632					
+created after Qwen's release (2026-04-15)	P4 vs P3	frontier_total	28	0		63	1.0164720609443811	0.9448648239593852	1.0879063679920362					indistinguishable from run-to-run noise
+created after Qwen's release (2026-04-15)	P1 vs P0	subagent_total	28	0		63	1.0894579142892031	0.937856354840687	1.266186906319165					indistinguishable from run-to-run noise
+created after Qwen's release (2026-04-15)	P2 vs P0	subagent_total	28	0		63	1.7885815680246382	1.5336656493555312	2.103227782452087					
+created after Qwen's release (2026-04-15)	P3 vs P2	subagent_total	28	0		63	1.1111960540787282	0.8796052561930493	1.4203347276300593					indistinguishable from run-to-run noise
+created after Qwen's release (2026-04-15)	P4 vs P3	subagent_total	28	0		63	2.0575007557218186	1.7034873693633963	2.4639055673429118					
+created before	P0 vs B	frontier_total	63	0		28	0.7859462248726948	0.7379024318147832	0.8395401600800472					
+created before	P1 vs P0	frontier_total	63	0		28	0.9920736061690072	0.9401626398261245	1.049011103623613					indistinguishable from run-to-run noise
+created before	P2 vs P0	frontier_total	63	0		28	0.9978160894357712	0.9415874091638685	1.0599112006596614					indistinguishable from run-to-run noise
+created before	P3 vs P2	frontier_total	63	0		28	1.134169763613822	1.0628945787355706	1.2128321971339775					
+created before	P4 vs P3	frontier_total	63	0		28	0.9502726876798323	0.9048131020531495	0.9983310865281344					
+created before	P1 vs P0	subagent_total	63	0		28	1.0711643506134843	0.9553189610862342	1.215719420509055					indistinguishable from run-to-run noise
+created before	P2 vs P0	subagent_total	63	0		28	2.0771219563160432	1.8578415482356891	2.3480955798280214					
+created before	P3 vs P2	subagent_total	63	0		28	1.182301036065857	1.0270935781256165	1.3652490037954708					
+created before	P4 vs P3	subagent_total	63	0		28	2.202911003209496	1.941664074021969	2.504852655575847					

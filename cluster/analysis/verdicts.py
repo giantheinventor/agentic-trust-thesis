@@ -8,7 +8,10 @@
 - **Contract validity** (prediction 5) is supported or contradicted only if both ends of its range agree.
 - A part whose two variants didn't both run is **not tested** (the plan: if P4 isn't run, prediction 5 and its tests
   are listed as not tested).
-- Every verdict on frontier context processed carries its comparison's quality label, and every part the noise label.
+- Every verdict on frontier context processed carries its comparison's quality label and the ratio per solved task,
+  since a variant can also use fewer tokens by failing sooner. Every part carries the noise label.
+- "About the same" can be supported while the test finds a difference: with several repetitions it also finds small
+  ones. The part then says "a real but small difference".
 - P1's manipulation check (does the instruction work at all?) gets "check passed" or "check failed", not a verdict:
   it is no finding.
 """
@@ -32,6 +35,7 @@ from analysis.compare import (
     ratio_row,
 )
 from analysis.load import Study
+from analysis.secondary import PER_RESOLVED, per_resolved_row
 from analysis.trust import ALL, ShareComparison, compare_share
 
 SUPPORTED, CONTRADICTED, INCONCLUSIVE, NOT_TESTED = "supported", "contradicted", "inconclusive", "not tested"
@@ -40,6 +44,7 @@ CHECK = {SUPPORTED: "check passed", CONTRADICTED: "check failed", INCONCLUSIVE: 
 BAND = (0.80, 1.25)
 TEST, INTERVAL, SAME, SHARE, RANGE = "test", "interval", "about the same", "share", "range"
 SETUP = "setup_tokens"
+SMALL = "a real but small difference"
 
 
 @dataclass
@@ -116,11 +121,19 @@ class PredictionRow:
                             f"for the manipulation check, {CHECK[SUPPORTED]} or {CHECK[CONTRADICTED]}"] = (
         NOT_TESTED)  # fmt: skip
     noise: Annotated[str, f"'{NOISE}': the result can't be told from no difference"] = ""
+    small: Annotated[str, f"'{SMALL}': 'about the same' is supported (within a ratio of 0.80 to 1.25), and the test "
+                          "still finds a difference (p_holm < 0.05)"] = ""  # fmt: skip
     quality: Annotated[str, "frontier context processed: the comparison's quality label (quality.tsv)"] = ""
+    per_solved: Annotated[float | None, "frontier context processed: the ratio per solved task (ratios.tsv). Near or "
+                                        "above 1 although the estimate is below it: the tokens saved came with fewer "
+                                        "solved tasks, or from small tasks"] = None  # fmt: skip
+    per_solved_low: Annotated[float | None, "its 95 % interval"] = None
+    per_solved_high: Annotated[float | None, "the interval's upper end"] = None
 
 
 def predictions(study: Study, tests: list[RatioRow] | None = None, quality: list[QualityRow] | None = None,
-                shares: list[ShareComparison] | None = None) -> list[PredictionRow]:  # fmt: skip
+                shares: list[ShareComparison] | None = None,
+                ratios: list[RatioRow] | None = None) -> list[PredictionRow]:  # fmt: skip
     tests = nine_tests(study) if tests is None else tests
     quality = quality_rows(study, tests) if quality is None else quality
     rows = []
@@ -133,13 +146,17 @@ def predictions(study: Study, tests: list[RatioRow] | None = None, quality: list
         if part.measure == FRONTIER:
             row.quality = next((q.label for q in quality if q.comparison == row.comparison and q.subset == ALL_TASKS),
                                "")  # fmt: skip
+            solved = per_resolved_row(study, part.pair) if ratios is None else next(
+                r for r in ratios if r.comparison == row.comparison and r.measure == PER_RESOLVED)  # fmt: skip
+            row.per_solved, row.per_solved_low, row.per_solved_high = solved.estimate, solved.low, solved.high
         if part.kind in (TEST, SAME):
             r = next(t for t in tests if t.comparison == row.comparison and t.measure == part.measure)
             row.estimate, row.low, row.high, row.p_holm, row.noise = r.estimate, r.low, r.high, r.p_holm, r.noise
+            significant = r.p_holm is not None and r.p_holm < 0.05
             if part.kind == SAME:
                 row.verdict = about_the_same(r.low, r.high)
+                row.small = SMALL if row.verdict == SUPPORTED and significant else ""
             else:
-                significant = r.p_holm is not None and r.p_holm < 0.05
                 row.verdict = direction(part.direction, r.estimate or 1.0, significant)
         elif part.kind == INTERVAL:
             r = ratio_row(study, part.pair, part.measure, test=False)

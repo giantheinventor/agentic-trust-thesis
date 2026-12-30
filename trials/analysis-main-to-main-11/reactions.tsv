@@ -1,0 +1,7 @@
+variant	trials	unlock_only	returns	kept_unchecked	correct_changed	edited	sent_back	median_lines_changed	median_lines	at_least_half	correct_changed_resolved	wrong_changed	wrong_changed_resolved	wrong_kept	wrong_kept_resolved
+p0	1001	7	1022	1	268	266	2	7.0	66.0	33	259	216	25	194	12
+p1	1001	1	1023	3	284	281	3	8	74	48	275	220	24	186	5
+p2	1001	4	1004	0	291	290	1	10.0	65.0	57	287	221	25	202	13
+p3	1001	1	1021	1	320	312	8	14.0	69.5	81	316	244	24	168	3
+p4	1001	1	1085	5	282	262	20	13.0	66.0	58	274	192	16	200	3
+all	5005	14	5155	10	1445	1411	34	10	68	277	1411	1093	114	950	36

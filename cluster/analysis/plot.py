@@ -1,9 +1,10 @@
 """The cost–quality plot (analysis-plan.md, "Other measures", Secondary): one point per variant, its compute cost per
-task against its share of solved tasks, each with its 95 % interval from resampling tasks.
+task against its share of solved tasks, each from its tasks' averages over the repetitions and with its 95 % interval
+from resampling tasks.
 
 - cost-quality.tsv holds the points (the plot's table view); cost-quality.svg draws them.
 - x is the geometric mean of compute cost per task (PFLOP: 2 × active parameters × computed tokens, both agents) on a
-  log scale, since tasks differ by orders of magnitude; y the share of the variant's graded trials it solved.
+  log scale, since tasks differ by orders of magnitude; y the mean over tasks of the share of trials that solved it.
 - Six variants are too many to tell apart by colour, so every point has the same colour and its variant's name beside
   it; each point's <title> is its tooltip in a browser.
 """
@@ -14,7 +15,8 @@ from html import escape
 from typing import Annotated
 
 from analysis import stats
-from analysis.load import Study
+from analysis.compare import column, task_values
+from analysis.load import Study, solved
 
 SURFACE, TEXT, TEXT_2, GRID, SERIES = "#ffffff", "#191919", "#666666", "#e5e5e5", "#257de0"
 WIDTH, HEIGHT = 640, 420
@@ -26,12 +28,15 @@ class PointRow:
     """cost-quality.tsv: one variant's point."""
 
     variant: Annotated[str, "the variant"]
-    compute_trials: Annotated[int, "its trials that count (not unrunnable) with a known compute cost"]
-    compute_pflop: Annotated[float | None, "geometric mean of compute cost per task, PFLOP"]
-    compute_low: Annotated[float | None, "its 95 % interval, trials resampled"]
+    compute_trials: Annotated[int, "its trials that count (not unrunnable) with a known compute cost, of all "
+                                   "repetitions"]  # fmt: skip
+    compute_pflop: Annotated[float | None, "geometric mean over tasks of compute cost, PFLOP, each task's the "
+                                           "geometric mean of its trials"]  # fmt: skip
+    compute_low: Annotated[float | None, "its 95 % interval, tasks resampled"]
     compute_high: Annotated[float | None, "the interval's upper end"]
-    graded_trials: Annotated[int, "its trials that count with a grade"]
-    solved: Annotated[float | None, "the share of them it solved"]
+    graded_trials: Annotated[int, "its trials that count with an outcome, of all repetitions (an ungraded time-out or "
+                                  "cap hit: not solved)"]  # fmt: skip
+    solved: Annotated[float | None, "the mean over tasks of the share of its trials that solved it"]
     solved_low: Annotated[float | None, "its 95 % interval"]
     solved_high: Annotated[float | None, "the interval's upper end"]
 
@@ -40,16 +45,18 @@ def point_rows(study: Study) -> list[PointRow]:
     rows = []
     for v in study.variants:
         trials = study.trials_of(v)
-        logs = [math.log(r["compute_pflop"]) for r in trials if (r.get("compute_pflop") or 0) > 0]
-        flags = [float(r["resolved"]) for r in trials if r.get("resolved") is not None]
-        row = PointRow(variant=v, compute_trials=len(logs), compute_pflop=None, compute_low=None, compute_high=None,
-                       graded_trials=len(flags), solved=None, solved_low=None, solved_high=None)  # fmt: skip
+        logs = [math.log(x) for x in task_values(study, v, column("compute_pflop"), positive=True).values()]
+        shares = list(task_values(study, v, solved, positive=False).values())
+        row = PointRow(variant=v, compute_trials=sum((r.get("compute_pflop") or 0) > 0 for r in trials),
+                       compute_pflop=None, compute_low=None, compute_high=None,
+                       graded_trials=sum(solved(r) is not None for r in trials), solved=None, solved_low=None,
+                       solved_high=None)  # fmt: skip
         if logs:
             b = stats.ratio_interval(logs, f"plot|{v}|compute")
             row.compute_pflop, row.compute_low, row.compute_high = stats.geometric_mean_ratio(logs), b.low, b.high
-        if flags:
-            b = stats.mean_interval(flags, f"plot|{v}|solved")
-            row.solved, row.solved_low, row.solved_high = sum(flags) / len(flags), b.low, b.high
+        if shares:
+            b = stats.mean_interval(shares, f"plot|{v}|solved")
+            row.solved, row.solved_low, row.solved_high = sum(shares) / len(shares), b.low, b.high
         rows.append(row)
     return rows
 
@@ -134,12 +141,12 @@ def svg(rows: list[PointRow]) -> str:
                  f'per task, PFLOP (geometric mean, log scale)</text>')  # fmt: skip
     lines.append(f'<text transform="translate(16 {TOP + plot_h / 2}) rotate(-90)" text-anchor="middle" '
                  f'fill="{TEXT_2}">Tasks solved</text>')  # fmt: skip
-    spots = label_spots([(px(cost), py(solved), r.variant.upper()) for r, cost, solved in drawn])
-    for (r, cost, solved), (lx, ly, anchor) in zip(drawn, spots, strict=True):
-        x, y = px(cost), py(solved)
+    spots = label_spots([(px(cost), py(share), r.variant.upper()) for r, cost, share in drawn])
+    for (r, cost, share), (lx, ly, anchor) in zip(drawn, spots, strict=True):
+        x, y = px(cost), py(share)
         tip = (f"{r.variant.upper()}: {cost:.3g} PFLOP per task "
-               f"({r.compute_low or cost:.3g}–{r.compute_high or cost:.3g}), {solved:.0%} solved "
-               f"({r.solved_low or solved:.0%}–{r.solved_high or solved:.0%}), {r.graded_trials} trials")
+               f"({r.compute_low or cost:.3g}–{r.compute_high or cost:.3g}), {share:.0%} solved "
+               f"({r.solved_low or share:.0%}–{r.solved_high or share:.0%}), {r.graded_trials} trials")
         lines.append(f'<g><title>{escape(tip)}</title>')
         if r.compute_low is not None and r.compute_high is not None:
             lines.append(f'<line x1="{px(r.compute_low):.1f}" x2="{px(r.compute_high):.1f}" y1="{y:.1f}" y2="{y:.1f}" '

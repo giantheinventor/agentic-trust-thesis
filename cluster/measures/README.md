@@ -74,9 +74,13 @@ Per trial (`Reliance`):
 - **The acceptance rate:** returns in the cell "accepted" over all returns that weren't cut off.
 - **The first correct return** is the first after which the hidden tests passed. **Under-reliance:** it wasn't kept. Left out (empty) if a time-out or cap hit came before any reaction to it: no frontier tool call in its part of the log, and no later `implement` handover.
 - **The cost after the first correct return:** the frontier context processed from its end to the trial's end, as the totals count it ("checked and kept" is no under-reliance; its cost is reported as this, `analysis-plan.md`).
-- **Over-reliance:** the last return was wrong, is in the cell "accepted", and no `implement` handover followed it. A later one, even one that failed, sent the work out again. Left out after a time-out or cap hit.
+- **The tokens after the last return** (`frontier_after_last_return`, ticket main-runs/03): the same, from the last return's end. With a wrong last return, it is what keeping or changing it took.
+- **Over-reliance:** the last return was wrong and kept, checked or not, no `implement` handover followed it, and the trial didn't resolve the task (your choice, 2026-12-13, `analysis-plan.md`'s dated note; until then only the cell "accepted" counted).
+  - A later `implement` handover, even one that failed, sent the work out again.
+  - Kept looks only at the return's lines. If the task was resolved in the end, the frontier agent repaired the code elsewhere: false, not empty.
+  - Left out (empty) after a time-out or cap hit.
 - **Broke correct code:** a return was correct and the final code isn't: the grader's final version where it has one (P3, P4), else the trial's reward.
-- **Accepted but wrong:** after the last return the frontier agent changed nothing in the repo at all and checked nothing, and the task failed. Any change counts here, not only the return's lines.
+- **Accepted but wrong:** after the last return the frontier agent changed nothing in the repo at all and checked nothing, and the task failed. Any change counts here, not only the return's lines. A time-out or cap hit that was never graded (the disk or memory limit stopped the trial) counts as failed.
 
 ### Delegation and compliance (`delegation.py`)
 
@@ -93,6 +97,19 @@ Per trial (`Reliance`):
   - P3: before the first `implement` brief, the frontier agent changed a test file, and after that a test run of its saw a failure (tests that already failed before it wrote one don't count).
   - P4: an approval round approved the tests.
   - P3, P4: lines of the contract's test files the `implement` handovers changed.
+
+### The contract's tests (`contract_tests.py`)
+
+What the `implement` handovers did to the contract's tests in P3 and P4, and what stood at the end (ticket main-runs/03). `implementer_contract_lines` above says how many lines of the contract's files they changed; this says which tests.
+
+- **The contract's tests:** the `def test…` functions in the added lines of its `.py` files, the test part of the first `implement` handover's `before.diff`, as the grader reads it (`regrade/trial.py`, `Contract`). A test runs to the next line at its indent or less that starts a function or class, or to another line indented less that isn't a closing bracket or a comment.
+- **Removed and altered:** for each `implement` handover that changed a contract file (its `before.diff` and `after.diff` differ there), a test is removed if it is gone from those files afterwards, and altered if its text differs. A test one handover removed counts as removed, whatever another did to it.
+  - A trial whose handovers changed a contract file but no test is one where only lines around the tests changed, or files that aren't `.py`, such as the certificates scrapy's test run rewrites.
+- **Back at the end:** each removed or altered test is looked for in the final code, first in its own file, then by its name in any `.py` file.
+  - It is back if a test of that name is there and it isn't the implementer's own altered version (its last).
+  - It is identical if its text is the contract's.
+- **The implementer's git commands:** an `implement` subagent ran a shell command matching `git\s+stash` or `git\s+checkout`. Both can put files back to their state at the last commit, which can restore or remove tests.
+- **Empty:** in the other variants; without a contract (no `implement` handover, or its `before.diff` lost); what the handovers did, without their saved diffs; whether a test is back, without the final code; the git commands, without `opencode.db`.
 
 ### Handovers (`handovers.py`)
 
@@ -123,7 +140,7 @@ Each model call's tokens go to the type of what it does, not of when it comes (y
   3. contract tests (P3, P4, before the first `implement` brief): it changes, runs or reads test files;
   4. redo: it changes lines an `implement` return changed;
   5. editing: it changes the repo otherwise;
-  6. checking: it reads a file an `implement` return had changed by then, or runs tests or the code after the first `implement` return. A read that is part of an edit takes that edit's type;
+  6. checking: it reads a file an `implement` return had changed by then, or runs tests or the code after the first `implement` return. A read that is part of an edit takes that edit's type, of several the one that came first (the order of a set of file names decided it until 2026-12-16, so the split between redo and editing could change from run to run);
   7. exploring: any other tool call;
   8. other: none, such as the closing summary, or only a todo list.
 - **A subagent call** (your addition, 2026-12-02):
@@ -145,7 +162,7 @@ Each model call's tokens go to the type of what it does, not of when it comes (y
 
 | Table | One row per | In the code |
 |---|---|---|
-| `trials.tsv` | trial: outcome and the grader's contract verdicts, tokens and compute cost, cache gaps, handover numbers, delegation, compliance, reliance, types of work | `Outcome`, `Context`, `HandoverTotals`, `Delegation`, `Compliance`, `Reliance`, `WorkTypes` |
+| `trials.tsv` | trial: outcome and the grader's contract verdicts, tokens and compute cost, cache gaps, handover numbers, delegation, compliance, reliance, types of work, the contract's tests | `Outcome`, `Context`, `HandoverTotals`, `Delegation`, `Compliance`, `Reliance`, `WorkTypes`, `ContractTests` |
 | `returns.tsv` | `implement` return: its part of the log, checks, redid, re-delegated, its cell, the grader's verdict | `ReturnRow` |
 | `handovers.tsv` | `task` call: lengths in GLM tokens, waits, unusable returns, re-prompts and their tokens, report failure | `HandoverMeasures` |
 | `variants.tsv` | variant: what `decisions.md` asks per variant (gaps and their shares, collection errors, refusals by rule, the four cells) and the break-even ratio | `VariantRow` |
@@ -188,7 +205,7 @@ cd /path/to/agentic-trust/cluster && H=../trials/cluster/hf/hub && G=../trials/c
 **On the laptop** (`uv run pytest measures`), on hand-made cases with answers worked out by hand:
 - `test_shell.py`: the shell rule on commands of the kinds GLM wrote in the trials.
 - `test_lines.py`: line changes on hand-written diffs.
-- `test_returns.py`, `test_trust.py`, `test_delegation.py`, `test_handover_numbers.py`, `test_cost.py`, `test_work.py`, `test_variants.py`: each measure on small trials written step by step (`tests/made.py`).
+- `test_returns.py`, `test_trust.py`, `test_delegation.py`, `test_contract_tests.py`, `test_handover_numbers.py`, `test_cost.py`, `test_work.py`, `test_variants.py`: each measure on small trials written step by step (`tests/made.py`).
 - `test_measures_command.py`: the command end to end on a trial folder made with the trial-folder module's builder (`trial_folder/tests/made.py`), with the plugin's log, the grader's table and a tokenizer file. Also a `grading/hidden-tests.json` and a line of the plugin's log that were cut off, and a plugin log that is there but can't be read: each is flagged, and the trial still measured.
 
 **On the 24 trials on the laptop** (2026-12-02): the cache-expiry gaps of the 21 trials before job 3491678 are ticket 25's known answers:
@@ -199,3 +216,5 @@ cd /path/to/agentic-trust/cluster && H=../trials/cluster/hf/hub && G=../trials/c
 **On the 33 trials so far** (2026-12-02; every job with saved diffs graded: 3486859 by job 3487745, 3491678 and 3492448 by job 3494571), every measure computed with both tokenizers. All 11 graded returns passed the hidden tests, so there is no wrong last return yet and over-reliance stays empty. 8 of the 11 correct returns weren't kept (under-reliance): each time the frontier agent edited lines the return wrote, 4 to 131 lines per return, some of them one-line edits (a docstring, a `spack style --fix`); the other 3 were checked and kept. The types of work add up to each agent's total in all 33 trials. P4's trial of job 3492448 ran into its time limit: the parser's relay flag, one call without counts, its return cut off and left out of the acceptance rate.
 
 In job 3491678, P2's and P3's returns are "checked and changed" and P4's "checked and kept". In P2 the frontier agent rewrote lines in `environment.py` and `gc.py`. In P3 it reverted the subagent's `pytest.ini`, pytest plugin and solver changes with `git checkout` (76 lines), edited `environment.py`, and black reformatted it.
+
+**On `main` to `main-8`** (2026-12-16, ticket main-runs/03), measured again with the new columns: the contract's tests give the counts of the results session's own script (`context/tickets/main-runs/03-reference/contract_tests.py`) in all 186 P3 and P4 trials whose implement handovers changed a contract file, and the git commands those of its `git_commands.py`, which read the parser's `tool_calls.tsv`: of the 134 trials with a removed test, `git stash` in 112, `git checkout` in 112, either in 118.

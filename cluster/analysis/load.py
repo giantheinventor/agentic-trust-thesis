@@ -1,10 +1,15 @@
-"""What the analysis reads (ticket 27): the measures' tables of one study (measures/README.md, "The tables"), the
-task tables (tasks/README.md), and the study's attempts.tsv (run/README.md, "What is kept").
+"""What the analysis reads (tickets 27 and main-runs/02): per repetition of the experiment, its measures' tables
+(measures/README.md, "The tables") and its attempts.tsv (run/README.md, "What is kept"); and the task tables
+(tasks/README.md).
 
 - trials.tsv gives one row per trial, read with the types the measures declare for its columns; handovers.tsv one row
-  per `task` call. The other measures tables are sums of these and aren't needed.
-- One trial per task and variant (analysis-plan.md, "Tests": the first one that counts, retries replacing
-  infrastructure failures): run/ keeps exactly that one in trials/<task>__<variant>/, so a second one is an error.
+  per `task` call; returns.tsv one row per implement return (ticket main-runs/03: what the main agent did with each).
+  variants.tsv is sums of these and isn't needed.
+- One trial per task and variant in each repetition (analysis-plan.md, the dated note "averages over the repetitions";
+  retries replace infrastructure failures): run/ keeps exactly that one in trials/<task>__<variant>/, so a second one
+  is an error.
+- A trial's name is its task and variant, the same in every repetition. So every row read here gets the column
+  `repetition`, and a trial's handovers, returns and attempts are looked up by it too.
 - attempts.tsv says which trials were retried, and what interrupted attempts used.
 """
 
@@ -15,10 +20,11 @@ from pathlib import Path
 from typing import Any, Union, get_args, get_origin, get_type_hints
 
 from measures.handovers import HandoverMeasures
+from measures.returns import ReturnRow
 from measures.tables import TRIAL_ROWS
 from parser.__main__ import read_table
 from run.ledger import AttemptRow
-from run.stop_reason import INFRASTRUCTURE
+from run.stop_reason import CAP_HIT, INFRASTRUCTURE, TIME_OUT
 
 TASKS = Path(__file__).parent.parent / "tasks"
 QWEN_RELEASE = "2026-04-15"  # analysis-plan.md, "Contamination": tasks created after it are reported apart
@@ -45,31 +51,72 @@ class Task:
         return self.created_at[:10] > QWEN_RELEASE
 
 
+def counts(trial: Row) -> bool:
+    """The trial isn't an infrastructure failure. One left in trials/ is one whose retries ran out: unrunnable, so it
+    has no part in any result (decisions.md, "Stop reasons and retries")."""
+    return trial["stop_reason"] != INFRASTRUCTURE
+
+
+def solved(trial: Row) -> bool | None:
+    """Whether the trial solved its task; None if that isn't known. A time-out or cap hit that was never graded (the
+    disk or memory limit stopped it) counts as not solved, as every time-out and cap hit is a result of its variant
+    (decisions.md, "Stop reasons and retries")."""
+    resolved = trial.get("resolved")
+    return False if resolved is None and trial["stop_reason"] in (TIME_OUT, CAP_HIT) else resolved
+
+
+def trial_key(row: Row) -> tuple[str, str, str]:
+    """What names a trial: its repetition, task and variant. For a row of trials.tsv or attempts.tsv."""
+    return row["repetition"], row["task"], row["variant"]
+
+
+def by_task(trials: list[Row]) -> dict[str, list[Row]]:
+    """The trials grouped by their task, in the order they come."""
+    groups: dict[str, list[Row]] = {}
+    for r in trials:
+        groups.setdefault(r["task"], []).append(r)
+    return groups
+
+
 @dataclass
 class Study:
-    """One trial per task and variant, with what the analysis needs to know about the tasks and attempts."""
+    """The trials of one or more repetitions, one per task and variant in each, with what the analysis needs to know
+    about the tasks and attempts. Every row of rows, handovers and attempts names its repetition."""
 
     rows: list[Row]
     handovers: list[Row] = field(default_factory=list)
     tasks: dict[str, Task] = field(default_factory=dict)
-    attempts: list[Row] | None = None  # attempts.tsv's rows; None: not given
+    attempts: list[Row] | None = None  # the attempts.tsv files' rows; None: not given
+    returns: list[Row] = field(default_factory=list)  # returns.tsv's rows: the implement returns
 
     def __post_init__(self) -> None:
-        self.trials: dict[tuple[str, str], Row] = {}
+        self.trials: dict[tuple[str, str], list[Row]] = {}  # (task, variant) -> its trials, in the repetitions' order
+        seen: set[tuple[str, str, str]] = set()
         twice = []
         for r in self.rows:
-            key = (r["task"], r["variant"])
-            if key in self.trials:
-                twice.append(f"{key[0]} in {key[1]}: {self.trials[key]['trial']} and {r['trial']}")
-            self.trials[key] = r
-        if twice:
-            raise ValueError("more than one trial of a task in a variant (the analysis takes one, the one that "
-                             "counts):\n  " + "\n  ".join(twice))  # fmt: skip
-        for r in self.rows:
+            key = trial_key(r)
+            if key in seen:
+                twice.append(f"{key[1]} in {key[2]}, repetition {key[0]}")
+            seen.add(key)
+            self.trials.setdefault(key[1:], []).append(r)
             self.tasks.setdefault(r["task"], Task(r["task"]))
-        self.by_trial: dict[str, list[Row]] = {}
+        if twice:
+            raise ValueError("more than one trial of a task in a variant within one repetition (the analysis takes "
+                             "one, the one that counts):\n  " + "\n  ".join(twice))  # fmt: skip
+        self._handovers: dict[tuple[str, str], list[Row]] = {}
         for h in self.handovers:
-            self.by_trial.setdefault(h["trial"], []).append(h)
+            self._handovers.setdefault((h["repetition"], h["trial"]), []).append(h)
+        self._returns: dict[tuple[str, str], list[Row]] = {}
+        for x in self.returns:
+            self._returns.setdefault((x["repetition"], x["trial"]), []).append(x)
+        self._attempts: dict[tuple[str, str, str], int] = {}
+        for a in self.attempts or []:
+            self._attempts[trial_key(a)] = max(a["attempt"], self._attempts.get(trial_key(a), 1))
+
+    @property
+    def repetitions(self) -> list[str]:
+        """The repetitions' names, in the order given."""
+        return list(dict.fromkeys(r["repetition"] for r in self.rows))
 
     @property
     def variants(self) -> list[str]:
@@ -80,25 +127,26 @@ class Study:
         """The tasks with a trial in any of these variants."""
         return sorted({t for t, v in self.trials if v in variants})
 
-    def trial(self, task: str, variant: str) -> Row | None:
-        return self.trials.get((task, variant))
-
-    def counted(self, task: str, variant: str) -> bool:
-        """The variant has a trial of the task that counts: one that isn't an infrastructure failure. An
-        infrastructure failure left in trials/ is one whose retries ran out: unrunnable, and the task leaves the
-        variant's comparisons (decisions.md, "Stop reasons and retries")."""
-        r = self.trial(task, variant)
-        return r is not None and r["stop_reason"] != INFRASTRUCTURE
+    def every_trial(self, task: str, variant: str) -> list[Row]:
+        """The task's trials in the variant, one per repetition that has it, the unrunnable ones included."""
+        return self.trials.get((task, variant), [])
 
     def trials_of(self, variant: str) -> list[Row]:
-        """The variant's trials that count, in task order."""
-        return [self.trials[k] for k in sorted(self.trials) if k[1] == variant and self.counted(*k)]
+        """The variant's trials that count, in task order, a task's in the repetitions' order."""
+        return [r for k in sorted(self.trials) if k[1] == variant for r in self.trials[k] if counts(r)]
 
-    def attempts_of(self, task: str, variant: str) -> int | None:
-        """How many attempts the trial took, from attempts.tsv; None without it."""
+    def handovers_of(self, trial: Row) -> list[Row]:
+        return self._handovers.get((trial["repetition"], trial["trial"]), [])
+
+    def returns_of(self, trial: Row) -> list[Row]:
+        """The trial's implement returns, in returns.tsv's order (their numbers)."""
+        return self._returns.get((trial["repetition"], trial["trial"]), [])
+
+    def attempts_of(self, trial: Row) -> int | None:
+        """How many attempts the trial took, from its repetition's attempts.tsv; None without it."""
         if self.attempts is None:
             return None
-        return max((a["attempt"] for a in self.attempts if a["task"] == task and a["variant"] == variant), default=1)
+        return self._attempts.get(trial_key(trial), 1)
 
 
 # ---------------------------------------------------------------------------------------------------- reading
@@ -152,13 +200,56 @@ def read_tasks(folder: Path = TASKS) -> dict[str, Task]:
             for name, r in listed.items()}  # fmt: skip
 
 
+def repetition_name(measures: Path) -> str:
+    """A repetition is named after the folder its measures are in: trials/main-2/measures is main-2. A folder with
+    another name than measures gives its own."""
+    folder = measures.resolve()
+    return folder.parent.name if folder.name == "measures" else folder.name
+
+
+def attempts_by_repetition(attempts: list[Path], names: list[str]) -> list[Path]:
+    """The repetitions' attempts.tsv files in the order of names. A file belongs to the repetition whose folder it is
+    in (trials/main-2/attempts.tsv), so the order they are given in can't mark the wrong trials as retried."""
+    files = {path.resolve().parent.name: path for path in attempts}
+    missing, unknown = [n for n in names if n not in files], [n for n in files if n not in names]
+    if missing:
+        sys.exit(f"no attempts.tsv for {', '.join(missing)}: give each repetition's own, or none")
+    if unknown:
+        sys.exit(f"attempts.tsv of no repetition given: {', '.join(unknown)}")
+    return [files[n] for n in names]
+
+
+def stop_at_partial(rows: list[Row], names: list[str]) -> None:
+    """Stops if a repetition lacks a trial another one has: only repetitions that ran to their end are used
+    (analysis-plan.md, the dated note "averages over the repetitions"). An unrunnable trial has its row, so it is no
+    gap."""
+    held = {name: {trial_key(r)[1:] for r in rows if r["repetition"] == name} for name in names}
+    every = set().union(*held.values())
+    partial = [f"{name} has {len(trials)} of {len(every)} trials" for name, trials in held.items()
+               if len(trials) < len(every)]  # fmt: skip
+    if partial:
+        sys.exit(f"{'; '.join(partial)}: a repetition that stopped partway isn't used (analysis-plan.md), and one that "
+                 f"ran to its end has them all. Leave it out, or complete its measures.")  # fmt: skip
+
+
 def read_study(measures: list[Path], attempts: list[Path], tasks: Path = TASKS) -> Study:
-    """The study from one or more measures output folders (python -m measures) and its attempts.tsv files."""
-    rows = [r for m in measures for r in read_typed(m / "trials.tsv", tuple(TRIAL_ROWS))]
-    handovers = [r for m in measures for r in read_typed(m / "handovers.tsv", (HandoverMeasures,))]
+    """The study from one measures output folder (python -m measures) per repetition, and each one's attempts.tsv, or
+    none."""
+    names = [repetition_name(m) for m in measures]
+    if len(set(names)) < len(names):
+        sys.exit(f"two repetitions have the same name ({', '.join(names)}): give each repetition's measures once")
+
+    def read(paths: list[Path], row_classes: tuple[Any, ...]) -> list[Row]:
+        return [{"repetition": name, **r} for name, path in zip(names, paths, strict=True)
+                for r in read_typed(path, row_classes)]  # fmt: skip
+
+    rows = read([m / "trials.tsv" for m in measures], tuple(TRIAL_ROWS))
+    stop_at_partial(rows, names)
+    handovers = read([m / "handovers.tsv" for m in measures], (HandoverMeasures,))
+    returns = read([m / "returns.tsv" for m in measures], (ReturnRow,))
     known = read_tasks(tasks)
     unknown = sorted({r["task"] for r in rows} - set(known))
     if unknown:
         sys.exit(f"tasks not in {tasks / 'task-list.tsv'}: {', '.join(unknown)}")
-    tried = [r for a in attempts for r in read_typed(a, (AttemptRow,))] if attempts else None
-    return Study(rows, handovers, {t: known[t] for t in {r["task"] for r in rows}}, tried)
+    tried = read(attempts_by_repetition(attempts, names), (AttemptRow,)) if attempts else None
+    return Study(rows, handovers, {t: known[t] for t in {r["task"] for r in rows}}, tried, returns)

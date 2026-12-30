@@ -73,6 +73,7 @@ class TrialLogs:
     final_graded: str = ""  # the grader's hidden tests on the final code (P3, P4); "" if it has none
     contract: dict[str, str] = field(default_factory=dict)  # the grader's verdicts on the contract tests (P3, P4)
     contract_files: frozenset[str] = frozenset()  # P3, P4: the contract's test files, repo-relative
+    contract_tests: str | None = None  # P3, P4: those files' part of the contract's before.diff; None without one
     final_diff: str | None = None  # the last saved after.diff: the change at the agent's end
     prompts: dict[int, Prompt] = field(default_factory=dict)  # relay request n → its prompt, from the prompt store
     parents: dict[str, str] = field(default_factory=dict)  # a message's id → the message it answers (parentID)

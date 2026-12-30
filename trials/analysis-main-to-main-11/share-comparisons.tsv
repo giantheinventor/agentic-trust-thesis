@@ -1,0 +1,85 @@
+check	comparison	measure	tasks	trials_a	trials_b	share_a	share_b	difference_points	low	high	noise
+all trials with a value	P0 vs B	acceptance of correct returns	73	588	0	0.0					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	correct returns kept	73	588	0	0.54421768707483					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	under-reliance	73	588	0	0.4557823129251701					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	over-reliance	64	410	0	0.44390243902439025					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	wrong last return checked and kept	64	410	0	0.47317073170731705					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	broke correct code	73	588	0	0.017006802721088437					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	accepted but wrong	91	1000	0	0.0					indistinguishable from run-to-run noise
+all trials with a value	P0 vs B	no return re-checked	91	1000	0	0.0					indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	acceptance of correct returns	75	595	588	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	acceptance of correct returns	70	593	582	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	correct returns kept	75	595	588	0.5226890756302521	0.54421768707483	-2.152861144457785	-6.510667417612702	2.197798730240274	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	correct returns kept	70	593	582	0.4826417233560091	0.4945475159760874	-1.1905792620078328	-5.644912131519272	3.326972531436817	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	under-reliance	75	595	588	0.4773109243697479	0.4557823129251701	2.152861144457785	-2.1614563615598446	6.638913798017623	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	under-reliance	70	593	582	0.5173582766439909	0.5054524840239126	1.1905792620078337	-3.4129367656153367	5.534969593898164	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	over-reliance	69	406	410	0.4458128078817734	0.44390243902439025	0.191036885738316	-6.294454286351285	6.8147827680828925	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	over-reliance	55	400	397	0.39896890987800077	0.4146504001049456	-1.5681490226944772	-9.556695198740654	6.327654794700247	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	wrong last return checked and kept	69	406	410	0.458128078817734	0.47317073170731705	-1.5042652889583064	-8.236727188922586	5.134334977456708	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	wrong last return checked and kept	55	400	397	0.419170930080021	0.4566706021251476	-3.7499672045126586	-12.368542568542566	4.531559097468183	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	broke correct code	75	595	588	0.015126050420168067	0.017006802721088437	-0.18807523009203697	-1.420196887864869	1.2273973073852311	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	broke correct code	70	593	582	0.03214285714285714	0.03474025974025974	-0.25974025974025977	-4.464285714285714	3.9285714285714284	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	accepted but wrong	91	1000	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	accepted but wrong	91	1000	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P1 vs P0	no return re-checked	91	1000	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P1 vs P0	no return re-checked	91	1000	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	acceptance of correct returns	73	574	588	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P2 vs P0	acceptance of correct returns	70	574	584	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	correct returns kept	73	574	588	0.4930313588850174	0.54421768707483	-5.118632818981256	-9.899456983717847	-0.24139294563933192	
+tasks where both variants have a value	P2 vs P0	correct returns kept	70	574	584	0.48294320758606474	0.5088332302618017	-2.589002267573696	-8.640365388579674	3.704848227169654	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	under-reliance	73	574	588	0.5069686411149826	0.4557823129251701	5.118632818981256	0.2857729360241621	10.052340727532075	
+tasks where both variants have a value	P2 vs P0	under-reliance	70	574	584	0.5170567924139353	0.4911667697381983	2.5890022675736963	-3.618281024531024	8.631274479488763	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	over-reliance	72	423	410	0.44680851063829785	0.44390243902439025	0.29060716139076015	-5.817869459057197	6.609217230080223	indistinguishable from run-to-run noise
+tasks where both variants have a value	P2 vs P0	over-reliance	58	410	402	0.44938610240334376	0.3932029656167587	5.618313678658506	-2.6297628377369713	13.822028785390854	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	wrong last return checked and kept	72	423	410	0.47754137115839246	0.47317073170731705	0.4370639451075409	-5.506152038812393	6.352360202640388	indistinguishable from run-to-run noise
+tasks where both variants have a value	P2 vs P0	wrong last return checked and kept	58	410	402	0.4988113897596656	0.4589117778772951	3.9899611882370505	-4.89238132557098	13.257225891924163	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	broke correct code	73	574	588	0.006968641114982578	0.017006802721088437	-1.0038161606105858	-1.8713138158934426	-0.3076917995035722	
+tasks where both variants have a value	P2 vs P0	broke correct code	70	574	584	0.011428571428571429	0.027597402597402596	-1.6168831168831168	-3.483847402597402	-0.35714285714285715	
+all trials with a value	P2 vs P0	accepted but wrong	91	997	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P2 vs P0	accepted but wrong	91	997	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P2 vs P0	no return re-checked	91	997	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P2 vs P0	no return re-checked	91	997	1000	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	acceptance of correct returns	72	586	574	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	acceptance of correct returns	69	583	573	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	correct returns kept	72	586	574	0.4539249146757679	0.4930313588850174	-3.9106444209249522	-8.951082292349456	0.8378071942062791	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	correct returns kept	69	583	573	0.4261063011063011	0.4899423845076019	-6.383608340130079	-13.167735847083671	-0.08053621097099468	
+all trials with a value	P3 vs P2	under-reliance	72	586	574	0.5460750853242321	0.5069686411149826	3.910644420924947	-0.8715378806048331	8.841662226752513	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	under-reliance	69	583	573	0.5738936988936989	0.5100576154923981	6.383608340130079	0.04139871802915479	13.158564161281552	
+all trials with a value	P3 vs P2	over-reliance	73	412	423	0.40048543689320387	0.44680851063829785	-4.632307374509398	-10.432030474096265	1.2919650939992857	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	over-reliance	57	399	409	0.40193159666843875	0.43095427963849015	-2.9022682970051386	-10.998411432621957	5.940449292422974	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	wrong last return checked and kept	73	412	423	0.4077669902912621	0.47754137115839246	-6.9774380867130334	-12.939945315578404	-0.6875168380525453	
+tasks where both variants have a value	P3 vs P2	wrong last return checked and kept	57	399	409	0.42737019315966684	0.48124667729930887	-5.387648413964203	-14.791937229437226	4.291921407052983	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	broke correct code	72	586	574	0.008532423208191127	0.006968641114982578	0.15637820932085483	-0.8184199018415339	1.0135135135135136	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	broke correct code	69	583	573	0.021048999309868876	0.011594202898550725	0.9454796411318149	0.20703933747412007	1.9599723947550032	
+all trials with a value	P3 vs P2	accepted but wrong	91	1000	997	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	accepted but wrong	91	1000	997	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	no return re-checked	91	1000	997	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+tasks where both variants have a value	P3 vs P2	no return re-checked	91	1000	997	0.0	0.0	0.0	0.0	0.0	indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	contract valid, low end	91	1001	0	0.4945054945054945					indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	contract valid, high end	91	1001	0	0.5114885114885115					indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	contract valid from the official fix, low end	91	1001	0	0.2827172827172827					indistinguishable from run-to-run noise
+all trials with a value	P3 vs P2	contract valid from the official fix, high end	91	1001	0	0.30569430569430567					indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	acceptance of correct returns	73	609	586	0.003284072249589491	0.0	0.3284072249589491	0.0	1.0417119565217383	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	acceptance of correct returns	69	606	583	0.002635046113306983	0.0	0.2635046113306983	0.0	0.7905138339920948	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	correct returns kept	73	609	586	0.5369458128078818	0.4539249146757679	8.302089813211389	3.7070451067611554	13.065886290892463	
+tasks where both variants have a value	P4 vs P3	correct returns kept	69	606	583	0.5203044942175377	0.4261063011063011	9.419819311123659	4.157411328606981	14.787695798565357	
+all trials with a value	P4 vs P3	under-reliance	73	609	586	0.4630541871921182	0.5460750853242321	-8.302089813211389	-12.985325589099178	-3.608694093937429	
+tasks where both variants have a value	P4 vs P3	under-reliance	69	606	583	0.4796955057824623	0.5738936988936989	-9.419819311123659	-14.922762824936736	-4.272055440533704	
+all trials with a value	P4 vs P3	over-reliance	69	392	412	0.5025510204081632	0.40048543689320387	10.206558351495937	4.588915049377921	15.799327719942513	
+tasks where both variants have a value	P4 vs P3	over-reliance	54	387	397	0.45909959382181603	0.39185372240927796	6.724587141253808	-0.8155613676447	14.21057466196355	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	wrong last return checked and kept	69	392	412	0.5076530612244898	0.4077669902912621	9.988607093322772	4.284891918318889	15.756167303220467	
+tasks where both variants have a value	P4 vs P3	wrong last return checked and kept	54	387	397	0.4607830955053177	0.39555742611298167	6.522566939233606	-1.111126142376142	13.815005210838544	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	broke correct code	73	609	586	0.014778325123152709	0.008532423208191127	0.6245901914961582	-0.3436366254135899	1.7137630033298072	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	broke correct code	69	606	583	0.023908338038772823	0.021048999309868876	0.2859338728903947	-0.6705251270468661	1.287502352719743	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	accepted but wrong	91	1000	1000	0.001	0.0	0.1	0.0	0.3003003003003003	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	accepted but wrong	91	1000	1000	0.000999000999000999	0.0	0.0999000999000999	0.0	0.2997002997002997	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	no return re-checked	91	1000	1000	0.003	0.0	0.3	0.0	0.8	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	no return re-checked	91	1000	1000	0.002997002997002997	0.0	0.2997002997002997	0.0	0.7992007992007992	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	contract valid, low end	91	1001	1001	0.5324675324675324	0.4945054945054945	3.79620379620379	-0.09990009990010207	7.7922077922077895	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	contract valid, low end	91	1001	1001	0.5324675324675324	0.4945054945054945	3.7962037962037964	-0.1998001998001998	7.6923076923076925	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	contract valid, high end	91	1001	1001	0.5434565434565435	0.5114885114885115	3.1968031968031996	-0.7992007992008054	7.292707292707301	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	contract valid, high end	91	1001	1001	0.5434565434565435	0.5114885114885115	3.1968031968031974	-0.6993006993006992	7.1928071928071935	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	contract valid from the official fix, low end	91	1001	1001	0.31368631368631367	0.2827172827172827	3.0969030969030973	-0.29970029970030065	6.593406593406592	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	contract valid from the official fix, low end	91	1001	1001	0.31368631368631367	0.2827172827172827	3.096903096903097	-0.2997002997002997	6.593406593406593	indistinguishable from run-to-run noise
+all trials with a value	P4 vs P3	contract valid from the official fix, high end	91	1001	1001	0.32867132867132864	0.30569430569430567	2.2977022977022976	-1.4985014985014977	6.093906093906093	indistinguishable from run-to-run noise
+tasks where both variants have a value	P4 vs P3	contract valid from the official fix, high end	91	1001	1001	0.32867132867132864	0.30569430569430567	2.2977022977022976	-1.4985014985014986	5.894105894105894	indistinguishable from run-to-run noise

@@ -132,3 +132,32 @@ def test_a_read_counts_as_checking_only_for_files_a_return_already_changed():
     m.frontier(task("implement", after=other), tokens=T)
     w = measure(m.t).work
     assert (w.frontier_exploring_tokens, w.frontier_checking_tokens) == (1000, 0)
+
+
+def test_a_read_that_is_part_of_two_edits_takes_the_type_of_the_edit_that_came_first():
+    # the return changed two files; one model call reads both, the next two change one each: first its lines (redo),
+    # then lines elsewhere (editing). Which file is changed first mustn't matter, nor the order of a set of file names.
+    def tokens_by_type(first: str, second: str) -> tuple[int | None, int | None, int | None]:
+        def sections(redone: bool, elsewhere: bool) -> dict[str, str]:
+            out = {p: section(p, removed=("    return 1",), added=("    return compute()",)) for p in (first, second)}
+            if redone:
+                out[first] = section(first, removed=("    return 1",), added=("    return compute(x)",))
+            if elsewhere:
+                out[second] = section(second, removed=("    return 1", "import os"),
+                                      added=("    return compute()", "import sys"))  # fmt: skip
+            return out
+
+        def after(redone: bool, elsewhere: bool) -> str:
+            return diff(*(s for _, s in sorted(sections(redone, elsewhere).items())))
+
+        m = Made()
+        m.frontier(task("implement", after=after(False, False)), tokens=T)
+        m.frontier(bash("ls"), tokens=T)  # reading the return
+        m.frontier(bash("cat lib/a.py lib/b.py"), tokens=T)  # one call reads both: part of the edits that follow
+        m.frontier(edit(f"/testbed/{first}", after=after(True, False)), tokens=T)  # redo
+        m.frontier(edit(f"/testbed/{second}", after=after(True, True)), tokens=T)  # editing
+        w = measure(m.t).work
+        return w.frontier_redo_tokens, w.frontier_editing_tokens, w.frontier_checking_tokens
+
+    assert tokens_by_type("lib/a.py", "lib/b.py") == (2000, 1000, 0)
+    assert tokens_by_type("lib/b.py", "lib/a.py") == (2000, 1000, 0)

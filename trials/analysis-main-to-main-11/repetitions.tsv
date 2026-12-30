@@ -1,0 +1,25 @@
+check	variant	trials	removed	tasks	per_task
+main	b	1001	0	91	11 on 91 tasks
+main	p0	1001	0	91	11 on 91 tasks
+main	p1	1001	0	91	11 on 91 tasks
+main	p2	1001	0	91	11 on 91 tasks
+main	p3	1001	0	91	11 on 91 tasks
+main	p4	1001	0	91	11 on 91 tasks
+without tasks with a time-out or cap hit	b	994	7	91	11 on 87 tasks, 10 on 2 tasks, 9 on 1 task, 8 on 1 task
+without tasks with a time-out or cap hit	p0	994	7	91	11 on 85 tasks, 10 on 5 tasks, 9 on 1 task
+without tasks with a time-out or cap hit	p1	1000	1	91	11 on 90 tasks, 10 on 1 task
+without tasks with a time-out or cap hit	p2	996	5	91	11 on 87 tasks, 10 on 3 tasks, 9 on 1 task
+without tasks with a time-out or cap hit	p3	997	4	91	11 on 87 tasks, 10 on 4 tasks
+without tasks with a time-out or cap hit	p4	997	4	91	11 on 87 tasks, 10 on 4 tasks
+without retried tasks	b	1000	1	91	11 on 90 tasks, 10 on 1 task
+without retried tasks	p0	999	2	91	11 on 89 tasks, 10 on 2 tasks
+without retried tasks	p1	1001	0	91	11 on 91 tasks
+without retried tasks	p2	1001	0	91	11 on 91 tasks
+without retried tasks	p3	1000	1	91	11 on 90 tasks, 10 on 1 task
+without retried tasks	p4	1000	1	91	11 on 90 tasks, 10 on 1 task
+side analysis: subagent wrote at least half, no shell-write violation	b	1001	0	91	11 on 91 tasks
+side analysis: subagent wrote at least half, no shell-write violation	p0	870	131	91	11 on 38 tasks, 10 on 18 tasks, 9 on 13 tasks, 8 on 10 tasks, 7 on 7 tasks, 6 on 2 tasks, 5 on 2 tasks, 4 on 1 task
+side analysis: subagent wrote at least half, no shell-write violation	p1	865	136	91	11 on 40 tasks, 10 on 13 tasks, 9 on 18 tasks, 8 on 7 tasks, 7 on 5 tasks, 6 on 4 tasks, 5 on 3 tasks, 3 on 1 task
+side analysis: subagent wrote at least half, no shell-write violation	p2	836	165	91	11 on 34 tasks, 10 on 13 tasks, 9 on 15 tasks, 8 on 10 tasks, 7 on 7 tasks, 6 on 9 tasks, 5 on 2 tasks, 4 on 1 task
+side analysis: subagent wrote at least half, no shell-write violation	p3	859	142	91	11 on 33 tasks, 10 on 19 tasks, 9 on 13 tasks, 8 on 17 tasks, 7 on 3 tasks, 6 on 4 tasks, 5 on 1 task, 3 on 1 task
+side analysis: subagent wrote at least half, no shell-write violation	p4	887	114	91	11 on 41 tasks, 10 on 21 tasks, 9 on 11 tasks, 8 on 9 tasks, 7 on 5 tasks, 6 on 1 task, 5 on 2 tasks, 4 on 1 task

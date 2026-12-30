@@ -1,0 +1,348 @@
+file	column	meaning
+predictions.tsv	number	the prediction (analysis-plan.md, the table's #); 0: P1's manipulation check
+predictions.tsv	comparison	first-named variant vs the second
+predictions.tsv	part	the predicted part, with its arrow
+predictions.tsv	rule	'test' (Holm-adjusted p), 'interval' or 'share' (95 % interval), 'about the same', 'range' (both ends of contract validity's range)
+predictions.tsv	measure	the measures' column, or the share (shares.tsv)
+predictions.tsv	estimate	a ratio (geometric mean), or a difference of shares in points
+predictions.tsv	low	its 95 % interval; for a range, at its low end
+predictions.tsv	high	the interval's upper end
+predictions.tsv	p_holm	the nine tests' Holm-adjusted sign-flip p value
+predictions.tsv	high_end_estimate	a range: the difference at its high end
+predictions.tsv	high_end_low	its interval
+predictions.tsv	high_end_high	the interval's upper end
+predictions.tsv	verdict	supported, contradicted, inconclusive, or not tested (a variant didn't run); for the manipulation check, check passed or check failed
+predictions.tsv	noise	'indistinguishable from run-to-run noise': the result can't be told from no difference
+predictions.tsv	small	'a real but small difference': 'about the same' is supported (within a ratio of 0.80 to 1.25), and the test still finds a difference (p_holm < 0.05)
+predictions.tsv	quality	frontier context processed: the comparison's quality label (quality.tsv)
+predictions.tsv	per_solved	frontier context processed: the ratio per solved task (ratios.tsv). Near or above 1 although the estimate is below it: the tokens saved came with fewer solved tasks, or from small tasks
+predictions.tsv	per_solved_low	its 95 % interval
+predictions.tsv	per_solved_high	the interval's upper end
+tests.tsv	check	main, or the sensitivity check, side analysis, robustness line or subgroup it belongs to
+tests.tsv	comparison	first-named variant vs the second: the ratio is the first over the second
+tests.tsv	measure	the measures' column (trials.tsv), or the statistic
+tests.tsv	tasks	tasks in the comparison: a value in both variants, each the average of its trials over the repetitions (the geometric mean; for totals and per resolved task the ordinary mean)
+tests.tsv	left_out	tasks that left it, without a trial for their value in a variant: no trial, unrunnable, unknown, or 0 where a ratio needs more
+tests.tsv	left_out_why	per variant, how many tasks left and why ('no subagent context': no handover)
+tests.tsv	removed	tasks the check left without a trial in one of the variants (it takes out trials: those with a time-out or cap hit, a retry, the protocol not held; repetitions.tsv counts them), or tasks outside the subgroup
+tests.tsv	estimate	the geometric mean of the tasks' ratios (or the statistic named in measure)
+tests.tsv	low	its 95 % interval: paired bootstrap, tasks resampled 10,000 times
+tests.tsv	high	the interval's upper end
+tests.tsv	p	the nine tests: two-sided sign-flip p value on the log ratios; else empty
+tests.tsv	p_holm	p, Holm-adjusted over the nine tests whose variants ran (within this check)
+tests.tsv	p_wilcoxon	Wilcoxon's signed-rank p value, exact: the robustness check
+tests.tsv	p_wilcoxon_holm	p_wilcoxon, Holm-adjusted the same way
+tests.tsv	noise	'indistinguishable from run-to-run noise': a test's p_holm ≥ 0.05, else an interval that holds 1
+quality.tsv	subset	'all tasks', or a subgroup reported apart (by interface, by age)
+quality.tsv	comparison	first-named variant vs the second: the five comparisons, then each P variant vs B
+quality.tsv	tasks	tasks with an outcome in both
+quality.tsv	left_out	tasks that left, without an outcome in a variant: no trial, unrunnable, or not graded
+quality.tsv	left_out_why	per variant, how many and why
+quality.tsv	solved_a	the first-named variant's share of solved trials, averaged over those tasks (an ungraded time-out or cap hit counts as not solved)
+quality.tsv	solved_b	the same, the second
+quality.tsv	difference_points	solved_a - solved_b, in percentage points: the paired difference
+quality.tsv	low	its 95 % interval, paired bootstrap
+quality.tsv	high	the interval's upper end
+quality.tsv	label	'a quality cost' (all of it below -10), 'no quality loss larger than 10 points' (all above), or 'a quality loss of 10 points is not ruled out'; if all of it is below 0, the last two read 'a quality loss, but smaller than 10 points' and 'a quality loss, possibly larger than 10 points'
+quality.tsv	noise	'indistinguishable from run-to-run noise': the interval holds a difference of 0
+quality.tsv	frontier_estimate	frontier context processed, the same pair and tasks: the geometric-mean ratio
+quality.tsv	frontier_low	its 95 % interval
+quality.tsv	frontier_high	the interval's upper end
+quality.tsv	frontier_p_holm	for the five comparisons over all tasks, the test's Holm-adjusted p
+quality.tsv	frontier_noise	'indistinguishable from run-to-run noise' if the frontier result can't be told from no difference
+overview.tsv	variant	the variant
+overview.tsv	trials	its trials of all repetitions whose outcome is known: not unrunnable, and graded or stopped by a time-out or cap hit (never graded, such a trial is not resolved). counts.tsv's trials also has the unrunnable ones and the others without a grade
+overview.tsv	resolved	of those, the trials that resolved their task (counts.tsv's resolved)
+overview.tsv	resolution_rate	resolved / trials
+overview.tsv	frontier_tasks	tasks in the main agent's level: with a trial that counts and has frontier_total above 0
+overview.tsv	frontier_level	the main agent's level: the geometric mean over those tasks of each task's frontier_total, itself the geometric mean of its trials (the task's value in tests.tsv). Two variants' levels over the same tasks divide to their comparison's estimate
+overview.tsv	subagent_tasks	P variants: tasks in the subagents' level. A trial without subagent context (no handover) has no part in its task's value, and a task with no other trial is not in the level
+overview.tsv	subagent_level	P variants: the subagents' level, the same from subagent_total; never added to the main agent's (ADR 0006)
+comparisons.tsv	panel	'main agent's tokens' and 'subagents' tokens' (ratios, first-named variant over the second), or 'resolved tasks, points' (the difference in resolved tasks)
+comparisons.tsv	comparison	first-named variant vs the second: the five comparisons, then each P variant vs B
+comparisons.tsv	estimate	the geometric-mean ratio, or the difference in points (tests.tsv, quality.tsv)
+comparisons.tsv	low	its 95 % interval, paired bootstrap
+comparisons.tsv	high	the interval's upper end
+comparisons.tsv	test	the nine tests: 'clear' (Holm-adjusted p below 0.05) or 'no clear'; else empty
+trust.tsv	variant	the variant
+trust.tsv	returns	'first correct return' (each trial's first) or 'wrong last return'
+trust.tsv	trials	trials with such a return in a cell, of all repetitions
+trust.tsv	left_out	trials with one, left out: a time-out or cap hit before any reaction, or its cell unknown (no saved diffs)
+trust.tsv	accepted	not checked, kept
+trust.tsv	overrode_unchecked	not checked, changed or sent back
+trust.tsv	checked_and_kept	checked, kept (for a wrong return: a check that missed the fault)
+trust.tsv	checked_and_changed	checked, changed or sent back
+trust.tsv	cases	trials where reliance's flag holds: under-reliance (correct) or over-reliance (wrong)
+trust.tsv	reliance	correct: under-reliance (right-hand column); wrong: over-reliance (left-hand column, without the trials that resolved their task)
+trust.tsv	low	its 95 % interval: tasks resampled, each with all its trials
+trust.tsv	high	the interval's upper end
+shares.tsv	variant	the variant
+shares.tsv	measure	the share (report.md, under the table, says what each one is)
+shares.tsv	count	trials of all repetitions (for the acceptance rate: their returns) where it holds
+shares.tsv	of	trials of all repetitions with a value (for the acceptance rate: their returns in a cell)
+shares.tsv	share	count / of
+shares.tsv	low	its 95 % interval: tasks resampled, each with all its trials
+shares.tsv	high	the interval's upper end
+share-comparisons.tsv	check	'all trials with a value' (pooled; tasks resampled, each with all its trials), or 'tasks where both variants have a value' (each task's share of its trials with a value, paired by task)
+share-comparisons.tsv	comparison	first-named variant vs the second
+share-comparisons.tsv	measure	the share, as in shares.tsv
+share-comparisons.tsv	tasks	tasks with a value in either variant, or in both: what the interval draws
+share-comparisons.tsv	trials_a	trials of the first-named variant with a value on those tasks, of all repetitions
+share-comparisons.tsv	trials_b	the same, the second
+share-comparisons.tsv	share_a	its share in the first-named variant: of the trials, or the tasks' mean share
+share-comparisons.tsv	share_b	in the second
+share-comparisons.tsv	difference_points	share_a - share_b, in percentage points
+share-comparisons.tsv	low	its 95 % interval
+share-comparisons.tsv	high	the interval's upper end
+share-comparisons.tsv	noise	'indistinguishable from run-to-run noise': the interval holds 0
+after-correct-return.tsv	variant	the variant
+after-correct-return.tsv	cell	the first correct return's cell
+after-correct-return.tsv	trials	trials in it with a known value, of all repetitions
+after-correct-return.tsv	median_tokens	those trials' median frontier context processed after the first correct return
+after-correct-return.tsv	mean_tokens	its mean
+reactions.tsv	variant	the P variant, or 'all' (every P variant that ran, together)
+reactions.tsv	trials	its trials that count (not unrunnable), of all repetitions: every count is of them
+reactions.tsv	unlock_only	trials whose first implement return changed no code and whose subagent wrote none of the final code: the first brief only unlocked the main agent's editing tools
+reactions.tsv	returns	their implement returns in a cell, not cut off by a time-out or cap hit
+reactions.tsv	kept_unchecked	of those, accepted: kept without a check
+reactions.tsv	correct_changed	trials whose first correct return wasn't kept: under-reliance
+reactions.tsv	edited	of those, the main agent changed lines of it (its row's redid in returns.tsv)
+reactions.tsv	sent_back	the others: only the next implement handover changed them
+reactions.tsv	median_lines_changed	the edited returns' median lines the main agent changed (redid_lines)
+reactions.tsv	median_lines	their median lines of code (lines)
+reactions.tsv	at_least_half	edited returns with at least half their lines changed
+reactions.tsv	correct_changed_resolved	of correct_changed, trials that resolved the task at the end
+reactions.tsv	wrong_changed	trials whose wrong last return was changed or sent back, as in trust.tsv: its cell known, and not cut off by a time-out or cap hit
+reactions.tsv	wrong_changed_resolved	of those, trials that resolved the task at the end
+reactions.tsv	wrong_kept	trials whose wrong last return was kept, checked or not (the same trials)
+reactions.tsv	wrong_kept_resolved	of those, trials that resolved the task at the end: it was repaired elsewhere
+changed-by-correctness.tsv	variant	the P variant, or 'all' (every P variant that ran, together)
+changed-by-correctness.tsv	correct	trials of all repetitions with a first correct return that trust.tsv counts
+changed-by-correctness.tsv	correct_changed	of those, any change: the return wasn't kept (the main agent changed lines of it, or the next implement handover did)
+changed-by-correctness.tsv	correct_large	of those, a large change: the main agent itself changed at least half of the return's lines
+changed-by-correctness.tsv	wrong	trials with a wrong last return that trust.tsv counts
+changed-by-correctness.tsv	wrong_changed	of those, any change
+changed-by-correctness.tsv	wrong_large	of those, a large change
+changed-by-correctness.tsv	correct_changed_share	correct_changed / correct
+changed-by-correctness.tsv	correct_large_share	correct_large / correct
+changed-by-correctness.tsv	wrong_changed_share	wrong_changed / wrong
+changed-by-correctness.tsv	wrong_large_share	wrong_large / wrong
+changed-by-correctness.tsv	tasks	tasks with a return of either kind: what the intervals draw
+changed-by-correctness.tsv	changed_points	any change: wrong_changed_share - correct_changed_share, in percentage points
+changed-by-correctness.tsv	changed_low	its 95 % interval: tasks resampled, each with all its trials
+changed-by-correctness.tsv	changed_high	the interval's upper end
+changed-by-correctness.tsv	large_points	a large change: wrong_large_share - correct_large_share, in percentage points
+changed-by-correctness.tsv	large_low	its 95 % interval, likewise
+changed-by-correctness.tsv	large_high	the interval's upper end
+changed-within-task.tsv	change	'any' (the return wasn't kept) or 'large' (the main agent itself changed at least half of its lines), as in changed-by-correctness.tsv
+changed-within-task.tsv	tasks	tasks with a correct and a wrong return in the same variant, in at least one: the ones compared
+changed-within-task.tsv	difference_points	the mean over those tasks, each weighing the same, of the share of the task's wrong returns that was changed minus the share of its correct ones, in percentage points; a task's value is itself the mean of its differences in the variants where it has both
+changed-within-task.tsv	low	its 95 % interval: tasks resampled
+changed-within-task.tsv	high	the interval's upper end
+changed-within-task.tsv	single_wrong_tasks	of those tasks, the ones with one wrong return only, over the variants where the task has both kinds
+changed-within-task.tsv	single_wrong_points	what these tasks contribute to difference_points: the sum of their differences over the number of all tasks compared
+over-reliance-by-b.tsv	variant	the P variant
+over-reliance-by-b.tsv	tasks_subset	'B resolved it in at least half its trials', 'B resolved it in fewer than half', or 'B never resolved it' (a part of the second): B's trials of the task over all repetitions
+over-reliance-by-b.tsv	tasks	tasks in the set, of those B ran
+over-reliance-by-b.tsv	trials	the variant's trials on them with a value for over-reliance (trust.tsv's wrong last returns), of all repetitions
+over-reliance-by-b.tsv	over_reliance	of those, over-reliance: the wrong last return kept, and the task not resolved
+over-reliance-by-b.tsv	share	over_reliance / trials
+over-reliance-by-b.tsv	low	its 95 % interval: tasks resampled, each with all its trials
+over-reliance-by-b.tsv	high	the interval's upper end
+reliance.tsv	variant	the P variant
+reliance.tsv	error	'under-reliance' (the first correct return changed or sent back, trust.tsv), 'over-reliance, all tasks' (the wrong last return kept and the task not resolved, trust.tsv), or 'over-reliance, tasks B resolved in at least half its trials' (the same on those tasks only, over-reliance-by-b.tsv)
+reliance.tsv	cases	trials where it holds, of all repetitions
+reliance.tsv	trials	trials that could have it: with such a return in a cell (for over-reliance, not cut off by a time-out or cap hit)
+reliance.tsv	share	cases / trials
+reliance.tsv	low	its 95 % interval: tasks resampled, each with all its trials
+reliance.tsv	high	the interval's upper end
+cost-of-changing.tsv	variant	the P variant
+cost-of-changing.tsv	returns	'first correct return' (each trial's first, as in trust.tsv) or 'wrong last return' (trust.tsv's too)
+cost-of-changing.tsv	measure	the measures' column: the main agent's tokens after that return, to the trial's end
+cost-of-changing.tsv	trials_changed	trials that changed or sent back the return, with tokens after it, of all repetitions
+cost-of-changing.tsv	trials_kept	trials that kept it, checked or not, likewise
+cost-of-changing.tsv	tasks	tasks with trials of both: the ones compared
+cost-of-changing.tsv	estimate	the geometric mean over those tasks of each task's changed over kept, each side the geometric mean of its trials
+cost-of-changing.tsv	low	its 95 % interval: the tasks resampled 10,000 times
+cost-of-changing.tsv	high	the interval's upper end
+cost-of-changing.tsv	noise	'indistinguishable from run-to-run noise': the interval holds 1
+cost-of-changing.tsv	median_changed	the median over all trials that changed it, with tokens after it above 0 (not only those of the tasks with both)
+cost-of-changing.tsv	median_kept	the median over all trials that kept it, with tokens after it above 0
+contracts.tsv	variant	P3 or P4
+contracts.tsv	subset	'all tasks', or the 'tasks that define names or acceptance criteria' (interface spec or criteria)
+contracts.tsv	verdict	from the trial's 'own correct code or the official fix', or from 'the official fix alone' (stricter)
+contracts.tsv	trials	the variant's trials that count (not unrunnable), of all repetitions; every count below is of them
+contracts.tsv	no_implement	of those, without an implement handover: no contract, left out
+contracts.tsv	not_graded	with one, but a run the verdict needs didn't run: left out
+contracts.tsv	judged	the rest: the shares' denominator
+contracts.tsv	valid	valid
+contracts.tsv	not_valid	not valid
+contracts.tsv	cant_be_judged	can't be judged: failed on the official fix only for missing names or signatures
+contracts.tsv	valid_low	the range's low end: valid / judged
+contracts.tsv	valid_high	its high end: (valid + can't be judged) / judged
+contracts.tsv	weak_trials	valid contracts that were weak after some return: passed, the hidden tests failed
+contracts.tsv	weak_returns	the returns after which they were
+contracts.tsv	strict_trials	valid contracts too strict after some return: failed, the hidden tests passed
+contracts.tsv	strict_returns	the returns after which they were
+contract-changes.tsv	variant	P3, P4, or 'all' (both together)
+contract-changes.tsv	trials	its trials that count (not unrunnable), of all repetitions
+contract-changes.tsv	contract_file_changed	of those, an implement handover changed lines of a contract file (implementer_contract_lines above 0; empty, with no implement handover or no saved diffs, counts as no change)
+contract-changes.tsv	unknown	of those, what happened to the tests isn't known (a handover's diffs or the final code not saved): in no count below
+contract-changes.tsv	no_test_changed	no contract test itself was removed or altered: only lines around them or non-.py files changed, such as those the test run rewrites
+contract-changes.tsv	tests_changed	tests were removed or altered
+contract-changes.tsv	all_removed	of those, every contract test was removed
+contract-changes.tsv	all_back	of tests_changed, every removed or altered test was back at the end: a test of its name, not the implementer's altered version
+contract-changes.tsv	all_back_identical	of those, every one with the contract's text
+contract-changes.tsv	some_back	some were back, not all
+contract-changes.tsv	none_back	none was back
+contract-changes.tsv	none_back_resolved	of those, the task was resolved anyway (the hidden tests decide)
+contract-changes.tsv	tests_removed	of contract_file_changed, at least one test was removed
+contract-changes.tsv	git_unknown	of those, whether the implementer ran git stash or git checkout isn't known (no opencode.db): in no count below
+contract-changes.tsv	git_stash	of those, the implementer ran git stash
+contract-changes.tsv	git_checkout	of those, it ran git checkout
+contract-changes.tsv	git_either	of those, it ran one of the two
+ratios.tsv	check	main, or the sensitivity check, side analysis, robustness line or subgroup it belongs to
+ratios.tsv	comparison	first-named variant vs the second: the ratio is the first over the second
+ratios.tsv	measure	the measures' column (trials.tsv), or the statistic
+ratios.tsv	tasks	tasks in the comparison: a value in both variants, each the average of its trials over the repetitions (the geometric mean; for totals and per resolved task the ordinary mean)
+ratios.tsv	left_out	tasks that left it, without a trial for their value in a variant: no trial, unrunnable, unknown, or 0 where a ratio needs more
+ratios.tsv	left_out_why	per variant, how many tasks left and why ('no subagent context': no handover)
+ratios.tsv	removed	tasks the check left without a trial in one of the variants (it takes out trials: those with a time-out or cap hit, a retry, the protocol not held; repetitions.tsv counts them), or tasks outside the subgroup
+ratios.tsv	estimate	the geometric mean of the tasks' ratios (or the statistic named in measure)
+ratios.tsv	low	its 95 % interval: paired bootstrap, tasks resampled 10,000 times
+ratios.tsv	high	the interval's upper end
+ratios.tsv	p	the nine tests: two-sided sign-flip p value on the log ratios; else empty
+ratios.tsv	p_holm	p, Holm-adjusted over the nine tests whose variants ran (within this check)
+ratios.tsv	p_wilcoxon	Wilcoxon's signed-rank p value, exact: the robustness check
+ratios.tsv	p_wilcoxon_holm	p_wilcoxon, Holm-adjusted the same way
+ratios.tsv	noise	'indistinguishable from run-to-run noise': a test's p_holm ≥ 0.05, else an interval that holds 1
+token-types.tsv	comparison	first-named variant vs the second: the ratio is the first over the second
+token-types.tsv	agent	frontier or subagent (B has none)
+token-types.tsv	type	'cached input' (it repeats the session's previous request, computed offline), 'uncached input', 'output' (without reasoning), 'reasoning', 'newly computed' (the last three together) or 'all types' (context processed, as in tests.tsv)
+token-types.tsv	tasks	tasks with a value above 0 in both variants, each the geometric mean of its trials
+token-types.tsv	left_out	tasks that left it: no such tokens, or not known, in a variant
+token-types.tsv	estimate	the geometric mean of the tasks' ratios. The types' ratios don't add up to that of all types
+token-types.tsv	low	its 95 % interval: paired bootstrap, tasks resampled; no p value
+token-types.tsv	high	the interval's upper end
+token-types.tsv	noise	'indistinguishable from run-to-run noise': the interval holds 1
+token-types.tsv	share_a	the type's share of all the agent's tokens in the first-named variant (sums of the tasks' means, so large tasks count more): describes the variant, not the comparison
+token-types.tsv	share_b	the same, the second
+token-means.tsv	variant	the variant
+token-means.tsv	agent	'main agent' or 'subagents' (B has none); never summed (ADR 0006)
+token-means.tsv	trials	its trials that count with every kind known, of all repetitions; a trial without a handover has 0 subagent tokens
+token-means.tsv	cached_input	mean tokens per trial: input that repeats the session's previous request (computed offline, as in token-types.tsv)
+token-means.tsv	uncached_input	the rest of the input
+token-means.tsv	output	output, without reasoning
+token-means.tsv	reasoning	reasoning
+token-means.tsv	new	uncached input, output and reasoning together: the new tokens
+token-means.tsv	total	all four: the agent's context processed
+work-shares.tsv	variant	the variant
+work-shares.tsv	work	the type of work (measures/work.py): contract tests are writing them in P3 and approving them in P4; B's checks of its own work are exploring (checking needs an implement return)
+work-shares.tsv	column	the measures' column of its tokens
+work-shares.tsv	tokens	its mean tokens per trial (describe.tsv's mean)
+work-shares.tsv	share	tokens over the mean of frontier_total (describe.tsv's), the main agent's tokens
+setup-share.tsv	variant	the P variant
+setup-share.tsv	setup_trials	its trials with setup_tokens known, of all repetitions (none without an implement handover)
+setup-share.tsv	frontier_trials	its trials with frontier_total known, of all repetitions
+setup-share.tsv	setup_mean	the mean setup tokens: the main agent's context processed up to and including its first implement brief
+setup-share.tsv	frontier_mean	the mean frontier context processed, the whole trial
+setup-share.tsv	share	setup_mean / frontier_mean: the setup's share of the main agent's tokens
+break-even.tsv	variant	the P variant
+break-even.tsv	tasks	tasks both it and B ran with known computed tokens, each the mean of its trials over the repetitions
+break-even.tsv	estimate	(Σ B's frontier computed - Σ its frontier computed) / Σ its subagent computed: the subagent-to-frontier cost ratio per computed token at which it costs as much as B; GLM 18B to Qwen 3B is about 0.17
+break-even.tsv	low	its 95 % interval, tasks resampled
+break-even.tsv	high	the interval's upper end
+solved-in-both.tsv	comparison	first-named variant vs the second
+solved-in-both.tsv	measure	the measures' column compared over the trials that solved their task
+solved-in-both.tsv	both	tasks both variants solved. Here and in the next three columns, a task adds the share of its trial pairs, one trial from each variant, with that outcome
+solved-in-both.tsv	only_a	only the first-named solved
+solved-in-both.tsv	only_b	only the second solved
+solved-in-both.tsv	neither	neither solved
+solved-in-both.tsv	weighted_tasks	tasks with a weight above 0: each variant solved it in at least one trial. The weight is the share of pairs in which both solved it, what the task adds to both
+solved-in-both.tsv	tasks	of those, the ones with a value in both: the subset compared
+solved-in-both.tsv	estimate	the weighted geometric mean of their ratios, each from the geometric means of its solved trials: conditioned on outcome, descriptive
+solved-in-both.tsv	low	its 95 % interval: those tasks resampled, each with its weight
+solved-in-both.tsv	high	the interval's upper end
+subgroups.tsv	check	main, or the sensitivity check, side analysis, robustness line or subgroup it belongs to
+subgroups.tsv	comparison	first-named variant vs the second: the ratio is the first over the second
+subgroups.tsv	measure	the measures' column (trials.tsv), or the statistic
+subgroups.tsv	tasks	tasks in the comparison: a value in both variants, each the average of its trials over the repetitions (the geometric mean; for totals and per resolved task the ordinary mean)
+subgroups.tsv	left_out	tasks that left it, without a trial for their value in a variant: no trial, unrunnable, unknown, or 0 where a ratio needs more
+subgroups.tsv	left_out_why	per variant, how many tasks left and why ('no subagent context': no handover)
+subgroups.tsv	removed	tasks the check left without a trial in one of the variants (it takes out trials: those with a time-out or cap hit, a retry, the protocol not held; repetitions.tsv counts them), or tasks outside the subgroup
+subgroups.tsv	estimate	the geometric mean of the tasks' ratios (or the statistic named in measure)
+subgroups.tsv	low	its 95 % interval: paired bootstrap, tasks resampled 10,000 times
+subgroups.tsv	high	the interval's upper end
+subgroups.tsv	p	the nine tests: two-sided sign-flip p value on the log ratios; else empty
+subgroups.tsv	p_holm	p, Holm-adjusted over the nine tests whose variants ran (within this check)
+subgroups.tsv	p_wilcoxon	Wilcoxon's signed-rank p value, exact: the robustness check
+subgroups.tsv	p_wilcoxon_holm	p_wilcoxon, Holm-adjusted the same way
+subgroups.tsv	noise	'indistinguishable from run-to-run noise': a test's p_holm ≥ 0.05, else an interval that holds 1
+repetitions.tsv	check	'main', or the sensitivity check or side analysis, as in tests.tsv
+repetitions.tsv	variant	the variant
+repetitions.tsv	trials	its trials that count (not unrunnable) and that the check leaves in, of all repetitions
+repetitions.tsv	removed	its trials the check takes out; their task stays if it has another trial
+repetitions.tsv	tasks	tasks with a trial left
+repetitions.tsv	per_task	how many of these trials a task has, and how many tasks have that many. One without a value for a measure (no subagent context, say) leaves that measure's average
+counts.tsv	variant	the variant
+counts.tsv	trials	its trials: one per task and repetition (the one that counts); every count is of trials
+counts.tsv	unrunnable	infrastructure failures whose retries ran out: they have no part in a task's average
+counts.tsv	finished	stop reason finished (own end or empty answer)
+counts.tsv	time_out	stop reason time-out
+counts.tsv	cap_hit	stop reason cap hit (step, output, disk or memory cap)
+counts.tsv	stop_unknown	no stop reason recorded
+counts.tsv	resolved	resolved
+counts.tsv	not_graded	trials that count, without a grade (a time-out or cap hit among them counts as not solved)
+counts.tsv	collection_errors	unresolved because their code kept the hidden tests from being collected
+counts.tsv	retried	trials that needed more than one attempt; empty without attempts.tsv
+counts.tsv	interrupted_attempts	attempts that ended as infrastructure failures
+counts.tsv	interrupted_seconds	their time
+counts.tsv	interrupted_frontier_total	their frontier context processed (the relay's record)
+counts.tsv	interrupted_subagent_total	their subagent context processed
+counts.tsv	no_subagent_context	P variants: trials without subagent context (no handover); they leave their task's average in the subagent comparisons
+counts.tsv	no_implement_handover	P variants: trials without an implement handover
+counts.tsv	relay_disagrees	trials whose opencode.db disagrees with the relay's record (a time-out's last answer, say): kept, as decided
+counts.tsv	flagged	trials with something the measures couldn't read (their flags column)
+describe.tsv	variant	the variant
+describe.tsv	column	the measures' column (trials.tsv; its meaning in the measures' columns.tsv)
+describe.tsv	trials	the variant's trials that count (not unrunnable), of all repetitions
+describe.tsv	known	of those, with a value
+describe.tsv	mean	those trials' mean; for a flag, the share where it holds
+describe.tsv	low	its 95 % interval: tasks resampled, each with all its trials
+describe.tsv	high	the interval's upper end
+describe.tsv	median	those trials' median
+noise.tsv	variant	the variant
+noise.tsv	measure	the measures' column
+noise.tsv	tasks	tasks with a value in both rounds (0 in subagent context: left out)
+noise.tsv	estimate	geometric mean over tasks of the second round's value over the first's
+noise.tsv	low	its 95 % interval, tasks resampled
+noise.tsv	high	the interval's upper end
+noise.tsv	spread	standard deviation of the tasks' log drift; its variance is twice one trial's run-to-run noise variance
+noise.tsv	flips	tasks solved in one round and not in the other
+noise.tsv	flip_of	tasks with an outcome in both rounds (an ungraded time-out or cap hit: not solved)
+noise-split.tsv	comparison	first-named variant vs the second
+noise-split.tsv	measure	the measures' column
+noise-split.tsv	tasks	calibration tasks with a value in both variants in both rounds
+noise-split.tsv	spread_between	SD of the tasks' log ratios between the variants, both rounds pooled
+noise-split.tsv	spread_noise	the part of it run-to-run noise explains: both variants' noise
+noise-split.tsv	spread_effect	the rest: the effect differing from task to task (0 if noise is larger)
+noise-split.tsv	noise_share	run-to-run noise's share of the variance between the variants (at most 1)
+detectable.tsv	source	where the spread comes from: 'planning value (analysis-plan.md)' or the 'calibration batch'
+detectable.tsv	comparison	the comparison it is for; empty for a planning value
+detectable.tsv	measure	the measures' column; empty for a planning value
+detectable.tsv	repetitions	how many trials of each variant a task's ratio averages: 1, or as many as the study has repetitions
+detectable.tsv	spread	standard deviation of the tasks' log ratios; with several repetitions, from noise-split.tsv: √(spread_effect² + spread_noise² / repetitions)
+detectable.tsv	tasks	tasks the test is over: 91 (the main tasks), or the comparison's own in the study
+detectable.tsv	alpha_name	'uncorrected', or 'Holm's first step' over the nine tests that ran
+detectable.tsv	alpha	the test's two-sided level
+detectable.tsv	decrease	the smallest decrease of the geometric-mean ratio it finds, as a share
+detectable.tsv	increase	the smallest increase
+cost-quality.tsv	variant	the variant
+cost-quality.tsv	compute_trials	its trials that count (not unrunnable) with a known compute cost, of all repetitions
+cost-quality.tsv	compute_pflop	geometric mean over tasks of compute cost, PFLOP, each task's the geometric mean of its trials
+cost-quality.tsv	compute_low	its 95 % interval, tasks resampled
+cost-quality.tsv	compute_high	the interval's upper end
+cost-quality.tsv	graded_trials	its trials that count with an outcome, of all repetitions (an ungraded time-out or cap hit: not solved)
+cost-quality.tsv	solved	the mean over tasks of the share of its trials that solved it
+cost-quality.tsv	solved_low	its 95 % interval
+cost-quality.tsv	solved_high	the interval's upper end

@@ -1,0 +1,9 @@
+variant	subset	verdict	trials	no_implement	not_graded	judged	valid	not_valid	cant_be_judged	valid_low	valid_high	weak_trials	weak_returns	strict_trials	strict_returns
+p3	all tasks	own correct code or the official fix	1001	0	0	1001	495	489	17	0.4945054945054945	0.5114885114885115	78	79	1	1
+p3	all tasks	the official fix alone	1001	0	0	1001	283	695	23	0.2827172827172827	0.30569430569430567	0	0	0	0
+p3	tasks that define names or acceptance criteria	own correct code or the official fix	341	0	0	341	197	139	5	0.5777126099706745	0.592375366568915	14	14	0	0
+p3	tasks that define names or acceptance criteria	the official fix alone	341	0	0	341	105	230	6	0.30791788856304986	0.3255131964809384	0	0	0	0
+p4	all tasks	own correct code or the official fix	1001	0	0	1001	533	457	11	0.5324675324675324	0.5434565434565435	81	84	12	13
+p4	all tasks	the official fix alone	1001	0	0	1001	314	672	15	0.31368631368631367	0.32867132867132864	0	0	0	0
+p4	tasks that define names or acceptance criteria	own correct code or the official fix	341	0	0	341	210	126	5	0.6158357771260997	0.6304985337243402	20	20	2	2
+p4	tasks that define names or acceptance criteria	the official fix alone	341	0	0	341	125	208	8	0.36656891495601174	0.39002932551319647	0	0	0	0

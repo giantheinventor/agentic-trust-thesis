@@ -1,12 +1,15 @@
-"""The analysis' command (ticket 27): every table and figure analysis-plan.md names, from the measures of one study.
+"""The analysis' command (tickets 27, main-runs/02 and main-runs/03): every table and figure analysis-plan.md names,
+and every other number and figure of the thesis's results, from the measures of the experiment's repetitions.
 
     python -m analysis MEASURES [MEASURES …] --out OUT_DIR [--attempts FILE …] [--calibration ROUND1 ROUND2]
                        [--reps N]
 
-MEASURES is an output folder of python -m measures (trials.tsv, handovers.tsv), one per study that holds the trials
-that count; together they must have one trial per task and variant. --attempts is each study's attempts.tsv (retries
-and interrupted attempts). --calibration is the measures output of the calibration batch's two rounds. --reps lowers
-the 10,000 resamples and name swaps, for a quick look only. analysis/README.md lists every output.
+MEASURES is an output folder of python -m measures (trials.tsv, handovers.tsv, returns.tsv), one per repetition,
+named after the folder it is in (trials/main-2/measures is main-2); each has one trial per task and variant, and the
+comparisons average a task's trials over them. --attempts is one repetition's attempts.tsv (retries and interrupted
+attempts), in the folder the repetition is named after: one --attempts per repetition, or none. --calibration is the
+measures output of the calibration batch's two rounds. --reps lowers the 10,000 resamples and name swaps, for a quick
+look only. analysis/README.md lists every output.
 
 The parser's disagreement with the relay and a time-out's missing diffs don't stop it, nor drop a trial (the ticket's
 comments of 2026-12-02): such a trial counts as it is, and counts.tsv says how many there are.
@@ -41,8 +44,10 @@ def analyse(measures: list[Path], out: Path, attempts: list[Path], calibration: 
         [f"resamples and name swaps: {stats.REPS} (not the plan's 10,000)"] if stats.REPS != 10_000 else [])
     results = run(study, inputs, rounds)
     write(out, results)
-    print(f"{len(study.trials)} trials of {len(study.variants)} variants on {len(study.tasks)} tasks; "
-          f"{len(results.tables) + 4} outputs in {out} (outputs.tsv lists them, report.md shows them)")
+    print(f"{len(study.rows)} trials of {len(study.variants)} variants on {len(study.tasks)} tasks in "
+          f"{len(study.repetitions)} repetition(s); "
+          f"{len(results.tables) + len(results.figures) + 3} outputs in {out} (outputs.tsv lists them, report.md shows "
+          f"them)")
 
 
 if __name__ == "__main__":

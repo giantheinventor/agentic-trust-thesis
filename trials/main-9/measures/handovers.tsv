@@ -1,0 +1,638 @@
+trial	handover	role	started	status	resumed	brief_tokens	return_tokens	return_status	wait_ms	wait_net_ms	unusable_returns	re_prompts	re_prompt_tokens	usable_first_time	report_failure	code_lines
+aallan__vera-662_interface__p0	1	implement	True	completed	False	1057	424		232545	232544.52577985823	0	0	0	True	False	46
+aallan__vera-662_interface__p0	2	implement	True	completed	False	1438	633		74241	74240.5498098433	0	0	0	True	False	29
+aallan__vera-662_interface__p0	3	implement	True	completed	False	1165	632		181964	181963.6002097614	0	0	0	True	False	19
+aallan__vera-662_interface__p1	1	implement	True	completed	False	1236	427		191943	191941.78817377612	0	0	0	True	False	40
+aallan__vera-662_interface__p2	1	implement	True	completed	False	1020	332	done	61387	61386.713013879955	0	0	0	True	False	14
+aallan__vera-662_interface__p3	1	implement	True	completed	False	712	353	done	273767	273766.257911928	0	0	0	True	False	72
+aallan__vera-662_interface__p4	1	test	True	completed	False	1169	555	done	115721	115720.59788890556	0	0	0	True	False	0
+aallan__vera-662_interface__p4	2	implement	True	completed	False	1455	740	done	314843	314842.3408587761	0	0	0	True	False	99
+agentscope-ai__qwenpaw-3278__p0	1	implement	True	completed	False	1089	486		34139	34138.90383395925	0	0	0	True	False	40
+agentscope-ai__qwenpaw-3278__p1	1	implement	True	completed	False	1180	411		27159	27158.948718585074	0	0	0	True	False	180
+agentscope-ai__qwenpaw-3278__p2	1	implement	True	completed	False	851	508	done	112009	112008.8348262161	0	0	0	True	False	87
+agentscope-ai__qwenpaw-3278__p3	1	implement	True	completed	False	773	466	done	456632	456631.2427621037	0	0	0	True	False	99
+agentscope-ai__qwenpaw-3278__p4	1	test	True	completed	False	1112	436	done	188439	188438.79744665325	0	0	0	True	False	0
+agentscope-ai__qwenpaw-3278__p4	2	implement	True	completed	False	780	478	done	283215	283213.76584205776	0	0	0	True	False	64
+agentscope-ai__qwenpaw-3278__p4	3	test	True	completed	False	570	189	done	24376	24375.88879263401	0	0	0	True	False	0
+agronholm__anyio-1121__p0	1	implement	True	completed	False	954	563		1345494	1345492.4844145365	0	0	0	True	False	114
+agronholm__anyio-1121__p1	1	implement	True	completed	False	952	575		76946	76945.67590719461	0	0	0	True	False	34
+agronholm__anyio-1121__p2	1	implement	True	completed	False	1457	422	done	2817147	2817143.742467396	0	0	0	True	False	3145
+agronholm__anyio-1121__p3	1	implement	True	completed	False	1305	560	done	100217	100216.69233293086	0	0	0	True	False	24
+agronholm__anyio-1121__p4	1	test	True	completed	False	1092	390	done	84598	84597.70882246271	0	0	0	True	False	0
+agronholm__anyio-1121__p4	2	implement	True	completed	False	1240	668	done	429619	429618.30613068864	0	0	0	True	False	72
+agronholm__anyio-1134__p0	1	implement	True	completed	False	1292	394		93157	93156.6260534972	0	0	0	True	False	76
+agronholm__anyio-1134__p1	1	implement	True	completed	False	1813	751		174725	174724.61583688855	0	0	0	True	False	73
+agronholm__anyio-1134__p2	1	implement	True	completed	False	1213	454	done	407588	407587.5035720058	0	0	0	True	False	61
+agronholm__anyio-1134__p3	1	implement	True	completed	False	1201	224	done	48161	48160.87164745107	0	0	0	True	False	15
+agronholm__anyio-1134__p4	1	test	True	completed	False	762	290	done	20983	20982.80959156528	0	0	0	True	False	0
+agronholm__anyio-1134__p4	2	implement	True	completed	False	813	403	done	41810	41809.657922424376	0	0	0	True	False	17
+alibaba__opensandbox-426__p0	1	implement	True	completed	False	1418	417		111499	111498.81549195945	0	0	0	True	False	129
+alibaba__opensandbox-426__p1	1	implement	True	completed	False	1647	560		123200	123199.59718668833	0	0	0	True	False	87
+alibaba__opensandbox-426__p2	1	implement	True	completed	False	2636	489	done	170860	170859.35156712309	0	0	0	True	False	165
+alibaba__opensandbox-426__p3	1	implement	True	completed	False	1585	473	done	66176	66175.10674616694	0	0	0	True	False	144
+alibaba__opensandbox-426__p4	1	test	True	completed	False	1637	460	done	116754	116753.65112749487	0	0	0	True	False	0
+alibaba__opensandbox-426__p4	2	implement	True	completed	False	1439	498	partial	169766	169765.65851707384	0	0	0	True	False	119
+alibaba__opensandbox-816__p0	1	implement	True	completed	False	1695	669		121511	121510.66678256169	0	0	0	True	False	101
+alibaba__opensandbox-816__p1	1	implement	True	completed	False	1090	584		70787	70786.90208167583	0	0	0	True	False	109
+alibaba__opensandbox-816__p2	1	implement	True	completed	False	1318	289	done	80338	80337.65220456943	1	1	189898	False	False	68
+alibaba__opensandbox-816__p3	1	implement	True	completed	False	1027	739	done	108531	108530.5115515776	0	0	0	True	False	55
+alibaba__opensandbox-816__p4	1	test	True	completed	False	1400	477	done	487096	487093.35721573234	0	0	0	True	False	0
+alibaba__opensandbox-816__p4	2	implement	True	completed	False	1280	571	done	230739	230737.14056511968	0	0	0	True	False	77
+apache__iceberg-python-3295__p0	1	implement	True	completed	False	996	533		197791	197790.1982053034	0	0	0	True	False	65
+apache__iceberg-python-3295__p1	1	implement	True	completed	False	1243	362		83909	83908.69875067472	0	0	0	True	False	50
+apache__iceberg-python-3295__p2	1	implement	True	completed	False	1480	894	done	70842	70841.52318519354	0	0	0	True	False	50
+apache__iceberg-python-3295__p3	1	implement	True	completed	False	953	403	done	54685	54684.13121992722	0	0	0	True	False	80
+apache__iceberg-python-3295__p4	1	test	True	completed	False	1231	446	done	48440	48439.516339972615	0	0	0	True	False	0
+apache__iceberg-python-3295__p4	2	implement	True	completed	False	1158	449	done	87698	87697.46060962975	0	0	0	True	False	61
+astronomy-commons__hats-648__p0	1	implement	True	completed	False	707	485		27941	27940.962536618114	0	0	0	True	False	26
+astronomy-commons__hats-648__p1	1	implement	True	completed	False	1002	388		55158	55157.93080412969	0	0	0	True	False	53
+astronomy-commons__hats-648__p2	1	implement	True	completed	False	1363	747	done	58462	58461.89499198273	0	0	0	True	False	65
+astronomy-commons__hats-648__p3	1	implement	True	completed	False	781	520	partial	170769	170768.67812141404	0	0	0	True	False	55
+astronomy-commons__hats-648__p4	1	test	True	completed	False	757	301	done	50958	50957.900568742305	0	0	0	True	False	0
+astronomy-commons__hats-648__p4	2	implement	True	completed	False	502	249	done	50420	50419.95786463842	0	0	0	True	False	35
+astronomy-commons__lsdb-1349__p0	1	implement	True	completed	False	117	794		11369	11368.940418638289	0	0	0	True	False	0
+astronomy-commons__lsdb-1349__p1	1	implement	True	completed	False	1319	619		325742	325741.4742469862	0	0	0	True	False	95
+astronomy-commons__lsdb-1349__p2	1	implement	True	completed	False	1919	957	done	837217	837215.9553689957	0	0	0	True	False	160
+astronomy-commons__lsdb-1349__p3	1	implement	True	completed	False	1225	779	partial	425533	425531.96941147745	0	0	0	True	False	105
+astronomy-commons__lsdb-1349__p4	1	test	True	completed	False	1519	655	done	144190	144189.63524471968	0	0	0	True	False	0
+astronomy-commons__lsdb-1349__p4	2	test	True	completed	False	456	447	done	102841	102840.87556086853	0	0	0	True	False	0
+astronomy-commons__lsdb-1349__p4	3	implement	True	completed	False	1269	698	partial	390596	390594.8995892927	1	1	575300	False	False	81
+astropy__astropy-19438__p0	1	implement	True	completed	False	1961	462		100747	100746.16862230748	0	0	0	True	False	68
+astropy__astropy-19438__p1	1	implement	True	completed	False	1887	602		352991	352989.658655677	0	0	0	True	False	146
+astropy__astropy-19438__p2	1	implement	True	completed	False	2346	644	done	147079	147078.24310809	0	0	0	True	False	63
+astropy__astropy-19438__p3	1	implement	True	completed	False	1395	486	done	69795	69794.80034865439	0	0	0	True	False	39
+astropy__astropy-19438__p4	1	test	True	completed	False	1018	284	done	78267	78266.40612679347	0	0	0	True	False	0
+astropy__astropy-19438__p4	2	implement	True	completed	False	1372	406	done	79110	79109.43125713617	0	0	0	True	False	67
+beever-ai__beever-atlas-102__p0	1	implement	True	completed	False	1648	644		165397	165396.77560900152	0	0	0	True	False	85
+beever-ai__beever-atlas-102__p1	1	implement	True	completed	False	1536	475		107305	107304.88263472915	0	0	0	True	False	82
+beever-ai__beever-atlas-102__p2	1	implement	True	completed	False	1238	545	done	496711	496710.6128291823	0	0	0	True	False	86
+beever-ai__beever-atlas-102__p3	1	implement	True	completed	False	1165	305	done	62855	62854.924287665635	0	0	0	True	False	39
+beever-ai__beever-atlas-102__p4	1	test	True	completed	False	1483	623	done	246263	246262.75777836516	0	0	0	True	False	0
+beever-ai__beever-atlas-102__p4	2	test	True	completed	False	1247	502	done	133133	133132.6529435739	0	0	0	True	False	0
+beever-ai__beever-atlas-102__p4	3	implement	True	completed	False	1320	773	partial	213891	213890.4915984571	0	0	0	True	False	77
+beever-ai__beever-atlas-102__p4	4	test	True	completed	False	792	282	done	42536	42535.82600426301	0	0	0	True	False	0
+celestoai__smolvm-172__p0	1	implement	True	completed	False	3580	778		370001	370000.4789175689	0	0	0	True	False	240
+celestoai__smolvm-172__p1	1	implement	True	completed	False	461	360		26180	26179.951927457005	0	0	0	True	False	15
+celestoai__smolvm-172__p1	2	implement	True	completed	False	937	342		50585	50584.92608698085	0	0	0	True	False	62
+celestoai__smolvm-172__p1	3	implement	True	completed	False	1769	479		75349	75348.93865005672	0	0	0	True	False	118
+celestoai__smolvm-172__p2	1	implement	True	completed	False	2199	598	done	226335	226334.50995389372	0	0	0	True	False	193
+celestoai__smolvm-172__p3	1	implement	True	completed	False	1876	507	partial	468345	468344.3290579878	0	0	0	True	False	196
+celestoai__smolvm-172__p4	1	test	True	completed	False	1609	562	done	132943	132942.84866799787	0	0	0	True	False	0
+celestoai__smolvm-172__p4	2	test	True	completed	True	572	442	done	43316	43315.95234562084	0	0	0	True	False	0
+celestoai__smolvm-172__p4	3	implement	True	completed	False	2676	600	done	187227	187226.63640701026	0	0	0	True	False	301
+con__nwb2bids-347_interface__p0	1	implement	True	completed	False	1259	390		207230	207229.5643980801	0	0	0	True	False	38
+con__nwb2bids-347_interface__p1	1	implement	True	completed	False	1407	426		123761	123760.61944296956	0	0	0	True	False	34
+con__nwb2bids-347_interface__p2	1	implement	True	completed	False	1224	566	done	269493	269492.6682894416	0	0	0	True	False	53
+con__nwb2bids-347_interface__p3	1	implement	True	completed	False	1177	524	done	63191	63190.874169006944	0	0	0	True	False	74
+con__nwb2bids-347_interface__p4	1	test	True	completed	False	1019	575	done	115123	115122.58709953353	0	0	0	True	False	0
+con__nwb2bids-347_interface__p4	2	test	True	completed	True	475	239	done	24342	24341.8027253896	0	0	0	True	False	0
+con__nwb2bids-347_interface__p4	3	implement	True	completed	False	1162	673	done	507576	507575.1184929386	0	0	0	True	False	34
+conan-io__conan-19735_interface__p0	1	implement	True	completed	False	1023	242		16989	16988.90966403857	0	0	0	True	False	12
+conan-io__conan-19735_interface__p1	1	implement	True	completed	False	777	238		10536	10535.911246355623	0	0	0	True	False	20
+conan-io__conan-19735_interface__p2	1	implement	True	completed	False	935	416	done	29810	29809.80233144015	0	0	0	True	False	19
+conan-io__conan-19735_interface__p3	1	implement	True	completed	False	755	297	done	34117	34116.92117937654	0	0	0	True	False	11
+conan-io__conan-19735_interface__p4	1	test	True	completed	False	964	335	done	24178	24177.91543777287	0	0	0	True	False	0
+conan-io__conan-19735_interface__p4	2	implement	True	completed	False	894	417	done	25872	25871.782527331263	0	0	0	True	False	18
+conan-io__conan-19750__p0	1	implement	True	completed	False	809	468		123931	123930.82197070494	0	0	0	True	False	26
+conan-io__conan-19750__p1	1	implement	True	completed	False	1134	378		90441	90440.84971107915	0	0	0	True	False	38
+conan-io__conan-19750__p2	1	implement	True	completed	False	1571	565	done	63935	63934.83817897737	0	0	0	True	False	25
+conan-io__conan-19750__p3	1	implement	True	completed	False	728	387	done	103096	103095.79320028797	0	0	0	True	False	27
+conan-io__conan-19750__p4	1	test	True	completed	False	765	254	done	26092	26091.94842009619	0	0	0	True	False	0
+conan-io__conan-19750__p4	2	test	True	completed	False	470	307	done	32465	32464.751472845674	0	0	0	True	False	0
+conan-io__conan-19750__p4	3	implement	True	completed	False	797	521	done	29479	29478.69820305705	0	0	0	True	False	21
+containers__ramalama-2487__p0	1	implement	True	completed	False	1062	630		41905	41904.87014848739	0	0	0	True	False	50
+containers__ramalama-2487__p1	1	implement	True	completed	False	587	283		70653	70652.88242704421	0	0	0	True	False	42
+containers__ramalama-2487__p2	1	implement	True	completed	False	941	412	done	80539	80538.84184233472	0	0	0	True	False	76
+containers__ramalama-2487__p3	1	implement	True	completed	False	862	366	done	47245	47244.92078309879	0	0	0	True	False	47
+containers__ramalama-2487__p4	1	test	True	completed	False	1042	630	done	66451	66450.9159136787	0	0	0	True	False	0
+containers__ramalama-2487__p4	2	test	True	completed	False	880	418	done	90126	90125.71732823178	0	0	0	True	False	0
+containers__ramalama-2487__p4	3	implement	True	completed	False	1120	488	partial	88889	88888.65269677341	0	0	0	True	False	41
+containers__ramalama-2487__p4	4	test	True	completed	False	674	229	done	26905	26904.729508534074	0	0	0	True	False	0
+copier-org__copier-2646__p0	1	implement	True	completed	False	1128	619		145189	145188.74214844406	0	0	0	True	False	146
+copier-org__copier-2646__p1	1	implement	True	completed	False	1446	641		156388	156387.78556623682	0	0	0	True	False	126
+copier-org__copier-2646__p2	1	implement	True	completed	False	1165	662	done	102170	102169.7729929164	0	0	0	True	False	177
+copier-org__copier-2646__p3	1	implement	True	completed	False	825	275	done	100261	100260.83844766393	0	0	0	True	False	106
+copier-org__copier-2646__p4	1	test	True	completed	False	856	415	done	269586	265095.7495149821	0	0	0	True	False	0
+copier-org__copier-2646__p4	2	implement	True	completed	False	785	290	done	75258	75257.38824865967	0	0	0	True	False	103
+cpp-linter__cpp-linter-hooks-206_interface__p0	1	implement	True	completed	False	1428	411		120903	120902.83083130792	0	0	0	True	False	76
+cpp-linter__cpp-linter-hooks-206_interface__p1	1	implement	True	completed	False	685	613		124654	124653.85404033214	0	0	0	True	False	20
+cpp-linter__cpp-linter-hooks-206_interface__p2	1	implement	True	completed	False	1339	441	done	385507	385506.4107307866	0	0	0	True	False	67
+cpp-linter__cpp-linter-hooks-206_interface__p3	1	implement	True	completed	False	1194	438	done	91953	91952.75519953296	0	0	0	True	False	57
+cpp-linter__cpp-linter-hooks-206_interface__p4	1	test	True	completed	False	937	328	done	44740	44739.91940660402	0	0	0	True	False	0
+cpp-linter__cpp-linter-hooks-206_interface__p4	2	implement	True	completed	False	788	445	done	726128	726127.6305117384	0	0	0	True	False	57
+cs-si__eodag-2176__p0	1	implement	True	completed	False	1119	393		76541	76540.61457541212	0	0	0	True	False	74
+cs-si__eodag-2176__p1	1	implement	True	completed	False	1359	416		78924	78923.78711921722	0	0	0	True	False	31
+cs-si__eodag-2176__p2	1	implement	True	completed	False	788	237	done	90230	90229.55112254247	0	0	0	True	False	62
+cs-si__eodag-2176__p3	1	implement	True	completed	False	917	401	done	204997	204996.59810590371	0	0	0	True	False	24
+cs-si__eodag-2176__p4	1	test	True	completed	False	1621	671	done	82038	82037.73307549953	0	0	0	True	False	0
+cs-si__eodag-2176__p4	2	implement	True	completed	False	1096	251	done	41494	41493.90285374224	0	0	0	True	False	15
+dagster-io__dagster-33605__p0	1	implement	True	completed	False	1161	380		414919	414918.7318862006	0	0	0	True	False	8
+dagster-io__dagster-33605__p1	1	implement	True	completed	False	913	516		264919	264917.9892086014	0	0	0	True	False	10
+dagster-io__dagster-33605__p2	1	implement	True	completed	False	1053	585	done	631002	631000.074692674	0	0	0	True	False	9
+dagster-io__dagster-33605__p3	1	implement	True	completed	False	861	485	done	751724	751723.8520147055	0	0	0	True	False	5
+dagster-io__dagster-33605__p4	1	test	True	completed	False	1094	507	done	132362	132361.54948900267	0	0	0	True	False	0
+dagster-io__dagster-33605__p4	2	implement	True	completed	False	1033	688	partial	542103	542101.7573712133	0	0	0	True	False	28
+dagster-io__dagster-33605__p4	3	test	True	completed	False	816	217	done	46354	46353.78679744527	0	0	0	True	False	0
+databricks__dbt-databricks-1428__p0	1	implement	True	completed	False	981	344		287617	287616.57550363615	0	0	0	True	False	31
+databricks__dbt-databricks-1428__p1	1	implement	True	completed	False	1160	338		72116	72115.70925832167	0	0	0	True	False	34
+databricks__dbt-databricks-1428__p2	1	implement	True	completed	False	1394	335	done	94979	94978.61810233071	0	0	0	True	False	36
+databricks__dbt-databricks-1428__p3	1	implement	True	completed	False	1335	475	done	520971	520969.59052337706	0	0	0	True	False	46
+databricks__dbt-databricks-1428__p4	1	test	True	completed	False	1112	524	done	294556	294555.1086833179	0	0	0	True	False	0
+databricks__dbt-databricks-1428__p4	2	test	True	completed	False	689	383	done	67017	67016.48098184541	0	0	0	True	False	0
+databricks__dbt-databricks-1428__p4	3	implement	True	completed	False	1127	851	done	516257	516255.54594422504	0	0	0	True	False	63
+databricks__dbt-databricks-1428__p4	4	test	True	completed	False	507	358	done	153386	153385.8038657941	0	0	0	True	False	0
+delgan__loguru-1451__p0	1	implement	True	completed	False	1433	436		188622	188621.51348407194	0	0	0	True	False	55
+delgan__loguru-1451__p1	1	implement	True	completed	False	1145	447		160436	160435.91612834856	0	0	0	True	False	44
+delgan__loguru-1451__p2	1	implement	True	completed	False	989	392	done	340979	340978.76846762	0	0	0	True	False	47
+delgan__loguru-1451__p3	1	implement	True	completed	False	1173	555	done	173192	173191.6773484163	0	0	0	True	False	51
+delgan__loguru-1451__p4	1	test	True	completed	False	1031	334	done	134787	134786.81576483697	0	0	0	True	False	0
+delgan__loguru-1451__p4	2	implement	True	completed	False	969	594	partial	217503	217502.61847253144	0	0	0	True	False	52
+delgan__loguru-1451__p4	3	test	True	completed	False	290	151	done	10048	10047.967463314533	0	0	0	True	False	0
+deltares__hydrolib-core-1049_interface__p0	1	implement	True	completed	False	489	114		19067	19066.90103300661	0	0	0	True	False	2
+deltares__hydrolib-core-1049_interface__p1	1	implement	True	completed	False	895	393		55664	55663.68821601942	0	0	0	True	False	39
+deltares__hydrolib-core-1049_interface__p2	1	implement	True	completed	False	885	424	done	39561	39560.67798311263	0	0	0	True	False	10
+deltares__hydrolib-core-1049_interface__p3	1	implement	True	completed	False	700	269	done	57342	57341.6352349408	0	0	0	True	False	14
+deltares__hydrolib-core-1049_interface__p4	1	test	True	completed	False	742	369	done	56883	56882.38520276919	0	0	0	True	False	0
+deltares__hydrolib-core-1049_interface__p4	2	implement	True	completed	False	764	368	done	63746	63745.59813430905	0	0	0	True	False	2
+genericmappingtools__pygmt-4463__p0	1	implement	True	completed	False	2216	484		102525	102524.7907183133	0	0	0	True	False	146
+genericmappingtools__pygmt-4463__p1	1	implement	True	completed	False	2543	638		232088	232087.3957709521	0	0	0	True	False	135
+genericmappingtools__pygmt-4463__p2	1	implement	True	completed	False	1586	721	done	178861	178860.4831890799	0	0	0	True	False	131
+genericmappingtools__pygmt-4463__p3	1	implement	True	completed	False	2025	983	partial	249229	249228.55040682107	0	0	0	True	False	190
+genericmappingtools__pygmt-4463__p4	1	test	True	completed	False	1566	283	done	141538	141537.74044552073	0	0	0	True	False	0
+genericmappingtools__pygmt-4463__p4	2	test	True	completed	True	579	243	done	34934	34933.94749808684	0	0	0	True	False	0
+genericmappingtools__pygmt-4463__p4	3	implement	True	completed	False	1822	655	partial	829649	829641.1844140626	0	0	0	True	False	288
+genericmappingtools__pygmt-4463__p4	4	implement	True	completed	True	639	458	done	706416	706411.591790881	0	0	0	True	False	106
+getmoto__moto-9841__p0	1	implement	True	completed	False	559	326		50846	50845.929041136056	0	0	0	True	False	7
+getmoto__moto-9841__p1	1	implement	True	completed	False	628	197		48798	48797.9488806352	0	0	0	True	False	7
+getmoto__moto-9841__p2	1	implement	True	completed	False	876	323	done	90836	90835.85520960763	0	0	0	True	False	12
+getmoto__moto-9841__p3	1	implement	False	error	False	704			36	36.0	0	0	0			
+getmoto__moto-9841__p3	2	implement	True	completed	False	785	608	done	256250	256249.6647774242	0	0	0	True	False	30
+getmoto__moto-9841__p4	1	test	True	completed	False	894	545	done	138545	138544.6733898297	0	0	0	True	False	0
+getmoto__moto-9841__p4	2	implement	True	completed	False	795	484	done	268707	268706.3953453377	0	0	0	True	False	7
+getmoto__moto-9903__p0	1	implement	True	completed	False	845	325		21855	21854.928987119347	0	0	0	True	False	7
+getmoto__moto-9903__p1	1	implement	True	completed	False	570	318		38308	38307.92880783975	0	0	0	True	False	1
+getmoto__moto-9903__p2	1	implement	True	completed	False	667	206	done	42296	42295.91225544363	0	0	0	True	False	2
+getmoto__moto-9903__p3	1	implement	True	completed	False	734	400	done	162554	162553.82565641403	0	0	0	True	False	61
+getmoto__moto-9903__p4	1	test	True	completed	False	681	296	done	30913	30912.954594299197	0	0	0	True	False	0
+getmoto__moto-9903__p4	2	implement	True	completed	False	928	389	done	58585	58584.881844967604	0	0	0	True	False	4
+graphistry__pygraphistry-1107_interface__p0	1	implement	True	completed	False	2386	566		427670	427669.4868263602	0	0	0	True	False	103
+graphistry__pygraphistry-1107_interface__p1	1	implement	True	completed	False	1780	769		380912	380911.5933235623	0	0	0	True	False	116
+graphistry__pygraphistry-1107_interface__p2	1	implement	True	completed	False	1767	647	done	167552	167551.41101949662	0	0	0	True	False	123
+graphistry__pygraphistry-1107_interface__p3	1	implement	True	completed	False	1340	945	done	215895	215894.4190186262	0	0	0	True	False	67
+graphistry__pygraphistry-1107_interface__p4	1	test	True	completed	False	1167	360	done	72463	72462.7569238767	0	0	0	True	False	0
+graphistry__pygraphistry-1107_interface__p4	2	implement	True	completed	False	1456	734	done	249733	249732.43667370826	0	0	0	True	False	137
+graphistry__pygraphistry-1277__p0	1	explore	True	completed	False	724	5237		89243	89242.65750565752	0	0	0	True	False	
+graphistry__pygraphistry-1277__p0	2	explore	True	completed	False	769	4033		67149	67148.8307977803	0	0	0	True	False	
+graphistry__pygraphistry-1277__p0	3	implement	True	completed	False	2348	652		1276864	1276862.563353438	0	0	0	True	False	226
+graphistry__pygraphistry-1277__p1	1	explore	True	completed	False	500	3650		73696	73695.72749687731	0	0	0	True	False	
+graphistry__pygraphistry-1277__p1	2	explore	True	completed	False	435	3789		67540	67539.84757509083	0	0	0	True	False	
+graphistry__pygraphistry-1277__p1	3	implement	True	completed	False	2642	441		345277	345276.50954224914	0	0	0	True	False	111
+graphistry__pygraphistry-1277__p2	1	implement	True	completed	False	2875	1150	done	1167684	1167681.9199641384	0	0	0	True	False	207
+graphistry__pygraphistry-1277__p3	1	implement	True	completed	False	2536	751	done	608322	608321.3882486597	0	0	0	True	False	108
+graphistry__pygraphistry-1277__p4	1	test	True	completed	False	1939	1163	done	205086	205085.64591953903	0	0	0	True	False	0
+graphistry__pygraphistry-1277__p4	2	implement	True	completed	False	2640	824	done	761251	761249.0782666244	0	0	0	True	False	230
+graphistry__pygraphistry-1277__p4	3	test	True	completed	True	1260	544	done	216393	216392.09156933427	0	0	0	True	False	0
+harumiweb__exstruct-113__p0	1	implement	True	completed	False	1626	939		194302	194300.8188734278	0	0	0	True	False	232
+harumiweb__exstruct-113__p1	1	implement	True	completed	False	1458	474		104839	104838.41304232925	0	0	0	True	False	112
+harumiweb__exstruct-113__p2	1	implement	True	completed	False	1417	783	done	81051	81050.26004651934	0	0	0	True	False	74
+harumiweb__exstruct-113__p3	1	implement	True	completed	False	1443	658	done	240401	240399.9379751496	0	0	0	True	False	849
+harumiweb__exstruct-113__p4	1	test	True	completed	False	1341	391	done	126065	126064.21800335869	0	0	0	True	False	0
+harumiweb__exstruct-113__p4	2	implement	True	completed	False	1369	916	done	152526	152525.58864878863	0	0	0	True	False	79
+hiero-ledger__hiero-sdk-python-1914_interface__p0	1	implement	True	completed	False	1607	622		250573	250572.81382628903	0	0	0	True	False	219
+hiero-ledger__hiero-sdk-python-1914_interface__p1	1	implement	True	completed	False	1748	849		182870	182869.83978597447	0	0	0	True	False	236
+hiero-ledger__hiero-sdk-python-1914_interface__p2	1	implement	True	completed	False	1484	521	done	235865	235864.78330545127	0	0	0	True	False	275
+hiero-ledger__hiero-sdk-python-1914_interface__p3	1	implement	True	completed	False	1886	405	done	161243	161242.88140026107	0	0	0	True	False	240
+hiero-ledger__hiero-sdk-python-1914_interface__p4	1	test	True	completed	False	1715	614	done	124332	124331.85034298152	0	0	0	True	False	0
+hiero-ledger__hiero-sdk-python-1914_interface__p4	2	implement	True	completed	False	1583	553	done	153229	153228.85244404525	0	0	0	True	False	229
+hiero-ledger__hiero-sdk-python-2007_interface__p0	1	implement	True	completed	False	489	336		27542	27541.86956687644	0	0	0	True	False	15
+hiero-ledger__hiero-sdk-python-2007_interface__p1	1	implement	True	completed	False	473	309		37096	37095.93647541851	0	0	0	True	False	15
+hiero-ledger__hiero-sdk-python-2007_interface__p2	1	implement	True	completed	False	621	446	done	93727	93726.88339561969	0	0	0	True	False	16
+hiero-ledger__hiero-sdk-python-2007_interface__p3	1	implement	True	completed	False	460	349	done	108627	108626.82289411128	0	0	0	True	False	16
+hiero-ledger__hiero-sdk-python-2007_interface__p4	1	test	True	completed	False	717	555	done	93782	93781.87934203818	0	0	0	True	False	0
+hiero-ledger__hiero-sdk-python-2007_interface__p4	2	implement	True	completed	False	514	321	done	45949	45948.90359786898	0	0	0	True	False	15
+hkuds__openharness-217__p0	1	implement	True	completed	False	989	465		42773	42772.873699620366	0	0	0	True	False	20
+hkuds__openharness-217__p1	1	implement	True	completed	False	911	372		26722	26721.927057418972	0	0	0	True	False	14
+hkuds__openharness-217__p2	1	implement	True	completed	False	780	518	done	32648	32647.84409380704	0	0	0	True	False	12
+hkuds__openharness-217__p3	1	implement	True	completed	False	777	524	partial	252144	252143.54438908026	0	0	0	True	False	17
+hkuds__openharness-217__p4	1	test	True	completed	False	1355	431	done	116794	116793.87428775057	0	0	0	True	False	0
+hkuds__openharness-217__p4	2	test	True	completed	False	457	316	done	27772	27771.843305908144	0	0	0	True	False	0
+hkuds__openharness-217__p4	3	implement	True	completed	False	993	374	done	34562	34561.851076863706	0	0	0	True	False	19
+holoviz__param-1117__p0	1	implement	True	completed	False	1365	508		68409	68408.37464017421	0	0	0	True	False	10
+holoviz__param-1117__p1	1	implement	True	completed	False	1465	502		966678	966675.5062627345	0	0	0	True	False	16
+holoviz__param-1117__p2	1	implement	True	completed	False	1627	555	done	87830	87829.78912901133	0	0	0	True	False	17
+holoviz__param-1117__p3	1	implement	True	completed	False	1198	672	partial	542860	542859.1741362028	0	0	0	True	False	108
+holoviz__param-1117__p4	1	test	True	completed	False	946	498	done	106084	106083.83656732365	0	0	0	True	False	0
+holoviz__param-1117__p4	2	implement	True	completed	False	1707	836	partial	290484	290483.6282639913	0	0	0	True	False	68
+huggingface__huggingface_hub-4056__p0	1	implement	True	completed	False	1341	271		20859	20858.775802716613	0	0	0	True	False	12
+huggingface__huggingface_hub-4056__p1	1	implement	True	completed	False	1067	325		16545	16544.853445682675	0	0	0	True	False	15
+huggingface__huggingface_hub-4056__p2	1	implement	True	completed	False	828	259	done	29088	29087.87387470901	0	0	0	True	False	3
+huggingface__huggingface_hub-4056__p3	1	implement	True	completed	False	795	520	done	58440	58439.60794020444	0	0	0	True	False	29
+huggingface__huggingface_hub-4056__p4	1	test	True	completed	False	1143	487	done	60723	60722.606049619615	0	0	0	True	False	0
+huggingface__huggingface_hub-4056__p4	2	test	True	completed	False	688	364	done	21174	21173.820481985807	0	0	0	True	False	0
+huggingface__huggingface_hub-4056__p4	3	implement	True	completed	False	826	563	partial	120231	120230.41789312288	0	0	0	True	False	7
+huggingface__huggingface_hub-4056__p4	4	test	True	completed	False	868	508	done	103552	103551.82534209266	0	0	0	True	False	0
+huggingface__huggingface_hub-4056__p4	5	implement	True	completed	False	1274	700	done	49408	49407.644675292075	0	0	0	True	False	33
+idaholab__montepy-933_interface__p0	1	implement	True	completed	False	1045	345		45232	45231.871948268265	0	0	0	True	False	40
+idaholab__montepy-933_interface__p1	1	implement	True	completed	False	1479	654		148598	148597.87829150632	0	0	0	True	False	43
+idaholab__montepy-933_interface__p2	1	implement	True	completed	False	1561	768	done	107868	107867.8695589602	0	0	0	True	False	44
+idaholab__montepy-933_interface__p3	1	implement	True	completed	False	1287	391	done	79778	79777.909366481	0	0	0	True	False	49
+idaholab__montepy-933_interface__p4	1	test	True	completed	False	1163	485	done	127296	127295.7906931676	0	0	0	True	False	0
+idaholab__montepy-933_interface__p4	2	implement	True	completed	False	1072	535	done	164795	164794.53771568835	0	0	0	True	False	48
+itsdnns__docsight-437__p0	1	implement	True	completed	False	1839	506		233960	233959.47897531092	0	0	0	True	False	88
+itsdnns__docsight-437__p1	1	implement	True	completed	False	2912	670		105535	105534.62437851354	0	0	0	True	False	74
+itsdnns__docsight-437__p2	1	implement	True	completed	False	2174	569	done	215232	215231.38027840108	0	0	0	True	False	86
+itsdnns__docsight-437__p3	1	implement	True	completed	False	1760	734	done	71462	71461.81099041179	0	0	0	True	False	94
+itsdnns__docsight-437__p4	1	test	True	completed	False	2191	443	done	180607	180606.40159870312	0	0	0	True	False	0
+itsdnns__docsight-437__p4	2	implement	True	completed	False	1575	532	done	74149	74148.70498448238	0	0	0	True	False	113
+keras-team__keras-22316__p0	1	implement	True	completed	False	2330	428		633274	633273.4089612737	0	0	0	True	False	19
+keras-team__keras-22316__p1	1	implement	True	completed	False	1411	502		991060	991059.149620533	0	0	0	True	False	76
+keras-team__keras-22316__p2	1	implement	True	completed	False	1561	490	done	658107	658106.4318056852	0	0	0	True	False	28
+keras-team__keras-22316__p3	1	implement	False	error	False	1560			25	25.0	0	0	0			
+keras-team__keras-22316__p3	2	implement	True	completed	False	1614	757	partial	827701	827700.5107301511	0	0	0	True	False	21
+keras-team__keras-22316__p4	1	test	True	completed	False	832	345	done	195174	195173.5144503191	1	1	129026	False	False	0
+keras-team__keras-22316__p4	2	implement	True	completed	False	1166	679	partial	552782	552781.4793576188	0	0	0	True	False	44
+keras-team__keras-22316__p4	3	implement	True	completed	False	1106	875	done	279689	279688.85217442736	0	0	0	True	False	29
+keras-team__keras-22316__p4	4	test	True	completed	False	341	279	done	35613	35612.94231481105	0	0	0	True	False	0
+keras-team__keras-22330__p0	1	implement	True	completed	False	1635	672		133395	133394.81496902183	0	0	0	True	False	18
+keras-team__keras-22330__p1	1	implement	True	completed	False	1458	515		207667	207665.80604213104	0	0	0	True	False	12
+keras-team__keras-22330__p2	1	implement	True	completed	False	1352	393	done	617171	617169.1868448667	0	0	0	True	False	62
+keras-team__keras-22330__p3	1	implement	False	error	False	1226			23	23.0	0	0	0			
+keras-team__keras-22330__p3	2	implement	True	completed	False	1280	562	partial	347191	347190.428560026	0	0	0	True	False	13
+keras-team__keras-22330__p4	1	test	True	completed	False	1128	552	done	184241	184240.255199451	0	0	0	True	False	0
+keras-team__keras-22330__p4	2	implement	True	completed	False	1306	563	done	186353	186352.7918852605	0	0	0	True	False	24
+keras-team__keras-22642__p0	1	implement	True	completed	False	1212	400		437426	437425.4027670473	0	0	0	True	False	36
+keras-team__keras-22642__p1	1	implement	True	completed	False	1418	407		151262	151261.81991481036	0	0	0	True	False	37
+keras-team__keras-22642__p2	1	implement	True	completed	False	1046	904	done	170234	170233.70510508865	0	0	0	True	False	46
+keras-team__keras-22642__p3	1	implement	True	completed	False	865	272	done	61050	61049.76304266602	0	0	0	True	False	37
+keras-team__keras-22642__p4	1	test	True	completed	False	826	473	done	86217	86216.46889001876	0	0	0	True	False	0
+keras-team__keras-22642__p4	2	implement	True	completed	False	787	497	done	69279	69278.73575863987	0	0	0	True	False	40
+koxudaxi__datamodel-code-generator-3046__p0	1	implement	True	completed	False	1173	367		212763	212762.7286805883	0	0	0	True	False	14
+koxudaxi__datamodel-code-generator-3046__p1	1	implement	True	completed	False	1161	584		169324	169323.4624904357	0	0	0	True	False	15
+koxudaxi__datamodel-code-generator-3046__p2	1	implement	True	completed	False	1383	629	done	308442	308441.65714104474	0	0	0	True	False	15
+koxudaxi__datamodel-code-generator-3046__p3	1	implement	True	completed	False	1362	724	partial	420409	420408.141916167	0	0	0	True	False	28
+koxudaxi__datamodel-code-generator-3046__p4	1	test	True	completed	False	1334	341	done	88579	88578.87421603873	0	0	0	True	False	0
+koxudaxi__datamodel-code-generator-3046__p4	2	implement	True	completed	False	1188	574	done	87060	87059.87082229927	0	0	0	True	False	15
+koxudaxi__datamodel-code-generator-3070__p0	1	implement	True	completed	False	1818	462		609517	609515.0621337891	0	0	0	True	False	175
+koxudaxi__datamodel-code-generator-3070__p1	1	implement	True	completed	False	1534	1725		410474	410472.77664260566	0	0	0	True	False	90
+koxudaxi__datamodel-code-generator-3070__p2	1	implement	True	completed	False	2439	756	done	272265	272264.4350913912	0	0	0	True	False	171
+koxudaxi__datamodel-code-generator-3070__p3	1	implement	True	completed	False	1256	763	done	348547	348544.76748148724	0	0	0	True	False	124
+koxudaxi__datamodel-code-generator-3070__p4	1	test	True	completed	False	1811	556	done	210898	210897.25658060238	0	0	0	True	False	0
+koxudaxi__datamodel-code-generator-3070__p4	2	implement	True	completed	False	1580	751	partial	360208	360206.90896771103	0	0	0	True	False	59
+koxudaxi__datamodel-code-generator-3070__p4	3	test	True	completed	False	437	247	done	48406	48405.88658679649	0	0	0	True	False	0
+koxudaxi__datamodel-code-generator-3070__p4	4	implement	True	completed	False	1121	595	done	555604	555601.1070289612	0	0	0	True	False	260
+koxudaxi__datamodel-code-generator-3071__p0	1	implement	True	completed	False	1650	740		109432	109431.64640429243	0	0	0	True	False	105
+koxudaxi__datamodel-code-generator-3071__p1	1	implement	True	completed	False	1340	648		167951	167950.29608404636	0	0	0	True	False	77
+koxudaxi__datamodel-code-generator-3071__p2	1	implement	True	completed	False	1745	431	done	128414	128413.60433598608	0	0	0	True	False	100
+koxudaxi__datamodel-code-generator-3071__p3	1	implement	True	completed	False	1820	581	done	932277	932275.4659119509	0	0	0	True	False	47802
+koxudaxi__datamodel-code-generator-3071__p4	1	test	True	completed	False	1315	573	done	130117	130116.51073015109	0	0	0	True	False	0
+koxudaxi__datamodel-code-generator-3071__p4	2	implement	True	completed	False	1747	655	done	140789	140788.3589054793	0	0	0	True	False	101
+kubeflow__pipelines-13112__p0	1	implement	True	completed	False	1644	411		82849	82848.75264910609	0	0	0	True	False	54
+kubeflow__pipelines-13112__p1	1	implement	True	completed	False	2615	747		222508	222507.1899402812	0	0	0	True	False	92
+kubeflow__pipelines-13112__p2	1	implement	True	completed	False	1366	569	done	135711	135710.3237941526	0	0	0	True	False	85
+kubeflow__pipelines-13112__p3	1	implement	True	completed	False	1634	603	done	95047	95046.65863255784	0	0	0	True	False	128
+kubeflow__pipelines-13112__p4	1	test	True	completed	False	1138	544	done	124626	124624.8342160359	0	0	0	True	False	0
+kubeflow__pipelines-13112__p4	2	test	True	completed	False	1135	443	done	59583	59582.740643426776	0	0	0	True	False	0
+kubeflow__pipelines-13112__p4	3	implement	True	completed	False	1501	606	done	85214	85213.28574031219	0	0	0	True	False	52
+line__line-bot-sdk-python-981_interface__p0	1	implement	True	completed	False	1885	468		85548	85547.90994483232	0	0	0	True	False	348
+line__line-bot-sdk-python-981_interface__p1	1	implement	True	completed	False	1130	311		90678	90677.7997507453	0	0	0	True	False	188
+line__line-bot-sdk-python-981_interface__p2	1	implement	True	completed	False	1479	412	done	225807	225805.9709840156	1	1	630164	False	False	636
+line__line-bot-sdk-python-981_interface__p3	1	implement	True	completed	False	1301	304	done	105801	105800.85689343885	0	0	0	True	False	634
+line__line-bot-sdk-python-981_interface__p3	2	implement	True	completed	False	993	438	done	139597	139596.7818339616	0	0	0	True	False	520
+line__line-bot-sdk-python-981_interface__p4	1	test	True	completed	False	1086	322	done	62237	62236.5346153155	0	0	0	True	False	0
+line__line-bot-sdk-python-981_interface__p4	2	implement	True	completed	False	1144	539	done	150910	150909.70644386485	0	0	0	True	False	330
+macbre__sql-metadata-625_interface__p0	1	implement	True	completed	False	1093	361		44997	44996.768775422126	0	0	0	True	False	21
+macbre__sql-metadata-625_interface__p1	1	implement	True	completed	False	994	494		44690	44689.45545429364	0	0	0	True	False	55
+macbre__sql-metadata-625_interface__p2	1	implement	True	completed	False	908	345	done	55338	55337.63351851329	0	0	0	True	False	69
+macbre__sql-metadata-625_interface__p3	1	implement	True	completed	False	853	474	done	37879	37878.74953895435	0	0	0	True	False	63
+macbre__sql-metadata-625_interface__p4	1	test	True	completed	False	1006	411	done	78824	78823.52231673524	0	0	0	True	False	0
+macbre__sql-metadata-625_interface__p4	2	test	True	completed	False	211	279	partial	16233	16232.84397739172	0	0	0	True	False	0
+macbre__sql-metadata-625_interface__p4	3	implement	True	completed	False	1014	426	done	59958	59957.71550749615	0	0	0	True	False	71
+marshmallow-code__marshmallow-2925_interface__p0	1	implement	True	completed	False	1029	285		36092	36091.89809561521	0	0	0	True	False	39
+marshmallow-code__marshmallow-2925_interface__p1	1	implement	True	completed	False	985	418		30930	30929.83610212803	0	0	0	True	False	26
+marshmallow-code__marshmallow-2925_interface__p2	1	implement	True	completed	False	1262	476	done	114178	114177.15461288765	0	0	0	True	False	29
+marshmallow-code__marshmallow-2925_interface__p3	1	implement	True	completed	False	1238	529	done	61706	61705.607037287205	0	0	0	True	False	70
+marshmallow-code__marshmallow-2925_interface__p4	1	test	True	completed	False	985	328	done	34152	34151.544512014836	0	0	0	True	False	0
+marshmallow-code__marshmallow-2925_interface__p4	2	implement	True	completed	False	1322	675	done	95013	95012.5755776763	0	0	0	True	False	33
+meltano__meltano-9929__p0	1	implement	True	completed	False	1300	624		360489	360488.65723324567	0	0	0	True	False	223
+meltano__meltano-9929__p1	1	implement	True	completed	False	1182	427		128911	128910.91138326004	0	0	0	True	False	102
+meltano__meltano-9929__p2	1	implement	True	completed	False	1541	500	done	303137	303136.59452915937	0	0	0	True	False	200
+meltano__meltano-9929__p3	1	implement	True	completed	False	1058	538	done	240046	240044.2217727229	0	0	0	True	False	212
+meltano__meltano-9929__p4	1	test	True	completed	False	1058	335	done	78103	78102.47872012854	0	0	0	True	False	0
+meltano__meltano-9929__p4	2	implement	True	completed	False	920	621	partial	482938	482937.1347147152	0	0	0	True	False	106
+meltano__meltano-9929__p4	3	test	True	completed	False	544	318	done	114914	114913.67470904812	0	0	0	True	False	0
+meltano__meltano-9950__p0	1	implement	True	completed	False	1602	610		1054345	1054344.295883812	0	0	0	True	False	149
+meltano__meltano-9950__p1	1	implement	True	completed	False	1945	788		441565	441563.69524315	0	0	0	True	False	176
+meltano__meltano-9950__p2	1	implement	True	completed	False	2166	705	done	797076	797075.316749163	0	0	0	True	False	200
+meltano__meltano-9950__p3	1	implement	True	completed	False	1458	693	done	466408	466407.03684668243	0	0	0	True	False	182
+meltano__meltano-9950__p4	1	test	True	completed	False	908	271	done	63625	63624.64546225965	0	0	0	True	False	0
+meltano__meltano-9950__p4	2	implement	True	completed	False	1460	708	done	479847	479846.2924025282	0	0	0	True	False	155
+microsoft__qcodes-8039__p0	1	implement	True	completed	False	1127	519		198646	198645.73495025188	0	0	0	True	False	14
+microsoft__qcodes-8039__p1	1	implement	True	completed	False	1234	461		312315	312314.804622028	0	0	0	True	False	42
+microsoft__qcodes-8039__p2	1	implement	True	completed	False	1382	358	done	493653	493652.48877329007	0	0	0	True	False	72
+microsoft__qcodes-8039__p3	1	implement	True	completed	False	1438	544	done	495493	495492.5269882493	0	0	0	True	False	82
+microsoft__qcodes-8039__p4	1	test	True	completed	False	884	224	done	261391	261390.77174401283	0	0	0	True	False	0
+microsoft__qcodes-8039__p4	2	test	True	completed	True	397	241	done	69020	69019.9682768248	0	0	0	True	False	0
+microsoft__qcodes-8039__p4	3	implement	True	completed	False	1485	548	done	1258909	1258906.124614194	0	0	0	True	False	173
+microsoft__qcodes-8039__p4	4	implement	True	completed	True	1426	611	done	599507	599506.2689606734	1	1	95380	False	False	223
+microsoft__qcodes-8039__p4	5	implement	True	completed	True	1120	752	done	289328	289327.5960695669	0	0	0	True	False	51
+microsoft__qcodes-8039__p4	6	test	True	completed	True	392	238	done	71547	71546.89214492962	0	0	0	True	False	0
+nesquena__hermes-webui-1818__p0	1	implement	True	completed	False	2909	853		447805	447803.4000888653	0	0	0	True	False	322
+nesquena__hermes-webui-1818__p1	1	implement	True	completed	False	1743	483		224775	224774.5965990238	0	0	0	True	False	129
+nesquena__hermes-webui-1818__p2	1	implement	True	completed	False	2146	980	done	146883	146882.73150342703	0	0	0	True	False	212
+nesquena__hermes-webui-1818__p3	1	implement	True	completed	False	1186	419	done	93751	93750.67367202044	0	0	0	True	False	56
+nesquena__hermes-webui-1818__p4	1	test	True	completed	False	1880	796	done	48051	48050.729736708105	0	0	0	True	False	0
+nesquena__hermes-webui-1818__p4	2	implement	True	completed	False	1595	760	done	79020	79019.83087321743	0	0	0	True	False	110
+nesquena__hermes-webui-2056__p0	1	implement	True	completed	False	2495	639		325015	325014.22127323225	0	0	0	True	False	192
+nesquena__hermes-webui-2056__p1	1	implement	True	completed	False	1985	948		118658	118657.74475195631	0	0	0	True	False	67
+nesquena__hermes-webui-2056__p2	1	implement	True	completed	False	2123	611	done	162191	162190.6832991019	0	0	0	True	False	206
+nesquena__hermes-webui-2056__p3	1	implement	True	completed	False	1440	463	done	144448	144447.61076723412	0	0	0	True	False	102
+nesquena__hermes-webui-2056__p4	1	test	True	completed	False	2136	279	done	140335	140334.85649250448	1	1	169208	False	False	0
+nesquena__hermes-webui-2056__p4	2	implement	True	completed	False	2066	626	done	188758	188757.53248305246	0	0	0	True	False	252
+oemof__tespy-921__p0	1	implement	True	completed	False	1195	413		176827	176826.3874905631	0	0	0	True	False	14
+oemof__tespy-921__p1	1	implement	True	completed	False	1491	346		49195	49194.87988267094	0	0	0	True	False	23
+oemof__tespy-921__p2	1	implement	True	completed	False	1270	419	done	104323	104322.61213162169	0	0	0	True	False	17
+oemof__tespy-921__p3	1	implement	True	completed	False	808	257	done	49722	49721.91455394775	0	0	0	True	False	20
+oemof__tespy-921__p4	1	test	True	completed	False	1344	453	done	290210	290209.35061484575	0	0	0	True	False	0
+oemof__tespy-921__p4	2	implement	True	completed	False	1315	639	partial	636818	636816.311473988	0	0	0	True	False	20
+oemof__tespy-921__p4	3	test	True	completed	False	1180	398	done	62029	62028.76797681302	0	0	0	True	False	0
+pallets-eco__wtforms-892_interface__p0	1	implement	True	completed	False	1381	568		45018	45017.72056457773	0	0	0	True	False	51
+pallets-eco__wtforms-892_interface__p1	1	implement	True	completed	False	998	365		31011	31010.591981992126	0	0	0	True	False	56
+pallets-eco__wtforms-892_interface__p2	1	implement	True	completed	False	1367	435	done	70804	70803.43293398246	0	0	0	True	False	55
+pallets-eco__wtforms-892_interface__p3	1	implement	True	completed	False	1198	258	done	43895	43894.81053452939	0	0	0	True	False	54
+pallets-eco__wtforms-892_interface__p4	1	test	True	completed	False	1410	220	done	24940	24939.702429398894	0	0	0	True	False	0
+pallets-eco__wtforms-892_interface__p4	2	implement	True	completed	False	1040	392	done	28921	28920.876549933106	0	0	0	True	False	39
+pallets__click-3239__p0	1	implement	True	completed	False	1165	385		79870	79869.80280129239	0	0	0	True	False	25
+pallets__click-3239__p1	1	implement	True	completed	False	1358	399		79997	79996.80220012367	0	0	0	True	False	19
+pallets__click-3239__p2	1	implement	True	completed	False	893	657	done	199905	199903.13738744706	0	0	0	True	False	30
+pallets__click-3239__p3	1	implement	False	error	False	997			16	16.0	0	0	0			
+pallets__click-3239__p3	2	implement	True	completed	False	1007	662	done	28148	28147.886942096055	0	0	0	True	False	10
+pallets__click-3239__p4	1	test	True	completed	False	1274	527	done	61617	61616.604176264256	0	0	0	True	False	0
+pallets__click-3239__p4	2	test	True	completed	True	569	246	done	22351	22350.699431937188	0	0	0	True	False	0
+pallets__click-3239__p4	3	implement	True	completed	False	1091	615	partial	257542	257540.81617212668	0	0	0	True	False	15
+pandas-dev__pandas-64796__p0	1	implement	True	completed	False	2049	604		298211	298210.40748047084	0	0	0	True	False	38
+pandas-dev__pandas-64796__p1	1	implement	True	completed	False	1577	623		42631	42630.95625857264	0	0	0	True	False	25
+pandas-dev__pandas-64796__p2	1	implement	True	completed	False	1042	669	done	197497	197496.76634141058	0	0	0	True	False	2
+pandas-dev__pandas-64796__p3	1	implement	True	completed	False	1703	442	done	277292	277291.43447252735	0	0	0	True	False	68
+pandas-dev__pandas-64796__p4	1	test	True	completed	False	1131	393	done	57611	57610.76892117411	0	0	0	True	False	0
+pandas-dev__pandas-64796__p4	2	implement	True	completed	False	1146	670	partial	348694	348693.41309029236	0	0	0	True	False	19
+pandas-dev__pandas-64797__p0	1	implement	True	completed	False	1398	260		17219	17218.923662282526	0	0	0	True	False	27
+pandas-dev__pandas-64797__p1	1	implement	True	completed	False	2355	517		70494	70493.5044930838	0	0	0	True	False	38
+pandas-dev__pandas-64797__p2	1	implement	True	completed	False	3074	763	done	648810	648809.7470700182	0	0	0	True	False	64
+pandas-dev__pandas-64797__p3	1	implement	True	completed	False	2249	813	partial	445475	445473.3858219348	0	0	0	True	False	78
+pandas-dev__pandas-64797__p4	1	test	True	completed	False	2642	277	done	132682	132681.1526408121	0	0	0	True	False	0
+pandas-dev__pandas-64797__p4	2	test	True	completed	False	1164	510	done	319228	319227.3684347719	0	0	0	True	False	0
+pandas-dev__pandas-64797__p4	3	test	True	completed	False	654	660	done	195595	195593.9333334379	0	0	0	True	False	0
+pandas-dev__pandas-64797__p4	4	implement	True	completed	False	1635	976	done	250793	250792.38249681145	0	0	0	True	False	42
+pandas-dev__pandas-64797__p4	5	implement	True	completed	False	846	827	done	197689	197687.70253866538	0	0	0	True	False	14
+pandas-dev__pandas-64816__p0	1	implement	True	completed	False	2047	416		51222	51221.55223407596	0	0	0	True	False	28
+pandas-dev__pandas-64816__p1	1	implement	True	completed	False	1196	553		126176	126175.2149551399	0	0	0	True	False	30
+pandas-dev__pandas-64816__p2	1	implement	True	completed	False	1094	818	done	239405	239404.23828523606	0	0	0	True	False	36
+pandas-dev__pandas-64816__p3	1	implement	False	error	False	881			39	39.0	0	0	0			
+pandas-dev__pandas-64816__p3	2	implement	True	completed	False	874	502	done	250936	250935.37692191452	0	0	0	True	False	25
+pandas-dev__pandas-64816__p4	1	test	True	completed	False	805	443	done	70056	70055.49863133952	0	0	0	True	False	0
+pandas-dev__pandas-64816__p4	2	implement	True	completed	False	965	472	done	42278	42277.75398508832	0	0	0	True	False	7
+pandas-dev__pandas-64816__p4	3	test	True	completed	False	1198	288	done	68342	68341.8730220832	0	0	0	True	False	0
+pandas-dev__pandas-64816__p4	4	implement	True	completed	False	1642	676	done	107749	107748.66861540452	0	0	0	True	False	18
+pennylaneai__pennylane-9298__p0	1	implement	True	completed	False	1590	743		87131	87130.82361588627	0	0	0	True	False	138
+pennylaneai__pennylane-9298__p1	1	implement	True	completed	False	1901	397		212661	212660.4401182048	0	0	0	True	False	139
+pennylaneai__pennylane-9298__p2	1	implement	True	completed	False	2489	1024	partial	1846675	1846669.870451279	0	0	0	True	False	53
+pennylaneai__pennylane-9298__p3	1	implement	True	completed	False	1708	676	done	627043	627041.7900843844	0	0	0	True	False	142
+pennylaneai__pennylane-9298__p4	1	test	True	completed	False	1204	802	done	155165	155164.61540661752	0	0	0	True	False	0
+pennylaneai__pennylane-9298__p4	2	test	True	completed	False	582	231	done	47836	47835.82662079856	0	0	0	True	False	0
+pennylaneai__pennylane-9298__p4	3	implement	True	completed	False	2009	528	done	569966	569965.1263137199	0	0	0	True	False	155
+pennylaneai__pennylane-9298__p4	4	implement	True	completed	False	1274	706	done	343096	343095.37868025154	0	0	0	True	False	85
+pennylaneai__pennylane-9298__p4	5	implement	True	completed	False	519	386	done	48795	48794.90944331512	0	0	0	True	False	21
+pennylaneai__pennylane-9298__p4	6	test	False	error	False	408			4	4.0	0	0	0			
+pennylaneai__pennylane-9298__p4	7	test	True	completed	False	406	250	done	23923	23922.840299598873	0	0	0	True	False	0
+pennylaneai__pennylane-9298__p4	8	implement	True	completed	False	763	539	done	111552	111551.80049394071	0	0	0	True	False	36
+pipecat-ai__pipecat-4283__p0	1	implement	True	completed	False	2816	403		75132	75131.47376176715	0	0	0	True	False	111
+pipecat-ai__pipecat-4283__p1	1	implement	True	completed	False	1171	560		142983	142982.7737063095	0	0	0	True	False	23
+pipecat-ai__pipecat-4283__p2	1	implement	True	completed	False	1255	309	done	115998	115997.7707051225	0	0	0	True	False	30
+pipecat-ai__pipecat-4283__p3	1	explore	False	error	False	307			7	7.0	0	0	0			
+pipecat-ai__pipecat-4283__p3	2	explore	True	completed	False	326	1609	done	63826	63825.83540922403	1	1	133078	False	False	
+pipecat-ai__pipecat-4283__p3	3	implement	True	completed	False	755	508	done	242801	242800.4789082557	0	0	0	True	False	115
+pipecat-ai__pipecat-4283__p4	1	test	True	completed	False	1640	345	done	91532	91531.71239967272	0	0	0	True	False	0
+pipecat-ai__pipecat-4283__p4	2	implement	True	completed	False	1114	532	partial	358373	358372.21752745286	1	1	435010	False	False	28
+pipecat-ai__pipecat-4283__p4	3	test	True	completed	False	1059	505	done	95209	95208.62161714211	0	0	0	True	False	0
+psd-tools__psd-tools-593__p0	1	implement	True	completed	False	2555	581		1026528	1026527.0580705926	0	0	0	True	False	225
+psd-tools__psd-tools-593__p1	1	implement	True	completed	False	1189	455		18429	18428.833218287677	0	0	0	True	False	9
+psd-tools__psd-tools-593__p2	1	implement	True	completed	False	1739	744	done	331958	331957.7677686624	0	0	0	True	False	20
+psd-tools__psd-tools-593__p3	1	implement	True	completed	False	1720	554	done	268249	268248.42706525326	0	0	0	True	False	45
+psd-tools__psd-tools-593__p4	1	test	True	completed	False	1379	476	done	85437	85436.87016990781	0	0	0	True	False	0
+psd-tools__psd-tools-593__p4	2	implement	True	completed	False	1239	664	done	836617	836614.5358005613	0	0	0	True	False	86
+pycqa__isort-2491__p0	1	implement	True	completed	False	3286	456		328709	328707.28677251935	0	0	0	True	False	197
+pycqa__isort-2491__p1	1	explore	True	completed	False	403	1681		108145	108144.65403461829	0	0	0	True	False	
+pycqa__isort-2491__p1	2	implement	True	completed	False	3092	920		122066	122065.71812451258	0	0	0	True	False	109
+pycqa__isort-2491__p2	1	implement	True	completed	False	3228	699	done	1021864	1021859.6378689967	0	0	0	True	False	230
+pycqa__isort-2491__p3	1	implement	True	completed	False	2463	593	done	666189	666186.0706952736	0	0	0	True	False	272
+pycqa__isort-2491__p4	1	explore	True	completed	False	360	2303	done	109616	109615.6498413384	0	0	0	True	False	
+pycqa__isort-2491__p4	2	test	True	completed	False	805	241	done	27521	27520.722165055573	0	0	0	True	False	0
+pycqa__isort-2491__p4	3	implement	True	completed	False	1302	770	done	471436	471433.1493263729	0	0	0	True	False	113
+pyinfra-dev__pyinfra-1630__p0	1	implement	True	completed	False	1728	751		125021	125020.62748587132	0	0	0	True	False	54
+pyinfra-dev__pyinfra-1630__p1	1	implement	True	completed	False	1781	720		194598	194597.68694569543	0	0	0	True	False	65
+pyinfra-dev__pyinfra-1630__p2	1	implement	True	completed	False	1801	800	done	237273	237272.46109298617	0	0	0	True	False	90
+pyinfra-dev__pyinfra-1630__p3	1	implement	True	completed	False	1211	458	done	168684	168683.64605877176	0	0	0	True	False	96
+pyinfra-dev__pyinfra-1630__p4	1	test	True	completed	False	999	477	done	78267	78266.88453881815	0	0	0	True	False	0
+pyinfra-dev__pyinfra-1630__p4	2	implement	True	completed	False	1164	710	done	199205	199204.5754044503	0	0	0	True	False	43
+pyinfra-dev__pyinfra-1665__p0	1	implement	True	completed	False	946	384		23415	23414.70265245065	0	0	0	True	False	25
+pyinfra-dev__pyinfra-1665__p1	1	implement	True	completed	False	643	283		22457	22456.908711295575	0	0	0	True	False	10
+pyinfra-dev__pyinfra-1665__p2	1	implement	True	completed	False	1040	415	done	32335	32334.59880625829	0	0	0	True	False	22
+pyinfra-dev__pyinfra-1665__p3	1	implement	True	completed	False	713	253	done	16610	16609.92749094963	0	0	0	True	False	10
+pyinfra-dev__pyinfra-1665__p4	1	test	True	completed	False	980	612	done	48163	48162.582403339446	0	0	0	True	False	0
+pyinfra-dev__pyinfra-1665__p4	2	implement	True	completed	False	900	258	done	22997	22996.88363077864	0	0	0	True	False	20
+pyinfra-dev__pyinfra-1679_interface__p0	1	implement	True	completed	False	886	449		38768	38767.89098450169	0	0	0	True	False	20
+pyinfra-dev__pyinfra-1679_interface__p1	1	implement	True	completed	False	1019	818		78178	78177.51569642872	0	0	0	True	False	15
+pyinfra-dev__pyinfra-1679_interface__p2	1	implement	True	completed	False	866	423	done	40231	40230.91208361462	0	0	0	True	False	16
+pyinfra-dev__pyinfra-1679_interface__p3	1	implement	True	completed	False	819	315	done	156985	156984.52158657834	0	0	0	True	False	53
+pyinfra-dev__pyinfra-1679_interface__p4	1	test	True	completed	False	1312	446	done	29107	29106.833018053323	0	0	0	True	False	0
+pyinfra-dev__pyinfra-1679_interface__p4	2	test	True	completed	False	976	380	done	67951	67950.80167113245	0	0	0	True	False	0
+pyinfra-dev__pyinfra-1679_interface__p4	3	implement	True	completed	False	978	633	done	60475	60474.49365714565	0	0	0	True	False	19
+pypa__twine-1309__p0	1	implement	True	completed	False	486	205		11278	11277.955812469125	0	0	0	True	False	6
+pypa__twine-1309__p1	1	implement	True	completed	False	568	345		42185	42184.93083626032	0	0	0	True	False	10
+pypa__twine-1309__p2	1	implement	True	completed	False	541	223	done	32249	32248.88293275237	0	0	0	True	False	5
+pypa__twine-1309__p3	1	implement	True	completed	False	455	270	done	21909	21908.87403023988	0	0	0	True	False	5
+pypa__twine-1309__p4	1	test	True	completed	False	580	264	done	15286	15285.92913659662	0	0	0	True	False	0
+pypa__twine-1309__p4	2	implement	True	completed	False	612	430	done	90118	90117.7953446582	0	0	0	True	False	5
+pypsa__pypsa-1653__p0	1	implement	True	completed	False	1164	652		316343	316342.4908189401	0	0	0	True	False	22
+pypsa__pypsa-1653__p1	1	implement	True	completed	False	1005	787		276887	276885.92728962004	0	0	0	True	False	27
+pypsa__pypsa-1653__p2	1	implement	True	completed	False	1217	500	done	472419	472418.27405733615	0	0	0	True	False	28
+pypsa__pypsa-1653__p3	1	implement	True	completed	False	1011	568	done	649144	649143.5884303935	0	0	0	True	False	43
+pypsa__pypsa-1653__p4	1	test	True	completed	False	996	491	done	85588	85587.67111088336	0	0	0	True	False	0
+pypsa__pypsa-1653__p4	2	implement	True	completed	False	1120	384	done	326409	326408.21726295725	0	0	0	True	False	39
+python-scim__scim2-models-139_interface__p0	1	implement	True	completed	False	2334	687		80750	80749.81530988589	0	0	0	True	False	219
+python-scim__scim2-models-139_interface__p1	1	implement	True	completed	False	2023	544		234063	234062.37782716006	0	0	0	True	False	238
+python-scim__scim2-models-139_interface__p2	1	implement	True	completed	False	2058	684	done	174175	174174.47511637583	0	0	0	True	False	190
+python-scim__scim2-models-139_interface__p3	1	implement	True	completed	False	1449	302	done	454127	454125.5339185223	1	1	558855	False	False	348
+python-scim__scim2-models-139_interface__p4	1	test	True	completed	False	1287	554	done	49541	49540.81039343402	0	0	0	True	False	0
+python-scim__scim2-models-139_interface__p4	2	implement	True	completed	False	1589	512	done	406932	406930.95422300324	0	0	0	True	False	351
+python-wheel-build__fromager-1106__p0	1	implement	True	completed	False	1058	329		24773	24772.80602832511	0	0	0	True	False	117
+python-wheel-build__fromager-1106__p1	1	implement	True	completed	False	819	895		29118	29117.723265878856	0	0	0	True	False	38
+python-wheel-build__fromager-1106__p2	1	implement	True	completed	False	749	298	done	63140	63139.844475183636	0	0	0	True	False	60
+python-wheel-build__fromager-1106__p3	1	implement	True	completed	False	723	441	done	38577	38576.67926647514	0	0	0	True	False	61
+python-wheel-build__fromager-1106__p4	1	test	True	completed	False	829	252	done	44653	44652.73680637777	0	0	0	True	False	0
+python-wheel-build__fromager-1106__p4	2	implement	True	completed	False	767	354	done	26994	26993.697976280004	0	0	0	True	False	58
+python-wheel-build__fromager-1124__p0	1	implement	True	completed	False	1698	401		134616	134615.80457499623	0	0	0	True	False	86
+python-wheel-build__fromager-1124__p1	1	implement	True	completed	False	1492	659		130657	130656.72969153896	0	0	0	True	False	112
+python-wheel-build__fromager-1124__p2	1	implement	True	completed	False	1538	598	done	121695	121694.77909168229	0	0	0	True	False	114
+python-wheel-build__fromager-1124__p3	1	implement	True	completed	False	997	475	done	172212	172211.7482211329	0	0	0	True	False	177
+python-wheel-build__fromager-1124__p4	1	test	True	completed	False	1311	290	done	115186	115185.71640389413	0	0	0	True	False	0
+python-wheel-build__fromager-1124__p4	2	implement	True	completed	False	1119	562	done	54423	54422.55738848075	0	0	0	True	False	82
+schemathesis__schemathesis-3778__p0	1	implement	True	completed	False	1936	472		453158	453156.8226504065	0	0	0	True	False	59
+schemathesis__schemathesis-3778__p1	1	implement	True	completed	False	1218	488		97138	97137.7961637564	0	0	0	True	False	7
+schemathesis__schemathesis-3778__p1	2	implement	True	completed	False	706	284		224308	224307.88183798268	0	0	0	True	False	8
+schemathesis__schemathesis-3778__p2	1	implement	True	completed	False	1790	794	done	588005	588004.6585878544	0	0	0	True	False	58
+schemathesis__schemathesis-3778__p3	1	implement	True	completed	False	1961	423	done	808964	808962.0481094681	0	0	0	True	False	148
+schemathesis__schemathesis-3778__p4	1	test	True	completed	False	1425	742	done	222696	222695.5352323167	0	0	0	True	False	0
+schemathesis__schemathesis-3778__p4	2	implement	True	completed	False	1712	819	partial	713654	713652.0981531553	0	0	0	True	False	74
+schemathesis__schemathesis-3778__p4	3	test	True	completed	False	547	256	done	23688	23687.875760637224	0	0	0	True	False	0
+schemathesis__schemathesis-3933__p0	1	explore	True	completed	False	748	1206		161536	161535.599436298	0	0	0	True	False	
+schemathesis__schemathesis-3933__p0	2	explore	True	completed	False	967	985		213150	213149.5897593908	0	0	0	True	False	
+schemathesis__schemathesis-3933__p0	3	implement	True	completed	False	1152	560		298659	298658.01369353756	0	0	0	True	False	59
+schemathesis__schemathesis-3933__p1	1	implement	True	completed	False	1706	611		242109	242108.67033043504	0	0	0	True	False	71
+schemathesis__schemathesis-3933__p2	1	explore	False	error	False	276			8	8.0	0	0	0			
+schemathesis__schemathesis-3933__p2	2	explore	True	completed	False	364	1143	done	112719	112718.54289989546	1	1	471450	False	False	
+schemathesis__schemathesis-3933__p2	3	implement	True	completed	False	1391	375	done	214912	214911.34368859977	0	0	0	True	False	20
+schemathesis__schemathesis-3933__p3	1	implement	True	running	False	1605					0	0	0			
+schemathesis__schemathesis-3933__p4	1	test	True	completed	False	1746	530	done	59592	59591.709635041654	0	0	0	True	False	0
+schemathesis__schemathesis-3933__p4	2	implement	True	completed	False	1735	604	done	379548	379547.48356486857	0	0	0	True	False	95
+schemathesis__schemathesis-4087__p0	1	implement	True	completed	False	653	118		10526	10525.906190671027	0	0	0	True	False	7
+schemathesis__schemathesis-4087__p0	2	implement	True	completed	False	1338	142		15589	15588.864821322262	0	0	0	True	False	25
+schemathesis__schemathesis-4087__p0	3	implement	True	completed	False	446	117		15400	15399.874006956816	0	0	0	True	False	25
+schemathesis__schemathesis-4087__p1	1	implement	True	completed	False	1779	434		375181	375180.25247672945	0	0	0	True	False	48
+schemathesis__schemathesis-4087__p2	1	implement	True	completed	False	1349	406	done	141014	141012.92925098538	0	0	0	True	False	15
+schemathesis__schemathesis-4087__p2	2	implement	True	completed	False	1670	562	done	159000	158999.6153563261	0	0	0	True	False	66
+schemathesis__schemathesis-4087__p3	1	implement	True	completed	False	1105	445	done	160905	160904.27777284756	0	0	0	True	False	10
+schemathesis__schemathesis-4087__p4	1	test	True	completed	False	1449	654	done	144452	144451.7214381583	0	0	0	True	False	0
+schemathesis__schemathesis-4087__p4	2	implement	True	completed	False	1350	597	done	319956	319955.7067102231	0	0	0	True	False	63
+scikit-learn__scikit-learn-33565__p0	1	implement	True	completed	False	1656	476		116249	116248.44557715207	0	0	0	True	False	37
+scikit-learn__scikit-learn-33565__p1	1	implement	True	completed	False	1101	654		18193	18192.874440953135	0	0	0	True	False	35
+scikit-learn__scikit-learn-33565__p2	1	implement	True	completed	False	2401	677	done	810364	810363.1179448552	0	0	0	True	False	30
+scikit-learn__scikit-learn-33565__p3	1	implement	True	completed	False	1461	661	done	279482	279480.36631538346	0	0	0	True	False	26
+scikit-learn__scikit-learn-33565__p4	1	test	True	completed	False	1602	437	done	59314	59313.899725895375	0	0	0	True	False	0
+scikit-learn__scikit-learn-33565__p4	2	implement	True	completed	False	1264	529	done	246886	246885.57457464188	0	0	0	True	False	17
+scrapy__scrapy-7351_interface__p0	1	implement	True	completed	False	1579	438		276597	276596.75566379726	0	0	0	True	False	83
+scrapy__scrapy-7351_interface__p1	1	implement	True	completed	False	1215	367		53725	53724.90578042343	0	0	0	True	False	33
+scrapy__scrapy-7351_interface__p2	1	implement	True	completed	False	927	342	done	109078	109077.9079592526	0	0	0	True	False	53
+scrapy__scrapy-7351_interface__p3	1	implement	True	completed	False	1373	623	partial	497273	497272.5317873545	0	0	0	True	False	79
+scrapy__scrapy-7351_interface__p4	1	test	True	completed	False	897	634	done	223926	223925.85973304138	0	0	0	True	False	0
+scrapy__scrapy-7351_interface__p4	2	implement	True	completed	False	836	390	done	287388	287387.09169692546	0	0	0	True	False	91
+scrapy__scrapy-7351_interface__p4	3	test	True	completed	False	493	207	done	31008	31007.84648730606	0	0	0	True	False	0
+sqlfluff__sqlfluff-7615__p0	1	implement	True	completed	False	1099	845		673750	673749.6949117631	0	0	0	True	False	21
+sqlfluff__sqlfluff-7615__p1	1	implement	True	completed	False	1566	554		648932	648931.3288093247	0	0	0	True	False	88
+sqlfluff__sqlfluff-7615__p2	1	implement	True	completed	False	1412	706	done	181128	181127.56132099032	0	0	0	True	False	32
+sqlfluff__sqlfluff-7615__p3	1	implement	False	error	False	962			44	44.0	0	0	0			
+sqlfluff__sqlfluff-7615__p3	2	implement	True	completed	False	965	412	done	211675	211674.10924164578	0	0	0	True	False	20
+sqlfluff__sqlfluff-7615__p4	1	explore	True	completed	False	884	1342	done	158027	158025.95969219506	0	0	0	True	False	
+sqlfluff__sqlfluff-7615__p4	2	test	True	completed	False	1040	762	done	141449	141448.32323535904	0	0	0	True	False	0
+sqlfluff__sqlfluff-7615__p4	3	test	True	completed	False	540	491	done	27778	27777.859672039747	0	0	0	True	False	0
+sqlfluff__sqlfluff-7615__p4	4	implement	True	completed	False	822	364	done	695732	695730.3766977675	1	1	517162	False	False	14
+sqlfluff__sqlfluff-7617__p0	1	implement	True	completed	False	1133	464		145159	145158.54992113635	0	0	0	True	False	118
+sqlfluff__sqlfluff-7617__p1	1	implement	True	completed	False	2164	638		155298	155297.70556795597	0	0	0	True	False	96
+sqlfluff__sqlfluff-7617__p2	1	implement	True	completed	False	1387	674	done	323056	323055.26742585376	0	0	0	True	False	127
+sqlfluff__sqlfluff-7617__p3	1	implement	True	completed	False	1057	716	partial	407499	407498.22531982884	0	0	0	True	False	9
+sqlfluff__sqlfluff-7617__p4	1	test	True	completed	False	1393	377	done	54870	54869.37488883734	0	0	0	True	False	0
+sqlfluff__sqlfluff-7617__p4	2	implement	True	completed	False	1563	759	done	196354	196353.71681833267	0	0	0	True	False	195
+sqlfluff__sqlfluff-7622__p0	1	implement	True	error	False	1708			1029165		0	0	0			95
+sqlfluff__sqlfluff-7622__p0	2	implement	True	completed	False	1204	600		58234	58233.82258537784	0	0	0	True	False	124
+sqlfluff__sqlfluff-7622__p1	1	implement	True	completed	False	1838	603		407917	407916.21598890796	0	0	0	True	False	87
+sqlfluff__sqlfluff-7622__p2	1	implement	True	completed	False	1346	478	done	244147	244146.55207994208	0	0	0	True	False	137
+sqlfluff__sqlfluff-7622__p3	1	implement	False	error	False	1195			42	42.0	0	0	0			
+sqlfluff__sqlfluff-7622__p3	2	implement	True	completed	False	1211	441	done	167249	167248.72578743473	0	0	0	True	False	144
+sqlfluff__sqlfluff-7622__p4	1	test	True	completed	False	1179	659	done	94494	94493.8288420029	0	0	0	True	False	0
+sqlfluff__sqlfluff-7622__p4	2	implement	False	error	False	1786			48	48.0	0	0	0			
+sqlfluff__sqlfluff-7622__p4	3	test	True	completed	False	460	268	done	26777	26776.954521656036	0	0	0	True	False	0
+sqlfluff__sqlfluff-7622__p4	4	implement	True	completed	False	1767	523	done	233166	233165.5407992974	0	0	0	True	False	149
+sunpy__sunpy-8548_interface__p0	1	implement	True	completed	False	1680	385		172867	172866.2149323225	0	0	0	True	False	129
+sunpy__sunpy-8548_interface__p1	1	implement	True	completed	False	1305	457		402908	402907.6833531186	0	0	0	True	False	111
+sunpy__sunpy-8548_interface__p2	1	implement	True	completed	False	2724	482	done	81513	81512.414304737	0	0	0	True	False	126
+sunpy__sunpy-8548_interface__p3	1	implement	True	completed	False	1703	278	done	121344	121342.9982410334	0	0	0	True	False	85
+sunpy__sunpy-8548_interface__p4	1	explore	True	completed	False	435	1567	done	63231	63230.87581372261	0	0	0	True	False	
+sunpy__sunpy-8548_interface__p4	2	test	True	completed	False	1280	485	partial	190490	190489.68046834692	0	0	0	True	False	0
+sunpy__sunpy-8548_interface__p4	3	implement	True	completed	False	1394	683	partial	218232	218231.17221348733	0	0	0	True	False	51
+sunpy__sunpy-8548_interface__p4	4	test	True	completed	False	791	353	done	35844	35843.62717061862	0	0	0	True	False	0
+tobymao__sqlglot-7187__p0	1	implement	True	completed	False	866	435		288564	288562.97560849786	0	0	0	True	False	20
+tobymao__sqlglot-7187__p1	1	implement	True	completed	False	846	522		130623	130621.65140626207	0	0	0	True	False	22
+tobymao__sqlglot-7187__p2	1	implement	True	completed	False	1889	697	done	174087	174086.39698772505	0	0	0	True	False	17
+tobymao__sqlglot-7187__p3	1	implement	True	completed	False	1066	526	done	219560	219559.45177137852	0	0	0	True	False	119
+tobymao__sqlglot-7187__p4	1	test	True	completed	False	898	381	done	41701	41700.87829523161	0	0	0	True	False	0
+tobymao__sqlglot-7187__p4	2	implement	True	completed	False	1272	711	done	375022	375020.7753662281	0	0	0	True	False	57
+tobymao__sqlglot-7457__p0	1	implement	True	completed	False	1414	561		37809	37808.6651452966	0	0	0	True	False	57
+tobymao__sqlglot-7457__p1	1	implement	True	completed	False	1643	511		156503	156502.11952763796	0	0	0	True	False	28
+tobymao__sqlglot-7457__p2	1	implement	True	completed	False	310	236	done	20553	20552.93405630812	0	0	0	True	False	5
+tobymao__sqlglot-7457__p3	1	implement	True	completed	False	1460	707	done	62040	62039.721142463386	0	0	0	True	False	28
+tobymao__sqlglot-7457__p4	1	test	True	completed	False	1099	302	done	35598	35597.8768880032	0	0	0	True	False	0
+tobymao__sqlglot-7457__p4	2	implement	True	completed	False	1585	696	done	132998	132997.60029125214	0	0	0	True	False	33
+tobymao__sqlglot-7479__p0	1	implement	True	completed	False	2431	689		195686	195685.792101793	0	0	0	True	False	169
+tobymao__sqlglot-7479__p1	1	implement	True	completed	False	1408	602		233665	233663.83172428235	0	0	0	True	False	63
+tobymao__sqlglot-7479__p2	1	implement	True	completed	False	2716	638	done	252179	252177.25753225014	0	0	0	True	False	120
+tobymao__sqlglot-7479__p3	1	implement	True	completed	False	1983	523	done	188412	188411.63222723454	0	0	0	True	False	90
+tobymao__sqlglot-7479__p4	1	test	True	completed	False	1196	283	done	61676	61675.76908182725	0	0	0	True	False	0
+tobymao__sqlglot-7479__p4	2	test	True	completed	True	417	323	done	33743	33742.93858067319	0	0	0	True	False	0
+tobymao__sqlglot-7479__p4	3	implement	True	completed	False	1734	542	done	331010	331008.24125226587	0	0	0	True	False	65
+tox-dev__tox-3846__p0	1	implement	True	completed	False	1557	568		109699	109698.73211064935	0	0	0	True	False	65
+tox-dev__tox-3846__p1	1	implement	True	completed	False	2005	488		343986	343985.74675290287	0	0	0	True	False	64
+tox-dev__tox-3846__p2	1	implement	True	completed	False	1793	568	done	182032	182031.7726548463	0	0	0	True	False	33
+tox-dev__tox-3846__p3	1	implement	True	completed	False	1401	370	done	162194	162193.76220959798	0	0	0	True	False	49
+tox-dev__tox-3846__p4	1	test	True	completed	False	908	634	done	72273	72272.74786443636	0	0	0	True	False	0
+tox-dev__tox-3846__p4	2	implement	True	completed	False	1102	321	done	161550	161549.83407743275	0	0	0	True	False	1
+tox-dev__tox-3904__p0	1	implement	True	completed	False	1471	610		145420	145419.8239921406	0	0	0	True	False	74
+tox-dev__tox-3904__p1	1	implement	True	completed	False	1540	530		97581	97580.28684672341	0	0	0	True	False	57
+tox-dev__tox-3904__p2	1	implement	True	completed	False	1441	468	done	104124	104123.55614516512	0	0	0	True	False	9
+tox-dev__tox-3904__p3	1	implement	True	completed	False	1271	705	partial	722504	722502.6790339462	0	0	0	True	False	87
+tox-dev__tox-3904__p4	1	test	True	completed	False	1276	912	done	111673	111671.78313858062	0	0	0	True	False	0
+tox-dev__tox-3904__p4	2	implement	True	completed	False	1040	933	done	218935	218934.43433050066	0	0	0	True	False	9
+tox-dev__tox-3904__p4	3	test	True	completed	False	630	384	done	79382	79381.71117870882	0	0	0	True	False	0
+tox-dev__tox-3931__p0	1	implement	True	completed	False	925	533		65733	65732.78143023327	0	0	0	True	False	56
+tox-dev__tox-3931__p1	1	implement	True	completed	False	659	426		33301	33300.8798458837	0	0	0	True	False	55
+tox-dev__tox-3931__p2	1	implement	True	completed	False	715	205	done	139593	139592.7437009588	0	0	0	True	False	57
+tox-dev__tox-3931__p3	1	implement	True	completed	False	695	477	done	342021	342020.16063062847	0	0	0	True	False	65
+tox-dev__tox-3931__p4	1	test	True	completed	False	690	346	done	42111	42110.925781507045	0	0	0	True	False	0
+tox-dev__tox-3931__p4	2	implement	True	completed	False	819	385	done	688254	688251.145049274	0	0	0	True	False	62
+ucfopen__canvasapi-716__p0	1	implement	True	completed	False	904	396		26861	26860.798675999045	0	0	0	True	False	37
+ucfopen__canvasapi-716__p1	1	implement	True	completed	False	2051	397		67672	67671.70039585605	0	0	0	True	False	48
+ucfopen__canvasapi-716__p2	1	implement	True	completed	False	841	506	done	21971	21970.884992837906	0	0	0	True	False	15
+ucfopen__canvasapi-716__p3	1	implement	False	error	False	950			22	22.0	0	0	0			
+ucfopen__canvasapi-716__p3	2	implement	True	completed	False	914	528	done	90653	90652.58796985447	0	0	0	True	False	26
+ucfopen__canvasapi-716__p4	1	test	True	completed	False	901	764	done	80559	80558.1474733688	0	0	0	True	False	0
+ucfopen__canvasapi-716__p4	2	implement	True	completed	False	901	482	done	120185	120183.90115158632	0	0	0	True	False	42
+ultraplot__ultraplot-696__p0	1	implement	True	completed	False	1655	408		826546	826545.5746631175	0	0	0	True	False	10
+ultraplot__ultraplot-696__p1	1	implement	True	completed	False	1486	385		748912	748910.6938810907	0	0	0	True	False	28
+ultraplot__ultraplot-696__p2	1	implement	True	completed	False	1187	465	done	175300	175299.66665171087	0	0	0	True	False	8
+ultraplot__ultraplot-696__p3	1	implement	True	completed	False	1493	434	done	202484	202483.31444693357	0	0	0	True	False	8
+ultraplot__ultraplot-696__p4	1	test	True	completed	False	1091	276	done	43716	43715.81465935707	0	0	0	True	False	0
+ultraplot__ultraplot-696__p4	2	implement	True	completed	False	1190	505	done	641730	641729.5799758472	0	0	0	True	False	25
+unit8co__darts-3065__p0	1	implement	True	completed	False	1064	445		164426	164425.86490234733	0	0	0	True	False	13
+unit8co__darts-3065__p1	1	implement	True	completed	False	1730	466		99800	99799.86864859238	0	0	0	True	False	133
+unit8co__darts-3065__p2	1	implement	True	completed	False	1538	443	done	136782	136781.8196796514	0	0	0	True	False	28
+unit8co__darts-3065__p3	1	implement	True	completed	False	897	565	partial	113083	113082.88963920623	0	0	0	True	False	25
+unit8co__darts-3065__p4	1	test	True	completed	False	799	457	done	70151	70150.71091654152	0	0	0	True	False	0
+unit8co__darts-3065__p4	2	test	True	completed	True	851	604	done	51518	51517.91895677522	0	0	0	True	False	0
+unit8co__darts-3065__p4	3	implement	True	completed	False	1134	576	done	361018	361017.45452902466	0	0	0	True	False	68
+unit8co__darts-3065__p4	4	implement	True	completed	False	384	235	done	100511	100510.79300424457	1	1	104003	False	False	27
+vprusso__toqito-1484_interface__p0	1	implement	True	completed	False	1222	386		130265	130264.67786157504	0	0	0	True	False	77
+vprusso__toqito-1484_interface__p1	1	implement	True	completed	False	1073	451		74618	74617.87241765484	0	0	0	True	False	90
+vprusso__toqito-1484_interface__p2	1	implement	True	completed	False	1088	565	done	152254	152253.47141623124	0	0	0	True	False	133
+vprusso__toqito-1484_interface__p3	1	implement	True	completed	False	1131	568	done	166659	166658.38968056813	0	0	0	True	False	70
+vprusso__toqito-1484_interface__p4	1	test	True	completed	False	758	434	done	31455	31454.914626125246	0	0	0	True	False	0
+vprusso__toqito-1484_interface__p4	2	implement	True	completed	False	765	322	done	185238	185237.8591733165	0	0	0	True	False	80
+zarr-developers__virtualizarr-979__p0	1	implement	True	completed	False	1450	528		151518	151517.72730409354	0	0	0	True	False	82
+zarr-developers__virtualizarr-979__p1	1	implement	True	completed	False	1964	622		186491	186490.7504670173	0	0	0	True	False	109
+zarr-developers__virtualizarr-979__p2	1	implement	True	completed	False	1565	513	done	158065	158064.45694953203	0	0	0	True	False	68
+zarr-developers__virtualizarr-979__p2	2	implement	True	completed	False	995	790	done	438594	438593.2734566331	0	0	0	True	False	46
+zarr-developers__virtualizarr-979__p3	1	implement	True	completed	False	1569	784	done	355542	355541.3862644769	0	0	0	True	False	139
+zarr-developers__virtualizarr-979__p4	1	test	True	completed	False	1095	428	done	88466	88465.69458719715	0	0	0	True	False	0
+zarr-developers__virtualizarr-979__p4	2	test	True	completed	False	619	510	done	125919	125918.3152320385	0	0	0	True	False	0
+zarr-developers__virtualizarr-979__p4	3	implement	True	completed	False	1235	697	partial	426951	426950.2090817541	0	0	0	True	False	101
+zarr-developers__virtualizarr-979__p4	4	implement	True	completed	False	1227	769	done	424820	424819.30320028216	0	0	0	True	False	38
+zauberzeug__nicegui-5858__p0	1	implement	True	completed	False	782	611		23377	23376.88863710314	0	0	0	True	False	31
+zauberzeug__nicegui-5858__p1	1	implement	True	completed	False	866	392		47409	47408.93054335937	0	0	0	True	False	35
+zauberzeug__nicegui-5858__p2	1	implement	True	completed	False	1075	443	done	32395	32394.845269601792	0	0	0	True	False	23
+zauberzeug__nicegui-5858__p3	1	implement	True	completed	False	1338	348	done	782841	782839.447088059	0	0	0	True	False	58
+zauberzeug__nicegui-5858__p4	1	test	True	completed	False	899	335	done	95628	95627.75035898387	0	0	0	True	False	0
+zauberzeug__nicegui-5858__p4	2	implement	True	completed	False	1231	558	done	83431	83430.77381620556	0	0	0	True	False	44
+zauberzeug__nicegui-5914__p0	1	implement	True	completed	False	460	225		14064	14063.90392709151	0	0	0	True	False	12
+zauberzeug__nicegui-5914__p1	1	implement	True	completed	False	861	332		114947	114946.8101699166	0	0	0	True	False	15
+zauberzeug__nicegui-5914__p2	1	implement	True	completed	False	1180	577	done	344232	344231.55429462716	0	0	0	True	False	22
+zauberzeug__nicegui-5914__p3	1	implement	True	completed	False	1146	447	done	282124	282123.5898208581	0	0	0	True	False	24
+zauberzeug__nicegui-5914__p4	1	test	True	completed	False	956	320	done	70929	70928.74625604227	0	0	0	True	False	0
+zauberzeug__nicegui-5914__p4	2	implement	True	completed	False	968	596	done	367764	367763.16823068634	0	0	0	True	False	22

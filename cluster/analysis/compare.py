@@ -1,18 +1,22 @@
 """The comparisons of two variants, task by task (analysis-plan.md, "Tests" and "Other measures").
 
+- **A task's value** in a variant is the average of its trials, one per repetition (the plan's dated note "averages
+  over the repetitions"): the geometric mean for a ratio, the ordinary mean for a sum or a share. An unrunnable trial
+  (an infrastructure failure whose retries ran out) and one with an unknown value have no part in it; for a ratio nor
+  has one with a value of 0, which in subagent context processed means no handover.
 - **A comparison** pairs the two variants' values of a measure task by task. A task leaves it, counted with why, if
-  either variant has no trial of it, an unrunnable one (an infrastructure failure whose retries ran out), or an unknown
-  value; for a ratio also a value of 0, which in subagent context processed means no handover (counted per variant).
+  either variant has no trial left for its value.
 - **The estimate** is the geometric mean of the tasks' ratios (first-named variant over the second), with its 95 %
   paired bootstrap interval; for the nine tests also the sign-flip p value, Wilcoxon's as the robustness check, and
   both corrected with Holm's method over the tests whose two variants ran.
 - **"Indistinguishable from run-to-run noise"** (the plan's dated note of 2026-12-05): a test whose Holm-adjusted p is
   0.05 or more, or any other result whose interval holds a ratio of 1 (a difference of 0).
-- **The quality rule:** the paired difference in the share of solved tasks, with its interval and one of three
+- **The quality rule:** the paired difference in the share of solved tasks, with its interval and one of five
   labels, for the five comparisons and each P variant against B, over all tasks and over the subgroups; frontier
   context processed beside it.
-- **The sensitivity checks** repeat the nine tests without some tasks; the side analysis keeps only trials in which
-  the protocol held; the repository bootstrap resamples whole repositories instead of tasks.
+- **The sensitivity checks** repeat the nine tests without some trials; the side analysis keeps only trials in which
+  the protocol held. A task leaves only if a variant has no trial of it left. The repository bootstrap resamples whole
+  repositories instead of tasks.
 """
 
 import math
@@ -22,7 +26,7 @@ from dataclasses import dataclass, field
 from typing import Annotated, Any
 
 from analysis import stats
-from analysis.load import QWEN_RELEASE, Row, Study
+from analysis.load import QWEN_RELEASE, Row, Study, by_task, counts, solved
 from bundle.variant_configs import COMPARISONS as PRIMARY
 from bundle.variant_configs import BASELINE_VARIANT, VARIANTS
 from run.stop_reason import CAP_HIT, TIME_OUT
@@ -36,6 +40,9 @@ NINE = [(c, FRONTIER) for c in COMPARISONS] + [(c, SUBAGENT) for c in COMPARISON
 NOISE = "indistinguishable from run-to-run noise"
 QUALITY_COST, NO_LOSS, NOT_RULED_OUT = ("a quality cost", "no quality loss larger than 10 points",
                                         "a quality loss of 10 points is not ruled out")  # fmt: skip
+# The same two where the interval also excludes 0: fewer tasks are solved, and the label has to say so.
+SMALLER_LOSS, LOSS_OPEN = ("a quality loss, but smaller than 10 points",
+                           "a quality loss, possibly larger than 10 points")  # fmt: skip
 MARGIN = -10.0  # points: the quality rule's line
 
 MAIN, WITHOUT_LIMITS, WITHOUT_RETRIES, PROTOCOL_HELD, REPOSITORIES = (
@@ -44,7 +51,7 @@ MAIN, WITHOUT_LIMITS, WITHOUT_RETRIES, PROTOCOL_HELD, REPOSITORIES = (
 REASONS = ("no trial", "unrunnable", "unknown", "zero", "no subagent context")  # the order left_out_why lists them
 ALL_TASKS = "all tasks"
 
-Keep = Callable[[str, str], bool]  # (task, variant): whether the trial stays in
+Keep = Callable[[Row], bool | None]  # whether the trial stays in
 
 
 def name(pair: tuple[str, str]) -> str:
@@ -60,10 +67,10 @@ class Paired:
     """A comparison's tasks with both variants' values, in task order, and the tasks that left."""
 
     tasks: list[str] = field(default_factory=list)
-    a: list[Any] = field(default_factory=list)  # each task's value: a number, a flag, or what value() gives
+    a: list[Any] = field(default_factory=list)  # each task's average: a number, or one per place of value()'s tuple
     b: list[Any] = field(default_factory=list)
     left: dict[str, Counter[str]] = field(default_factory=dict)  # variant -> why -> tasks
-    removed: int = 0  # tasks the check (keep) took out
+    removed: int = 0  # tasks the check (keep) left without a trial in a variant
     left_tasks: set[str] = field(default_factory=set)
 
     @property
@@ -76,20 +83,48 @@ class Paired:
         return "; ".join(parts)
 
 
+def task_average(trials: list[Row], value: Callable[[Row], Any], *, positive: bool,
+                 zero: str = "zero") -> tuple[Any, str]:  # fmt: skip
+    """One task's value in one variant, averaged over its trials, or None and why it has none. positive: a ratio's
+    value, so the geometric mean, which a trial of 0 leaves (as `zero`); otherwise the ordinary mean."""
+    if not trials:
+        return None, "no trial"
+    counted = [r for r in trials if counts(r)]
+    if not counted:
+        return None, "unrunnable"
+    known = [x for x in map(value, counted) if x is not None]
+    if not known:
+        return None, "unknown"
+    if not positive:
+        return stats.average(known), ""
+    above = [x for x in known if x > 0]
+    return (stats.geometric_mean(above), "") if above else (None, zero)
+
+
+def task_values(study: Study, variant: str, value: Callable[[Row], Any], *, positive: bool) -> dict[str, Any]:
+    """Each of the variant's tasks with its value, as a comparison takes it (task_average()); a task without one is not
+    in it. For what describes one variant by its tasks' values: the levels (overview.py) and the plot's points."""
+    found = {}
+    for task in study.task_names(variant):
+        x, _ = task_average(study.every_trial(task, variant), value, positive=positive)
+        if x is not None:
+            found[task] = x
+    return found
+
+
 def paired(study: Study, pair: tuple[str, str], value: Callable[[Row], Any], *, positive: bool,
            keep: Keep | None = None, zero: str = "zero") -> Paired:  # fmt: skip
-    """The tasks both variants have a value for. positive: a ratio's values, so 0 leaves too (as `zero`)."""
+    """The tasks both variants have a value for, each with its average over the trials that keep leaves in."""
     p = Paired(left={v: Counter() for v in pair})
     for task in study.task_names(*pair):
-        if keep is not None and not all(keep(task, v) for v in pair):
+        every = [study.every_trial(task, v) for v in pair]
+        kept = [rows if keep is None else [r for r in rows if keep(r)] for rows in every]
+        if any(rows and not left for rows, left in zip(every, kept, strict=True)):
             p.removed += 1
             continue
         values = []
-        for v in pair:
-            r = study.trial(task, v)
-            x = None if r is None or not study.counted(task, v) else value(r)
-            why = ("no trial" if r is None else "unrunnable" if not study.counted(task, v) else "unknown" if x is None
-                   else zero if positive and x <= 0 else "")  # fmt: skip
+        for v, rows in zip(pair, kept, strict=True):
+            x, why = task_average(rows, value, positive=positive, zero=zero)
             if why:
                 p.left[v][why] += 1
                 p.left_tasks.add(task)
@@ -99,6 +134,28 @@ def paired(study: Study, pair: tuple[str, str], value: Callable[[Row], Any], *, 
             p.a.append(values[0])
             p.b.append(values[1])
     return p
+
+
+def task_parts[N: (int, float)](trials: list[Row], part: Callable[[Row], tuple[N, int] | None]) -> list[tuple[N, int]]:
+    """Per task, what its trials add to a share or mean over all trials: the sum and the count (for a share, how many
+    times it holds, and of how many). part gives one trial's two numbers, or None for a trial that isn't in it; a task
+    without a trial in it leaves. stats.pooled_interval() draws these, so tasks and not trials."""
+    found = []
+    for rows in by_task(trials).values():
+        known = [x for x in map(part, rows) if x is not None]
+        if known:
+            found.append((sum(x for x, _ in known), sum(n for _, n in known)))
+    return found
+
+
+def per_trial[N: (int, float)](value: Callable[[Row], N | None]) -> Callable[[Row], tuple[N, int] | None]:
+    """A part of task_parts() that counts each trial with a value once: a flag's share, a number's mean."""
+
+    def part(trial: Row) -> tuple[N, int] | None:
+        x = value(trial)
+        return None if x is None else (x, 1)
+
+    return part
 
 
 def column(c: str) -> Callable[[Row], Any]:
@@ -112,10 +169,14 @@ class RatioRow:
     check: Annotated[str, "main, or the sensitivity check, side analysis, robustness line or subgroup it belongs to"]
     comparison: Annotated[str, "first-named variant vs the second: the ratio is the first over the second"]
     measure: Annotated[str, "the measures' column (trials.tsv), or the statistic"]
-    tasks: Annotated[int, "tasks in the comparison: a value in both variants"]
-    left_out: Annotated[int, "tasks that left it: no trial, unrunnable, unknown, or 0 where a ratio needs more"]
+    tasks: Annotated[int, "tasks in the comparison: a value in both variants, each the average of its trials over the "
+                          "repetitions (the geometric mean; for totals and per resolved task the ordinary mean)"]
+    left_out: Annotated[int, "tasks that left it, without a trial for their value in a variant: no trial, unrunnable, "
+                             "unknown, or 0 where a ratio needs more"]  # fmt: skip
     left_out_why: Annotated[str, "per variant, how many tasks left and why ('no subagent context': no handover)"]
-    removed: Annotated[int, "tasks the check took out (a time-out or cap hit, a retry, the protocol not held)"] = 0
+    removed: Annotated[int, "tasks the check left without a trial in one of the variants (it takes out trials: those "
+                            "with a time-out or cap hit, a retry, the protocol not held; repetitions.tsv counts "
+                            "them), or tasks outside the subgroup"] = 0  # fmt: skip
     estimate: Annotated[float | None, "the geometric mean of the tasks' ratios (or the statistic named in measure)"] = (
         None)  # fmt: skip
     low: Annotated[float | None, "its 95 % interval: paired bootstrap, tasks resampled 10,000 times"] = None
@@ -140,7 +201,10 @@ def repo_groups(study: Study, tasks: list[str]) -> list[list[int]]:
 
 
 def ratio_row(study: Study, pair: tuple[str, str], measure: str, check: str = MAIN, keep: Keep | None = None,
-              test: bool = True, repositories: bool = False) -> RatioRow:  # fmt: skip
+              test: bool = True, repositories: bool = False,
+              weights: dict[str, float] | None = None) -> RatioRow:  # fmt: skip
+    """weights: each task's, for the one weighted result (secondary.py, solved in both); else every task counts the
+    same."""
     p = paired(study, pair, column(measure), positive=True, keep=keep,
                zero="no subagent context" if measure == SUBAGENT else "zero")  # fmt: skip
     logs = logs_of(p)
@@ -148,8 +212,9 @@ def ratio_row(study: Study, pair: tuple[str, str], measure: str, check: str = MA
     row = RatioRow(check=check, comparison=name(pair), measure=measure, tasks=len(p.tasks), left_out=p.left_out,
                    left_out_why=p.why, removed=p.removed)  # fmt: skip
     if logs:
-        b = stats.ratio_interval(logs, label, repo_groups(study, p.tasks) if repositories else None)
-        row.estimate, row.low, row.high = stats.geometric_mean_ratio(logs), b.low, b.high
+        w = None if weights is None else [weights[t] for t in p.tasks]
+        b = stats.ratio_interval(logs, label, repo_groups(study, p.tasks) if repositories else None, w)
+        row.estimate, row.low, row.high = stats.geometric_mean_ratio(logs, w), b.low, b.high
     if test and logs:
         row.p = stats.sign_flip_p(logs, label)
         row.p_wilcoxon = stats.wilcoxon_p(logs)
@@ -186,26 +251,29 @@ def repository_lines(study: Study) -> list[RatioRow]:
 # ------------------------------------------------------------------------------------------- sensitivity checks
 
 
-def without_limits(study: Study) -> Keep:
-    """Tasks with a time-out or cap hit in either variant leave (analysis-plan.md, "Tests")."""
-    return lambda task, v: (study.trial(task, v) or {}).get("stop_reason") not in (TIME_OUT, CAP_HIT)
+def without_limits(trial: Row) -> bool:
+    """Trials with a time-out or cap hit leave (analysis-plan.md, "Tests")."""
+    return trial["stop_reason"] not in (TIME_OUT, CAP_HIT)
 
 
 def without_retries(study: Study) -> Keep:
-    """Tasks whose trial in either variant needed more than one attempt leave."""
-    return lambda task, v: (study.attempts_of(task, v) or 1) == 1
+    """Trials that needed more than one attempt leave."""
+    return lambda trial: (study.attempts_of(trial) or 1) == 1
 
 
-def protocol_held(study: Study) -> Keep:
+def protocol_held(trial: Row) -> bool:
     """The side analysis: B's trials, and P trials in which the subagent wrote at least half the final code change
     and the frontier agent made no shell-write violation (analysis-plan.md, "Intention-to-treat")."""
+    share = trial.get("subagent_share")
+    return trial["variant"] == B or (share is not None and share >= 0.5 and trial.get("shell_write_violations") == 0)
 
-    def keep(task: str, v: str) -> bool:
-        r = study.trial(task, v) or {}
-        share = r.get("subagent_share")
-        return v == B or (share is not None and share >= 0.5 and r.get("shell_write_violations") == 0)
 
-    return keep
+def checks(study: Study) -> list[tuple[str, Keep]]:
+    """The sensitivity checks and the side analysis, each with the trials it keeps; without attempts.tsv, not the one
+    on retries."""
+    return [(WITHOUT_LIMITS, without_limits),
+            *([(WITHOUT_RETRIES, without_retries(study))] if study.attempts is not None else []),
+            (PROTOCOL_HELD, protocol_held)]  # fmt: skip
 
 
 def subgroups(study: Study) -> list[tuple[str, Callable[[str], bool]]]:
@@ -231,17 +299,19 @@ class QualityRow:
 
     subset: Annotated[str, f"'{ALL_TASKS}', or a subgroup reported apart (by interface, by age)"]
     comparison: Annotated[str, "first-named variant vs the second: the five comparisons, then each P variant vs B"]
-    tasks: Annotated[int, "tasks graded in both"]
-    left_out: Annotated[int, "tasks that left: no trial, unrunnable, or not graded"]
+    tasks: Annotated[int, "tasks with an outcome in both"]
+    left_out: Annotated[int, "tasks that left, without an outcome in a variant: no trial, unrunnable, or not graded"]
     left_out_why: Annotated[str, "per variant, how many and why"]
-    solved_a: Annotated[float | None, "share of those tasks the first-named variant solved"] = None
+    solved_a: Annotated[float | None, "the first-named variant's share of solved trials, averaged over those "
+                                      "tasks (an ungraded time-out or cap hit counts as not solved)"] = None
     solved_b: Annotated[float | None, "the same, the second"] = None
     difference_points: Annotated[float | None, "solved_a - solved_b, in percentage points: the paired difference"] = (
         None)  # fmt: skip
     low: Annotated[float | None, "its 95 % interval, paired bootstrap"] = None
     high: Annotated[float | None, "the interval's upper end"] = None
     label: Annotated[str, f"'{QUALITY_COST}' (all of it below -10), '{NO_LOSS}' (all above), or "
-                          f"'{NOT_RULED_OUT}'"] = ""  # fmt: skip
+                          f"'{NOT_RULED_OUT}'; if all of it is below 0, the last two read '{SMALLER_LOSS}' and "
+                          f"'{LOSS_OPEN}'"] = ""  # fmt: skip
     noise: Annotated[str, f"'{NOISE}': the interval holds a difference of 0"] = ""
     frontier_estimate: Annotated[float | None, "frontier context processed, the same pair and tasks: the "
                                                "geometric-mean ratio"] = None  # fmt: skip
@@ -255,19 +325,24 @@ class QualityRow:
 def quality_label(low: float | None, high: float | None) -> str:
     if low is None or high is None:
         return ""
-    return QUALITY_COST if high < MARGIN else NO_LOSS if low > MARGIN else NOT_RULED_OUT
+    if high < MARGIN:
+        return QUALITY_COST
+    if high < 0:  # the interval excludes "no difference": a loss, whatever its size
+        return SMALLER_LOSS if low > MARGIN else LOSS_OPEN
+    return NO_LOSS if low > MARGIN else NOT_RULED_OUT
 
 
 def share_difference(a: list[float], b: list[float], label: str) -> tuple[float, stats.Bootstrap]:
-    """The paired difference of two shares (0 or 1 per task), in points, and its bootstrap interval."""
+    """The paired difference of two shares (each task's share of solved trials), in points, and its bootstrap
+    interval."""
     d = [100 * (x - y) for x, y in zip(a, b, strict=True)]
     return sum(d) / len(d), stats.mean_interval(d, label)
 
 
 def quality_row(study: Study, pair: tuple[str, str], tests: list[RatioRow], subset: str = ALL_TASKS,
                 within: Callable[[str], bool] | None = None) -> QualityRow:  # fmt: skip
-    keep = None if within is None else (lambda t, v: within(t))
-    p = paired(study, pair, column("resolved"), positive=False, keep=keep)
+    keep = None if within is None else (lambda trial: within(trial["task"]))
+    p = paired(study, pair, solved, positive=False, keep=keep)
     q = QualityRow(subset=subset, comparison=name(pair), tasks=len(p.tasks), left_out=p.left_out, left_out_why=p.why)
     if p.tasks:
         q.solved_a, q.solved_b = sum(p.a) / len(p.a), sum(p.b) / len(p.b)

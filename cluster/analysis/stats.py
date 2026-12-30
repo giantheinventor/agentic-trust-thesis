@@ -1,11 +1,15 @@
 """The statistics of analysis-plan.md, "Tests", with the standard library only.
 
+- A task's value in a variant is the average over its trials, one per repetition: the geometric mean for amounts
+  compared as ratios (geometric_mean()), the ordinary mean for sums and shares (average()).
 - The estimate of a comparison is the geometric mean over tasks of the ratio of the two variants' values: the mean of
   the tasks' log ratios, taken back.
 - Its 95 % interval comes from a paired bootstrap: tasks resampled with replacement 10,000 times, both variants' values
   of a task kept together, the interval the 2.5th and 97.5th percentiles (bootstrap()).
 - Its p value comes from a sign-flip test on the log ratios: the two variants' names swapped task by task at random,
   10,000 times (sign_flip_p()). Wilcoxon's signed-rank test is the robustness check (wilcoxon_p()).
+- A share or mean over a variant's trials draws tasks too, each with all its trials (pooled_interval()): drawing single
+  trials would count a task's repetitions as if they were different tasks, and give intervals far too narrow.
 - Holm's method corrects the nine tests (holm()); detectable() gives the smallest change a test can find.
 
 Every random draw comes from a generator seeded by a fixed text and the label of what it is for, so the same tables give
@@ -16,6 +20,7 @@ import math
 import random
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 REPS: int = 10_000  # resamples and name swaps (analysis-plan.md); the command's --reps sets it, for a quick look
 SEED = "agentic-trust-analysis-2026-12-05"
@@ -26,9 +31,24 @@ def generator(label: str) -> random.Random:
     return random.Random(f"{SEED}:{label}")
 
 
-def geometric_mean_ratio(logs: Sequence[float]) -> float:
-    """exp of the mean log ratio: the geometric mean of the tasks' ratios."""
-    return math.exp(sum(logs) / len(logs))
+def average(values: Sequence[Any]) -> Any:
+    """The ordinary mean of a task's values (a share, for flags); for tuples, of each place."""
+    if isinstance(values[0], tuple):
+        return tuple(average(place) for place in zip(*values, strict=True))
+    return sum(values) / len(values)
+
+
+def geometric_mean(values: Sequence[float]) -> float:
+    """The geometric mean of a task's values, all above 0. A single value is returned as it is, not through its
+    logarithm and back, so one repetition gives exactly its own numbers."""
+    return values[0] if len(values) == 1 else math.exp(sum(math.log(x) for x in values) / len(values))
+
+
+def geometric_mean_ratio(logs: Sequence[float], weights: Sequence[float] | None = None) -> float:
+    """exp of the mean log ratio: the geometric mean of the tasks' ratios; with weights, the weighted one."""
+    if weights is None:
+        return math.exp(sum(logs) / len(logs))
+    return math.exp(sum(w * x for w, x in zip(weights, logs, strict=True)) / sum(weights))
 
 
 def sign_flip_p(logs: Sequence[float], label: str) -> float:
@@ -147,9 +167,26 @@ def mean_interval(values: Sequence[float], label: str) -> Bootstrap:
     return bootstrap(len(values), lambda idx: sum(values[i] for i in idx) / len(idx), label)
 
 
-def ratio_interval(logs: Sequence[float], label: str, groups: list[list[int]] | None = None) -> Bootstrap:
-    """The bootstrap interval of the geometric mean of ratios, from their logs."""
-    return bootstrap(len(logs), lambda idx: geometric_mean_ratio([logs[i] for i in idx]), label, groups=groups)
+def ratio_interval(logs: Sequence[float], label: str, groups: list[list[int]] | None = None,
+                   weights: Sequence[float] | None = None) -> Bootstrap:  # fmt: skip
+    """The bootstrap interval of the geometric mean of ratios, from their logs. With weights, a drawn task brings its
+    own."""
+
+    def stat(idx: list[int]) -> float:
+        return geometric_mean_ratio([logs[i] for i in idx], None if weights is None else [weights[i] for i in idx])
+
+    return bootstrap(len(logs), stat, label, groups=groups)
+
+
+def pooled(parts: Sequence[tuple[float, float]]) -> float | None:
+    """Σ of the first numbers / Σ of the second: a share or mean over all trials, from each task's sum and count."""
+    count = sum(n for _, n in parts)
+    return sum(x for x, _ in parts) / count if count else None
+
+
+def pooled_interval(parts: Sequence[tuple[float, float]], label: str) -> Bootstrap:
+    """The bootstrap interval of pooled(): tasks drawn, each with all its trials."""
+    return bootstrap(len(parts), lambda idx: pooled([parts[i] for i in idx]), label)
 
 
 def _incomplete_beta(x: float, a: float, b: float) -> float:

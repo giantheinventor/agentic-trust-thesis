@@ -8,6 +8,7 @@ is the parser's (parser/handovers.py), and the contract tests' verdicts the grad
 from dataclasses import dataclass
 from typing import Annotated
 
+from measures.contract_tests import ContractTests, contract_tests
 from measures.cost import Context, context
 from measures.delegation import Compliance, Delegation, compliance, delegation
 from measures.handovers import HandoverMeasures, HandoverTotals, TokenCounter, handover_measures, handover_totals
@@ -52,6 +53,7 @@ class Measured:
     compliance: Compliance
     reliance: Reliance
     work: WorkTypes
+    contract_tests: ContractTests
     returns: list[ReturnRow]
     handovers: list[HandoverMeasures]
 
@@ -83,4 +85,4 @@ def measure(t: TrialLogs, glm: TokenCounter | None = None, qwen: TokenCounter | 
     rel = reliance(tl, returns)
     handovers = handover_measures(tl, glm)
     return Measured(outcome(tl), context(tl), handover_totals(tl, handovers), delegation(tl), compliance(tl, rel),
-                    rel, work_types(tl, glm, qwen), returns, handovers)  # fmt: skip
+                    rel, work_types(tl, glm, qwen), contract_tests(tl), returns, handovers)  # fmt: skip

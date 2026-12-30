@@ -1,18 +1,23 @@
 """Made-up measures tables, shaped like the real ones, with effects built in (ticket 27): the analysis has to find
 them.
 
-    python -m analysis.made OUT_DIR [--tasks N] [--seed TEXT]
+    python -m analysis.made OUT_DIR [--tasks N] [--seed TEXT] [--repetitions N]
 
-writes, below OUT_DIR, what one study and its calibration batch would give:
-- main/trials.tsv and main/handovers.tsv, every column of the measures' own tables (measures/tables.py), for the first
-  N main tasks (all 91 by default) in all six variants;
-- attempts.tsv, the study's attempts (run/ledger.py), some trials retried and a few unrunnable;
+writes, below OUT_DIR, what a study of N repetitions (one by default) and its calibration batch would give:
+- main/trials.tsv, main/handovers.tsv and main/returns.tsv, every column of the measures' own tables
+  (measures/tables.py), for the first N main tasks (all 91 by default) in all six variants; main/attempts.tsv, the
+  repetition's attempts (run/ledger.py), some trials retried and a few unrunnable;
+- main-2/, main-3/, …: the same for the other repetitions, the same tasks and effects with new run-to-run noise;
 - calibration-1/ and calibration-2/: all six variants twice on the first 20 of those tasks, the same tasks and effects
   with new run-to-run noise;
 - effects.tsv: the effects built in (EFFECTS below).
 
 A trial's tokens are its task's own size × its variant's effect × the effect differing on that task (spread 0.2 on the
 log scale) × its run's noise (spread 0.35), so a comparison's log ratios spread by about 0.57, near the plan's 0.6.
+Its name is its task and variant, as in the real tables: the same in every repetition. Each implement return's row, the
+tokens after the last one and what the implementer did to the contract tests (ticket main-runs/03) come from a random
+generator of their own, so the numbers above are the same as before them. The main agent's tokens by type of work
+(ticket main-runs/05) are fixed shares of its tokens, drawn from no generator, the rest of them other work.
 """
 
 import argparse
@@ -22,10 +27,11 @@ from pathlib import Path
 
 from analysis.compare import B
 from analysis.load import TASKS, column_types
-from bundle.variant_configs import ROLES, VARIANTS
+from bundle.variant_configs import ROLES, TESTS_FIRST, VARIANTS
 from measures.handovers import HandoverMeasures
-from measures.returns import CELLS
+from measures.returns import ACCEPTED, CELLS, CHECKED_CHANGED, CHECKED_KEPT, OVERRODE, ReturnRow
 from measures.tables import TRIAL_ROWS, columns_of
+from measures.work import FRONTIER_TYPES
 from parser.__main__ import read_table, write_table
 from run.ledger import AttemptRow
 
@@ -41,6 +47,12 @@ WRONG_CELLS = {"p0": (0.20, 0.10, 0.30, 0.40), "p1": (0.20, 0.10, 0.30, 0.40), "
 NO_RECHECK = {"p0": 0.15, "p1": 0.15, "p2": 0.15, "p3": 0.10, "p4": 0.10}
 VALIDITY = {"p3": (0.65, 0.25, 0.10), "p4": (0.35, 0.50, 0.15)}  # valid, not valid, can't be judged
 BRIEF = {"p0": 300, "p1": 300, "p2": 700, "p3": 800, "p4": 750}
+WORK_SHARES = {  # the main agent's tokens by type of work (measures/work.py), as shares; other work has the rest
+    "b": {"exploring": 0.76, "fixed_overhead": 0.085, "editing": 0.135},
+    "p": {"exploring": 0.40, "checking": 0.30, "fixed_overhead": 0.10, "editing": 0.06, "redo": 0.04,
+          "briefing": 0.02, "reading_returns": 0.02},
+    "contract": {"contract_tests": 0.05},  # P3 and P4, out of exploring
+}  # fmt: skip
 INTERACTION, RUN_NOISE = 0.20, 0.35
 CALIBRATION_TASKS = 20
 
@@ -56,6 +68,17 @@ EFFECTS = [
     ("run noise, SD of one run's log tokens", "every variant", RUN_NOISE),
     ("the effect differing between tasks, SD per variant", "every variant", INTERACTION),
 ]  # fmt: skip
+
+
+def work_tokens(frontier: int, variant: str) -> dict[str, int]:
+    """The main agent's tokens by type of work: WORK_SHARES of its tokens, other work the rest."""
+    shares = dict(WORK_SHARES["b" if variant == B else "p"])
+    if variant in TESTS_FIRST:
+        shares |= WORK_SHARES["contract"]
+        shares["exploring"] -= WORK_SHARES["contract"]["contract_tests"]
+    found = {f"frontier_{t}_tokens": round(frontier * share) for t, share in shares.items()}
+    return {f"frontier_{t}_tokens": 0 for t in FRONTIER_TYPES} | found | {
+        "frontier_other_tokens": frontier - sum(found.values())}  # fmt: skip
 
 
 def pick(rng: random.Random, options: tuple[str, ...], weights: tuple[float, ...]) -> str:
@@ -95,8 +118,13 @@ class Maker:
                 "relay_agrees": stop != "time-out", "frontier_total": frontier, "subagent_total": sub,
                 "frontier_input": round(frontier * 0.03), "frontier_cached_input": round(frontier * 0.96),
                 "frontier_output": round(frontier * 0.004), "frontier_reasoning": round(frontier * 0.006),
+                "subagent_output": round(sub * 0.004), "subagent_reasoning": round(sub * 0.002),
+                "frontier_cached_offline": frontier - f_comp, "subagent_cached_offline": sub - s_comp,
+                "frontier_uncached_offline": f_comp - round(frontier * 0.004) - round(frontier * 0.006),
+                "subagent_uncached_offline": s_comp - round(sub * 0.004) - round(sub * 0.002),
                 "frontier_computed": f_comp, "subagent_computed": s_comp,
                 "compute_pflop": 2 * (18e9 * f_comp + 3e9 * s_comp) / 1e15, "calls_without_counts": 0}  # fmt: skip
+        row |= work_tokens(frontier, variant)
         if not p:
             row |= {"offloadable_share": rng.uniform(0.5, 0.95)}
             return row, []
@@ -129,7 +157,7 @@ class Maker:
             cell = pick(rng, CELLS, WRONG_CELLS[v])
             cut = stop in ("time-out", "cap hit")
             row |= {"last_return_correct": False, "last_return_cell": cell,
-                    "over_reliance": None if cut else cell == "accepted",
+                    "over_reliance": None if cut else cell in (ACCEPTED, CHECKED_KEPT),
                     "accepted_but_wrong": cell == "accepted", "broke_correct_code": None}  # fmt: skip
             if rng.random() < 0.1:
                 row |= {"first_correct_return": 1, "first_correct_cell": "checked and changed",
@@ -160,6 +188,46 @@ class Maker:
         return rows
 
 
+def return_rows(trials: list[dict], rng: random.Random) -> list[dict]:
+    """Each trial's implement returns, as returns.tsv has them: the accepted ones first, the first correct and the last
+    return in their cells. Also fills in the trials' tokens after the last return and, in P3 and P4, what the
+    implementer did to the contract tests."""
+    kinds = column_types(ReturnRow)
+    rows = []
+    for t in trials:
+        k = t.get("returns") or 0
+        if not k:
+            continue
+        cut = t.get("returns_cut_off") or 0
+        cells = [ACCEPTED] * (t.get("accepted_returns") or 0)
+        cells += [pick(rng, CELLS[1:], (0.15, 0.40, 0.45)) for _ in range(k - len(cells))]
+        if t.get("first_correct_return"):
+            cells[t["first_correct_return"] - 1] = t["first_correct_cell"]
+        if t.get("last_return_cell"):
+            cells[-1] = t["last_return_cell"]
+        for number, cell in enumerate(cells, start=1):
+            lines = 0 if rng.random() < 0.03 else rng.randint(1, 150)
+            changed = cell in (OVERRODE, CHECKED_CHANGED)
+            redid = changed and rng.random() < 0.95
+            rows.append(blank(kinds) | {
+                "trial": t["trial"], "variant": t["variant"], "handover": number, "number": number, "last": number == k,
+                "files": 1, "lines": lines, "cut_off": number == k and cut > 0, "checked": cell not in (ACCEPTED,
+                OVERRODE), "redid": redid, "redid_lines": rng.randint(1, lines) if redid and lines else 0,
+                "redelegated": changed and not redid, "kept": not changed, "cell": cell, "status": "", "hidden": ""})
+        t["frontier_after_last_return"] = round(t["frontier_total"] * rng.uniform(0.02, 0.5))
+        if t["variant"] in TESTS_FIRST:
+            n = rng.randint(1, 8)
+            touched = rng.random() < 0.15
+            removed = rng.choice((0, 1, n)) if touched else 0
+            altered = rng.randint(0, n - removed) if touched else 0
+            back = rng.randint(0, removed + altered)
+            t |= {"implementer_contract_lines": rng.randint(1, 30) if touched else 0, "contract_tests": n,
+                  "contract_tests_removed": removed, "contract_tests_altered": altered, "contract_tests_back": back,
+                  "contract_tests_back_identical": rng.randint(0, back), "implementer_git_stash": rng.random() < 0.3,
+                  "implementer_git_checkout": rng.random() < 0.3}  # fmt: skip
+    return rows
+
+
 def attempt_rows(trials: list[dict], rng: random.Random) -> list[dict]:
     kinds = column_types(AttemptRow)
     rows = []
@@ -179,26 +247,30 @@ def attempt_rows(trials: list[dict], rng: random.Random) -> list[dict]:
     return rows
 
 
-def write_study(folder: Path, trials: list[dict], handovers: list[dict]) -> None:
+def write_study(folder: Path, trials: list[dict], handovers: list[dict], returns: list[dict]) -> None:
     write_table(folder / "trials.tsv", columns_of("trials"), trials)
     write_table(folder / "handovers.tsv", columns_of("handovers"), handovers)
+    write_table(folder / "returns.tsv", columns_of("returns"), returns)
 
 
-def make(out: Path, n: int = 91, seed: str = "1") -> None:
+def make(out: Path, n: int = 91, seed: str = "1", repetitions: int = 1) -> None:
     tasks = [r["task"] for r in read_table(TASKS / "task-list.tsv") if r["role"] == "main"][:n]
     maker = Maker(tasks, seed)
-    for folder, chosen, run in (("main", tasks, "main"), ("calibration-1", tasks[:CALIBRATION_TASKS], "round 1"),
+    passes = ["main", *(f"main-{i}" for i in range(2, repetitions + 1))]
+    for folder, chosen, noise in (*((name, tasks, name) for name in passes),
+                                ("calibration-1", tasks[:CALIBRATION_TASKS], "round 1"),
                                 ("calibration-2", tasks[:CALIBRATION_TASKS], "round 2")):  # fmt: skip
-        rng = random.Random(f"made:{seed}:{run}")
+        rng = random.Random(f"made:{seed}:{noise}")
         trials, handovers = [], []
         for task in chosen:
             for v in VARIANTS:
-                row, hs = maker.trial(task, v, rng, f"{task}__{v}__{folder}")
+                row, hs = maker.trial(task, v, rng, f"{task}__{v}")
                 trials.append(row)
                 handovers += hs
-        write_study(out / folder, trials, handovers)
-        if folder == "main":
-            write_table(out / "attempts.tsv", list(column_types(AttemptRow)), attempt_rows(trials, rng))
+        returns = return_rows(trials, random.Random(f"made:{seed}:{noise}:returns"))
+        write_study(out / folder, trials, handovers, returns)
+        if folder in passes:
+            write_table(out / folder / "attempts.tsv", list(column_types(AttemptRow)), attempt_rows(trials, rng))
     write_table(out / "effects.tsv", ["what", "where", "built in"],
                 [{"what": w, "where": c, "built in": x} for w, c, x in EFFECTS])  # fmt: skip
 
@@ -208,6 +280,7 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--tasks", type=int, default=91)
     parser.add_argument("--seed", default="1")
+    parser.add_argument("--repetitions", type=int, default=1)
     a = parser.parse_args()
-    make(a.out, a.tasks, a.seed)
+    make(a.out, a.tasks, a.seed, a.repetitions)
     print(f"made-up tables in {a.out}")

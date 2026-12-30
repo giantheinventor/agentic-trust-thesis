@@ -7,8 +7,8 @@ import math
 import pytest
 
 from analysis import compare
-from analysis.load import Task
-from analysis.tests.made_study import same, study
+from analysis.load import Study, Task
+from analysis.tests.made_study import Trials, repeated, same, study
 
 TASKS = [f"t{i}" for i in range(6)]
 
@@ -91,6 +91,26 @@ def test_the_quality_rule_otherwise_says_a_loss_of_ten_points_isnt_ruled_out():
     assert q.label == compare.NOT_RULED_OUT
 
 
+def eleven_repetitions(failed: dict[str, int]) -> Study:
+    """B solves every task in all eleven repetitions, P0 fails each task in as many as given."""
+    return repeated(*({"b": same(list(failed)), "p0": {t: {"resolved": i >= n} for t, n in failed.items()}}
+                      for i in range(11)))  # fmt: skip
+
+
+def test_a_loss_the_interval_shows_to_be_smaller_than_ten_points_is_called_a_loss():
+    s = eleven_repetitions({t: 1 for t in TASKS})  # one of eleven on every task: 9 points, whichever tasks are drawn
+    (q,) = everything(compare.quality_rows(s, compare.nine_tests(s)))
+    assert (q.low, q.high) == (pytest.approx(-100 / 11), pytest.approx(-100 / 11))
+    assert (q.label, q.noise) == ("a quality loss, but smaller than 10 points", "")
+
+
+def test_a_certain_loss_that_may_be_larger_than_ten_points_is_called_a_loss_too():
+    s = eleven_repetitions({t: 3 if i < 2 else 1 for i, t in enumerate(TASKS)})  # 27 points on two tasks, else 9
+    (q,) = everything(compare.quality_rows(s, compare.nine_tests(s)))
+    assert q.low is not None and q.high is not None and q.low < -10 < q.high < 0
+    assert q.label == "a quality loss, possibly larger than 10 points"
+
+
 def test_every_p_variant_is_also_held_against_b_for_quality_with_its_frontier_ratio_beside():
     s = study({v: same(TASKS) for v in ("b", "p0", "p1")})
     rows = everything(compare.quality_rows(s, compare.nine_tests(s)))
@@ -101,7 +121,7 @@ def test_every_p_variant_is_also_held_against_b_for_quality_with_its_frontier_ra
 def test_the_sensitivity_check_drops_tasks_with_a_time_out_or_cap_hit_in_either_variant():
     s = study({"b": same(TASKS) | {"t0": {"stop_reason": "time-out"}},
                "p0": same(TASKS) | {"t1": {"stop_reason": "cap hit"}}})  # fmt: skip
-    (r,) = compare.nine_tests(s, compare.WITHOUT_LIMITS, compare.without_limits(s))
+    (r,) = compare.nine_tests(s, compare.WITHOUT_LIMITS, compare.without_limits)
     assert (r.tasks, r.removed) == (4, 2)
 
 
@@ -135,3 +155,75 @@ def test_a_test_whose_variants_ran_stays_in_holms_family_without_a_task():
     halved = rows[("P1 vs P0", "frontier_total")]
     # a family of 3: P0 vs B, P1 vs P0 and the one without a task
     assert halved.p is not None and halved.p_holm == pytest.approx(min(1.0, halved.p * 3))
+
+
+# ------------------------------------------------------------------------------------------ several repetitions
+
+
+def test_a_tasks_value_in_a_ratio_is_the_geometric_mean_of_its_trials():
+    s = repeated({"b": {"t0": {"frontier_total": 100}}, "p0": {"t0": {"frontier_total": 100}}},
+                 {"b": {"t0": {"frontier_total": 400}}, "p0": {"t0": {"frontier_total": 900}}})  # fmt: skip
+    r = compare.ratio_row(s, ("p0", "b"), "frontier_total")
+    assert (r.tasks, r.estimate) == (1, pytest.approx(300 / 200))
+
+
+def test_a_trial_without_subagent_context_leaves_its_tasks_average_and_the_task_only_without_another_trial():
+    used, unused = {"subagent_total": 400}, {"subagent_total": 0}
+    s = repeated({"p0": {"t0": used, "t1": used}, "p1": {"t0": unused, "t1": unused}},
+                 {"p0": {"t0": used, "t1": used}, "p1": {"t0": {"subagent_total": 200}, "t1": unused}})  # fmt: skip
+    r = compare.ratio_row(s, ("p1", "p0"), "subagent_total")
+    assert (r.tasks, r.estimate) == (1, pytest.approx(0.5))
+    assert (r.left_out, r.left_out_why) == (1, "p1: 1 no subagent context")
+
+
+def test_solved_is_the_share_of_the_tasks_trials_that_solved_it():
+    solved, failed = {"resolved": True}, {"resolved": False}
+    s = repeated({"b": {"t0": solved, "t1": solved}, "p0": {"t0": solved, "t1": failed}},
+                 {"b": {"t0": solved, "t1": solved}, "p0": {"t0": failed, "t1": failed}})  # fmt: skip
+    (q,) = everything(compare.quality_rows(s, compare.nine_tests(s)))
+    assert (q.tasks, q.solved_a, q.solved_b, q.difference_points) == (2, 0.25, 1.0, -75.0)
+
+
+def test_a_time_out_or_cap_hit_that_was_never_graded_counts_as_not_solved():
+    s = study({"b": same(["t0", "t1", "t2"]),
+               "p0": {"t0": {"stop_reason": "cap hit", "resolved": None}, "t1": {"resolved": None}, "t2": {}}})
+    (q,) = everything(compare.quality_rows(s, compare.nine_tests(s)))
+    assert (q.tasks, q.solved_a, q.left_out_why) == (2, 0.5, "p0: 1 unknown")  # t1 finished: its grade is missing
+
+
+def test_two_trials_of_a_task_in_a_variant_are_an_error_only_within_one_repetition():
+    trial = {"trial": "t__b", "task": "t", "variant": "b", "stop_reason": "finished"}
+    with pytest.raises(ValueError, match="more than one trial"):
+        Study([{"repetition": "main", **trial}, {"repetition": "main", **trial}])
+    both = Study([{"repetition": "main", **trial}, {"repetition": "main-2", **trial}])
+    assert both.repetitions == ["main", "main-2"] and len(both.trials_of("b")) == 2
+
+
+def one_check(s: Study, check: str) -> compare.RatioRow:
+    """A check's test of P0 against B, the only one of the nine these studies have."""
+    (r,) = compare.nine_tests(s, check, dict(compare.checks(s))[check])
+    return r
+
+
+def test_a_check_takes_out_the_trials_concerned_and_the_task_only_without_another_trial():
+    out = {"stop_reason": "time-out", "frontier_total": 9000}
+    s = repeated({"b": same(["t0", "t1"]), "p0": {"t0": out, "t1": out}},
+                 {"b": same(["t0", "t1"]), "p0": {"t0": {"frontier_total": 500}, "t1": out}})  # fmt: skip
+    r = one_check(s, compare.WITHOUT_LIMITS)
+    assert (r.tasks, r.estimate, r.removed) == (1, pytest.approx(0.5), 1)
+
+
+def test_a_retry_counts_for_its_own_repetition_only():
+    first: Trials = {"b": same(["t0"]), "p0": {"t0": {"frontier_total": 4000}}}
+    second: Trials = {"b": same(["t0"]), "p0": {"t0": {"frontier_total": 500}}}
+    s = repeated(first, second, attempts=[{"task": "t0", "variant": "p0", "attempt": 2}])  # main's trial
+    r = one_check(s, compare.WITHOUT_RETRIES)
+    assert (r.tasks, r.estimate, r.removed) == (1, pytest.approx(0.5), 0)
+
+
+def test_the_side_analysis_keeps_the_trials_in_which_the_protocol_held():
+    held = {"subagent_share": 0.9, "shell_write_violations": 0, "frontier_total": 500}
+    own_work = {"subagent_share": 0.1, "shell_write_violations": 0, "frontier_total": 4000}
+    s = repeated({"b": same(["t0"]), "p0": {"t0": held}}, {"b": same(["t0"]), "p0": {"t0": own_work}})
+    r = one_check(s, compare.PROTOCOL_HELD)
+    assert (r.tasks, r.estimate, r.removed) == (1, pytest.approx(0.5), 0)

@@ -62,6 +62,7 @@ def load_trial(folder: Path, gradings: list[Path]) -> TrialLogs:
     plan = read_trial(files)
     if plan.contract is not None:
         t.contract_files = frozenset(s.path for s in plan.contract.files)
+        t.contract_tests = plan.contract.tests.decode("utf-8", "backslashreplace")
     if plan.final is not None:
         t.final_diff = plan.final.decode("utf-8", "backslashreplace")
     elif any(h.diffs_saved for h in handovers) or any(c.diffs_saved for c in work.tool_calls):

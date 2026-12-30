@@ -147,9 +147,10 @@ def frontier_types(tl: Timeline) -> dict[int, str]:
         else:
             types[s.step] = "other"
     by_call = {c.call: c.step for c in tl.calls}
-    for step, edits in part_of_edit.items():  # a read that is part of an edit takes the edit's type
+    order = {c.call: i for i, (c, _) in enumerate(tl.changing)}
+    for step, edits in part_of_edit.items():  # a read that is part of edits takes the type of the one that came first
         if types.get(step) == "exploring":
-            edit_type = next((types[by_call[e.call] or 0] for e in edits
+            edit_type = next((types[by_call[e.call] or 0] for e in sorted(edits, key=lambda e: order[e.call])
                               if types.get(by_call[e.call] or 0) in ("redo", "editing")), None)  # fmt: skip
             if edit_type:
                 types[step] = edit_type

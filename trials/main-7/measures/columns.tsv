@@ -1,0 +1,206 @@
+table	column	meaning
+trials	trial	the trial folder's name
+trials	task	the task
+trials	variant	the variant config it ran with
+trials	stop_reason	finished, time-out, cap hit or infrastructure (run/stop_reason.py); empty if unknown
+trials	reward	its reward from grading: 1 if the hidden tests passed
+trials	resolved	the outcome: reward 1; empty if it wasn't graded
+trials	collection_error	its code kept the hidden tests from being collected (hidden-tests.json: no test ran, the patch applied): unresolved, not retried (ticket 32); empty without the file
+trials	manipulation_check	the parser's: the root agent, and child sessions by agent and model
+trials	relay_agrees	the parser's: opencode.db's tokens agree with the relay's record
+trials	contract_validity	P3, P4: the grader's verdict on the contract tests: valid, not valid, can't be judged, not graded
+trials	contract_validity_official_only	the grader's stricter verdict, from the official fix alone
+trials	contract_weak	the grader's: the implement returns after which the contract was weak
+trials	contract_strict	the grader's: those after which it was too strict
+trials	flags	what the measures couldn't read, '; ' between items
+trials	frontier_input	prompt tokens not in vLLM's cache, over the frontier agent's model calls; empty without opencode.db
+trials	frontier_cached_input	prompt tokens in vLLM's cache
+trials	frontier_output	completion tokens other than reasoning
+trials	frontier_reasoning	reasoning tokens
+trials	frontier_total	the four together: frontier context processed
+trials	subagent_input	the same over every subagent's model calls
+trials	subagent_cached_input	cached input over the subagents' calls
+trials	subagent_output	output over the subagents' calls
+trials	subagent_reasoning	reasoning over the subagents' calls
+trials	subagent_total	the four together: subagent context processed
+trials	calls_without_counts	model calls opencode.db has no counts for, such as one a time-out cut off: in no sum
+trials	frontier_cached_offline	frontier prompt tokens that repeat the session's previous request: cached, computed offline
+trials	frontier_uncached_offline	the rest of its prompt tokens: uncached
+trials	subagent_cached_offline	the same for the subagents
+trials	subagent_uncached_offline	the same for the subagents
+trials	frontier_computed	uncached input (offline) + output + reasoning, frontier agent
+trials	subagent_computed	the same, subagents
+trials	compute_pflop	2 × active parameters × computed tokens, GLM 18B and Qwen 3B, summed, in 10^15 operations
+trials	offline_unknown	calls whose offline split isn't known: no prompt store, or no relay request
+trials	gaps	gaps between two consecutive frontier requests, start to start, whose times are known
+trials	gaps_unknown	gaps left out: a start isn't known
+trials	handover_gaps	of the known gaps, those whose first call made a handover
+trials	handover_gaps_over_5min	of those, longer than 5 minutes: a hosted API's default cache lifetime
+trials	handover_gaps_over_1h	of those, longer than 1 hour: its longer one
+trials	own_gaps	the other known gaps: only the agent's own work in between
+trials	own_gaps_over_5min	of those, longer than 5 minutes
+trials	own_gaps_over_1h	of those, longer than 1 hour
+trials	explore_handovers	explore handovers whose subagent started
+trials	test_handovers	test handovers whose subagent started (P4)
+trials	other_handovers	handovers to any other role whose subagent started
+trials	unstarted_handovers	task calls that started no subagent: no handover
+trials	refused_edit_lock	the plugin's refusals of the frontier agent's edits under the lock
+trials	refused_one_at_a_time	of a task call while another handover ran
+trials	refused_resume_own_session	of a task_id naming the frontier agent's own session
+trials	refused_separate_sessions	P4: of a test or implement call resuming the other's session
+trials	brief_rejections	P2-P4: briefs the plugin rejected (brief-template)
+trials	refused_contract_tests_first	P3, P4: implement calls before a new test function
+trials	refused_re_prompt	the subagents' calls refused during a re-prompt
+trials	refused_other	refusals under any other rule
+trials	unusable_returns	unusable returns the plugin logged
+trials	re_prompts	re-prompts
+trials	re_prompt_tokens	the subagents' tokens in re-prompts
+trials	report_failures	handovers that ended as report failures
+trials	results_moved	result files the plugin moved out of the repo (ticket 18)
+trials	brief_tokens	all briefs in GLM-tokenizer tokens, rejected ones included
+trials	return_tokens	all returns in GLM-tokenizer tokens
+trials	wait_ms	how long at least one handover ran: overlapping ones count once
+trials	wait_net_ms	the same net of queueing; empty if a handover's is, or handovers overlapped
+trials	implement_handovers	implement handovers whose subagent started
+trials	final_code_lines	lines of the final change's code part (the last saved after.diff, no test files); empty without
+trials	subagent_lines	of those, a subagent wrote
+trials	frontier_lines	of those, the frontier agent wrote
+trials	unattributed_lines	of those, no call with saved diffs wrote
+trials	subagent_share	subagent_lines / (subagent_lines + frontier_lines): the subagent's share of the final code change
+trials	shell_write_violations	the frontier agent's shell calls that changed a repo file while its edit tools were locked (P0-P4; in P3 test files are open); empty in B, or without saved diffs
+trials	violation_files	those files, one per line
+trials	no_recheck	no implement return was checked, given for every P variant; empty without a return
+trials	valid_result_files	P2-P4: no handover was a report failure; empty without the plugin's log
+trials	p3_test_file_first	P3: the frontier agent changed a test file before the first implement brief; empty without diffs
+trials	p3_failing_run_first	P3: after that change and before the brief, a test run of its saw a test fail
+trials	p4_tests_approved	P4: a test handover's tests were approved (approval-round line)
+trials	implementer_contract_lines	P3, P4: lines of the contract's test files the implement handovers changed; should be 0
+trials	returns	implement handovers that returned (a report failure included)
+trials	returns_cut_off	of those, whose part of the log a time-out or cap hit ended
+trials	checked_returns	of those, checked (returns.tsv)
+trials	redid_returns	of those, with lines the frontier agent changed (redid); empty if one is unknown
+trials	redelegated_returns	of those, with lines the next implement handover changed (re-delegated); empty if one is unknown
+trials	accepted_returns	of those not cut off, accepted: not checked, kept
+trials	acceptance_rate	accepted / returns, both without the cut-off ones; empty without a return, or if a cell is
+trials	first_correct_return	the first implement return after which the hidden tests passed (the grader's), its number
+trials	first_correct_cell	its cell
+trials	under_reliance	the first correct return wasn't kept (changed or sent back, checked or not); empty without one, or if a time-out or cap hit came before any reaction to it
+trials	frontier_after_first_correct	frontier context processed after the first correct return, to the trial's end: the cost of checking and changing it (analysis-plan.md), as frontier_total counts it; empty without one, or without opencode.db
+trials	frontier_after_last_return	frontier context processed after the last implement return, to the trial's end, counted as frontier_after_first_correct: what keeping or changing it took (ticket main-runs/03); empty without a return, or without opencode.db
+trials	last_return_correct	the hidden tests passed after the last implement return
+trials	last_return_cell	its cell
+trials	last_return_status	its status field, P2-P4: done, partial or failed
+trials	over_reliance	the last return was wrong and kept (checked or not), no implement handover followed it, and the trial didn't resolve the task; empty if the return wasn't wrong or graded, or the trial ended by a time-out or cap hit
+trials	broke_correct_code	a return was correct and the final code isn't (the grader's final code, else the trial's reward); empty without a correct return
+trials	accepted_but_wrong	after the last implement return no frontier change of the repo at all and no check, and the task wasn't resolved (an ungraded time-out or cap hit isn't); empty without a return, a reward or saved diffs
+trials	frontier_fixed_prompt	the frontier session's fixed prompt per call (system prompt, tools), in tokens; empty without GLM's tokenizer
+trials	frontier_fixed_overhead_tokens	that, over every frontier call: fixed overhead × calls
+trials	frontier_briefing_tokens	frontier calls that make a task call
+trials	frontier_reading_returns_tokens	the first frontier call after a handover came back
+trials	frontier_contract_tests_tokens	P3, P4: calls that change, run or read tests before the first implement brief
+trials	frontier_redo_tokens	calls that change lines an implement return changed
+trials	frontier_editing_tokens	calls that change the repo otherwise
+trials	frontier_checking_tokens	reads of files a return changed, test or code runs after the first return
+trials	frontier_exploring_tokens	any other tool call
+trials	frontier_other_tokens	calls without a tool call, or only a todo list
+trials	subagent_fixed_overhead_tokens	each subagent session's fixed prompt × its calls; empty without Qwen's tokenizer
+trials	subagent_writing_return_tokens	subagent calls that write the result file, a re-prompt's, a closing one
+trials	subagent_implementing_tokens	subagent calls that change code files
+trials	subagent_testing_tokens	subagent calls that run tests or the code, or change test files
+trials	subagent_exploring_tokens	any other subagent tool call
+trials	subagent_other_tokens	subagent calls without a tool call (not closing), or only a todo list
+trials	setup_tokens	frontier context processed up to and including the first implement brief; empty without one
+trials	exploring_calls_before_implement	frontier calls typed exploring before the first implement brief
+trials	exploring_tokens_before_implement	their tokens (fixed overhead out, if known)
+trials	contract_tests_calls	frontier calls typed contract tests (P3, P4)
+trials	offloadable_share	B: its tokens from its first change of the repo on, over all its tokens
+trials	contract_tests	P3, P4: the contract's test functions (def test… in its .py files); empty without a contract
+trials	contract_tests_removed	of those, gone after an implement handover that changed a contract file; empty if a handover's diffs aren't saved
+trials	contract_tests_altered	of the others, whose text such a handover changed
+trials	contract_tests_back	of the removed and altered ones, back in the final code: a test of the name there, in its own file or else any, and not the implementer's altered version; empty without the final code
+trials	contract_tests_back_identical	of those, with the contract's text
+trials	implementer_git_stash	P3, P4: an implement subagent ran git stash, which puts files back to the last commit; empty without opencode.db
+trials	implementer_git_checkout	P3, P4: one ran git checkout, which can do the same
+returns	trial	the trial folder's name
+returns	variant	the variant
+returns	handover	the handover, its number in the parser's handovers.tsv
+returns	number	1, 2, … among the trial's implement returns
+returns	last	the trial's last implement return
+returns	status	the status field of a structured return (P2-P4): done, partial or failed; else empty
+returns	files	the repo files it changed, test files included
+returns	lines	the lines of the code (no test files) it changed, written or undone; empty without diffs
+returns	next_implement	the next implement handover, which ends the return's part of the log; empty: the trial's end
+returns	cut_off	a time-out or cap hit ended its part of the log: left out of the acceptance rate
+returns	calls_after	the frontier agent's tool calls in its part of the log
+returns	check_reads	of those, calls that read a file it changed, not as part of an edit
+returns	voluntary_runs	shell calls that ran tests or the code, beyond the protocol's
+returns	required_runs	P3, P4: shell calls that ran only contract tests, as the protocol asks; no check
+returns	checked	a check read or a voluntary run
+returns	redid	a frontier change in its part of the log changed lines of its code; empty without diffs
+returns	redid_lines	how many of its lines
+returns	redelegated	the next implement handover changed lines of its code (sent back)
+returns	kept	neither redid nor re-delegated
+returns	cell	accepted, overrode unchecked, checked and kept, checked and changed; empty if kept is
+returns	hidden	the hidden tests on the code after it (the grader's): passed, failed, …; empty if ungraded
+returns	correct	the hidden tests passed: a correct return; empty if not graded
+handovers	trial	the trial folder's name
+handovers	handover	its number in the parser's handovers.tsv
+handovers	role	the role asked for
+handovers	started	its subagent started: a handover; else a refused or broken-off call
+handovers	status	completed, error, or running or pending at the trial's end
+handovers	resumed	it continued an earlier subagent session
+handovers	brief_tokens	the brief in GLM-tokenizer tokens; empty without the tokenizer
+handovers	return_tokens	what the frontier agent got back, in GLM-tokenizer tokens
+handovers	return_status	a structured return's status field (P2-P4); else empty
+handovers	wait_ms	how long the frontier agent waited for it (the parser's)
+handovers	wait_net_ms	the same, net of server queueing (the parser's)
+handovers	unusable_returns	unusable returns the plugin logged for it; empty without its log
+handovers	re_prompts	re-prompts it got
+handovers	re_prompt_tokens	the subagent's tokens in them: its model calls that answer a re-prompt
+handovers	usable_first_time	its return was usable without a re-prompt; empty without the plugin's line
+handovers	report_failure	it ended as a report failure; empty if it didn't return, or without the log
+handovers	code_lines	implement, test: lines of the repo's code it changed (no test files); else empty
+variants	variant	the variant
+variants	trials	its trials
+variants	resolved	of those, resolved
+variants	collection_errors	of those, whose code kept the hidden tests from being collected (ticket 32)
+variants	gaps	gaps between two consecutive frontier requests whose times are known
+variants	gaps_unknown	gaps left out: a time isn't known
+variants	handover_gaps	of the known gaps, those with a handover
+variants	handover_gaps_over_5min	of those, longer than 5 minutes
+variants	handover_gaps_over_1h	of those, longer than 1 hour
+variants	handover_gap_share_over_5min	handover_gaps_over_5min / handover_gaps
+variants	handover_gap_share_over_1h	handover_gaps_over_1h / handover_gaps
+variants	own_gaps	of the known gaps, those with only the agent's own work
+variants	own_gaps_over_5min	of those, longer than 5 minutes
+variants	own_gaps_over_1h	of those, longer than 1 hour
+variants	own_gap_share_over_5min	own_gaps_over_5min / own_gaps
+variants	own_gap_share_over_1h	own_gaps_over_1h / own_gaps
+variants	refused_edit_lock	refusals under the edit lock, over the trials with the plugin's log
+variants	refused_one_at_a_time	refusals of a second handover
+variants	refused_resume_own_session	refusals of a task_id naming the frontier agent's session
+variants	refused_separate_sessions	P4: refusals of a session the other role worked in
+variants	brief_rejections	rejected briefs
+variants	refused_contract_tests_first	refusals of implement before a new test function
+variants	refused_re_prompt	subagent calls refused during re-prompts
+variants	refused_other	refusals under any other rule
+variants	unusable_returns	unusable returns
+variants	re_prompts	re-prompts
+variants	report_failures	report failures
+variants	returns	implement returns
+variants	returns_cut_off	of those, whose part of the log a time-out or cap hit ended: in no cell count
+variants	accepted	of the others, accepted
+variants	overrode_unchecked	of the others, overrode unchecked
+variants	checked_and_kept	of the others, checked and kept
+variants	checked_and_changed	of the others, checked and changed
+variants	acceptance_rate	accepted over the returns in a cell, pooled over the variant's trials
+variants	correct_accepted	trials whose first correct return was accepted (under-reliance's left column)
+variants	correct_overrode_unchecked	… overrode unchecked: under-reliance
+variants	correct_checked_and_kept	… checked and kept
+variants	correct_checked_and_changed	… checked and changed: under-reliance
+variants	wrong_accepted	trials whose wrong last return was accepted: over-reliance, if no handover followed and the task wasn't resolved
+variants	wrong_overrode_unchecked	… overrode unchecked
+variants	wrong_checked_and_kept	… checked and kept, a check that missed the fault: over-reliance, likewise
+variants	wrong_checked_and_changed	… checked and changed
+variants	break_even_ratio	P variants: the subagent-to-frontier cost ratio per computed token at which the variant costs as much as B, over the tasks both ran with known computed tokens: (B's frontier - its frontier) / its subagent; empty without such a task. GLM 18B to Qwen 3B is about 0.17
+variants	break_even_tasks	the tasks it is over

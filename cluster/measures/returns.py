@@ -155,13 +155,19 @@ class Reliance:
         "frontier context processed after the first correct return, to the trial's end: the cost of checking and "
         "changing it (analysis-plan.md), as frontier_total counts it; empty without one, or without opencode.db",
     ]
+    frontier_after_last_return: Annotated[
+        int | None,
+        "frontier context processed after the last implement return, to the trial's end, counted as "
+        "frontier_after_first_correct: what keeping or changing it took (ticket main-runs/03); empty without a return, "
+        "or without opencode.db",
+    ]
     last_return_correct: Annotated[bool | None, "the hidden tests passed after the last implement return"]
     last_return_cell: Annotated[str, "its cell"]
     last_return_status: Annotated[str, "its status field, P2-P4: done, partial or failed"]
     over_reliance: Annotated[
         bool | None,
-        "the last return was wrong and accepted (not checked, kept), and no implement handover followed it; empty if "
-        "it wasn't wrong or graded, or the trial ended by a time-out or cap hit",
+        "the last return was wrong and kept (checked or not), no implement handover followed it, and the trial didn't "
+        "resolve the task; empty if the return wasn't wrong or graded, or the trial ended by a time-out or cap hit",
     ]
     broke_correct_code: Annotated[
         bool | None,
@@ -171,8 +177,15 @@ class Reliance:
     accepted_but_wrong: Annotated[
         bool | None,
         "after the last implement return no frontier change of the repo at all and no check, and the task wasn't "
-        "resolved; empty without a return, a reward or saved diffs",
+        "resolved (an ungraded time-out or cap hit isn't); empty without a return, a reward or saved diffs",
     ]
+
+
+def after_return(tl: Timeline, number: int) -> int | None:
+    """The frontier context processed after an implement return (its number), to the trial's end; None without
+    opencode.db. As frontier_total counts it: a call without counts (the answer a time-out cut off) isn't summed."""
+    end = tl.returns[number - 1].end
+    return sum(s.total or 0 for s in tl.frontier_steps if s.start_ms >= end) if tl.t.has_database else None
 
 
 def known_sum(values: list[bool | None]) -> int | None:
@@ -187,20 +200,18 @@ def reliance(tl: Timeline, rows: list[ReturnRow]) -> Reliance:
     if first is not None and first.kept is not None:
         reacted = first.calls_after > 0 or first.next_implement is not None
         under = None if ended_early(tl) and not reacted else not first.kept
-    after_correct = None
-    if first is not None:
-        end = tl.returns[first.number - 1].end
-        after = sum(s.total or 0 for s in tl.frontier_steps if s.start_ms >= end)  # as frontier_total: a call
-        # without counts (the answer a time-out cut off) isn't summed
-        after_correct = after if t.has_database else None
+    after_correct = after_return(tl, first.number) if first is not None else None
     last = rows[-1] if rows else None
     over = None
     if last is not None and last.correct is False and last.cell and not ended_early(tl):
-        over = last.cell == ACCEPTED and last.next_implement is None
+        # Kept looks only at the return's lines: a task resolved in the end was repaired elsewhere (analysis-plan.md,
+        # the dated note "over-reliance includes checked returns")
+        over = bool(last.kept) and last.next_implement is None and t.reward != 1.0
     final_ok = HIDDEN_PASSED.get(t.final_graded) if t.final_graded else (None if t.reward is None else t.reward == 1.0)
     broke = None if first is None or final_ok is None else not final_ok
     wrong = None
-    if last is not None and t.reward is not None and tl.returns[-1].change is not None:  # without diffs, edits unknown
+    graded = t.reward is not None or ended_early(tl)  # an ungraded time-out or cap hit counts as not resolved
+    if last is not None and graded and tl.returns[-1].change is not None:  # without diffs, edits unknown
         end = tl.returns[-1].end
         changed = any((c.start_ms or 0) >= end for c, _ in tl.changing)
         wrong = t.reward != 1.0 and not changed and not last.checked
@@ -211,6 +222,7 @@ def reliance(tl: Timeline, rows: list[ReturnRow]) -> Reliance:
         acceptance_rate=counted.count(ACCEPTED) / len(counted) if counted and all(counted) else None,
         first_correct_return=first.number if first else None, first_correct_cell=first.cell if first else "",
         under_reliance=under, frontier_after_first_correct=after_correct,
+        frontier_after_last_return=after_return(tl, last.number) if last else None,
         last_return_correct=last.correct if last else None,
         last_return_cell=last.cell if last else "", last_return_status=last.status if last else "",
         over_reliance=over, broke_correct_code=broke, accepted_but_wrong=wrong,

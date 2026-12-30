@@ -7,7 +7,7 @@ import math
 import pytest
 
 from analysis import noise
-from analysis.tests.made_study import same, study
+from analysis.tests.made_study import repeated, same, study
 
 TASKS = ["t0", "t1", "t2", "t3"]
 
@@ -48,3 +48,23 @@ def test_with_a_calibration_each_comparison_gets_its_measured_spread():
     second = study({v: same(TASKS) for v in ("b", "p0")})
     rows = noise.detectable_rows(None, noise.split_rows(first, second))
     assert any(r.source == noise.CALIBRATION and r.comparison == "P0 vs B" for r in rows)
+
+
+def test_an_ungraded_cap_hit_in_a_round_is_a_flip_if_the_other_round_solved_the_task():
+    first = study({"b": same(TASKS) | {"t0": {"stop_reason": "cap hit", "resolved": None}}})
+    second = study({"b": same(TASKS)})
+    d = next(r for r in noise.drift_rows(first, second) if r.measure == "frontier_total")
+    assert (d.flips, d.flip_of) == (1, 4)
+
+
+def test_the_detectable_effects_are_given_for_one_repetition_and_for_the_number_used():
+    trials = {v: same(TASKS) for v in ("b", "p0")}
+    split = [noise.SplitRow("P0 vs B", "frontier_total", 20, 0.5, 0.4, 0.3, 0.64)]
+    rows = [r for r in noise.detectable_rows(repeated(*[trials] * 4), split) if r.source == noise.CALIBRATION
+            and r.tasks == 91 and r.alpha_name == "uncorrected"]  # fmt: skip
+    one, four = rows
+    assert (one.repetitions, one.spread) == (1, 0.5)
+    assert (four.repetitions, four.spread) == (4, pytest.approx(0.13**0.5))  # 0.3² + 0.4² / 4
+    assert four.decrease < one.decrease
+    alone = [r for r in noise.detectable_rows(repeated(trials), split) if r.source == noise.CALIBRATION]
+    assert {r.repetitions for r in alone} == {1}

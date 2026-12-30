@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="720" height="352" fill="#ffffff"/>
+<rect x="16.0" y="19.0" width="10" height="10" fill="#257de0"/>
+<text x="30.0" y="28.0" fill="#191919">Exploring</text>
+<rect x="110.3" y="19.0" width="10" height="10" fill="#f47230"/>
+<text x="124.3" y="28.0" fill="#191919">Checking subagent work</text>
+<rect x="291.7" y="19.0" width="10" height="10" fill="#00b894"/>
+<text x="305.7" y="28.0" fill="#191919">Fixed prompt</text>
+<rect x="406.1" y="19.0" width="10" height="10" fill="#f2a600"/>
+<text x="420.1" y="28.0" fill="#191919">Editing</text>
+<rect x="487.0" y="19.0" width="10" height="10" fill="#ee7fac"/>
+<text x="501.0" y="28.0" fill="#191919">Redoing subagent work</text>
+<rect x="16.0" y="39.0" width="10" height="10" fill="#008a17"/>
+<text x="30.0" y="48.0" fill="#191919">Writing briefs</text>
+<rect x="143.8" y="39.0" width="10" height="10" fill="#6a4ce2"/>
+<text x="157.8" y="48.0" fill="#191919">Reading returns</text>
+<rect x="278.3" y="39.0" width="10" height="10" fill="#ec4647"/>
+<text x="292.3" y="48.0" fill="#191919">Contract tests</text>
+<rect x="406.1" y="39.0" width="10" height="10" fill="#b3b3b3"/>
+<text x="420.1" y="48.0" fill="#191919">Other</text>
+<line x1="56.0" x2="56.0" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="56.0" y="320.0" text-anchor="middle" fill="#666666">0%</text>
+<line x1="185.6" x2="185.6" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="185.6" y="320.0" text-anchor="middle" fill="#666666">20%</text>
+<line x1="315.2" x2="315.2" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="315.2" y="320.0" text-anchor="middle" fill="#666666">40%</text>
+<line x1="444.8" x2="444.8" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="444.8" y="320.0" text-anchor="middle" fill="#666666">60%</text>
+<line x1="574.4" x2="574.4" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="574.4" y="320.0" text-anchor="middle" fill="#666666">80%</text>
+<line x1="704.0" x2="704.0" y1="64.0" y2="304.0" stroke="#e5e5e5"/>
+<text x="704.0" y="320.0" text-anchor="middle" fill="#666666">100%</text>
+<text x="380.0" y="338.0" text-anchor="middle" fill="#666666">Share of the main agent&#x27;s tokens</text>
+<text x="46.0" y="88.0" text-anchor="end" fill="#191919" font-weight="600">B</text>
+<g><title>B, exploring: 76.1% of the main agent&#x27;s tokens, 2.61 M per trial</title><rect x="56.0" y="70.0" width="490.9" height="28" fill="#257de0"/></g>
+<text x="62.0" y="88.0" fill="#0b0b0b">76.1%</text>
+<g><title>B, fixed prompt: 8.5% of the main agent&#x27;s tokens, 290 k per trial</title><rect x="548.9" y="70.0" width="52.8" height="28" fill="#00b894"/></g>
+<text x="554.9" y="88.0" fill="#0b0b0b">8.5%</text>
+<g><title>B, editing: 13.6% of the main agent&#x27;s tokens, 465 k per trial</title><rect x="603.6" y="70.0" width="85.8" height="28" fill="#f2a600"/></g>
+<text x="609.6" y="88.0" fill="#0b0b0b">13.6%</text>
+<g><title>B, other: 1.9% of the main agent&#x27;s tokens, 66.5 k per trial</title><rect x="691.4" y="70.0" width="12.6" height="28" fill="#b3b3b3"/></g>
+<text x="46.0" y="128.0" text-anchor="end" fill="#191919" font-weight="600">V0</text>
+<g><title>V0, exploring: 42.9% of the main agent&#x27;s tokens, 1.1 M per trial</title><rect x="56.0" y="110.0" width="276.0" height="28" fill="#257de0"/></g>
+<text x="62.0" y="128.0" fill="#0b0b0b">42.9%</text>
+<g><title>V0, checking subagent work: 31.4% of the main agent&#x27;s tokens, 804 k per trial</title><rect x="334.0" y="110.0" width="201.3" height="28" fill="#f47230"/></g>
+<text x="340.0" y="128.0" fill="#0b0b0b">31.4%</text>
+<g><title>V0, fixed prompt: 9.9% of the main agent&#x27;s tokens, 253 k per trial</title><rect x="537.3" y="110.0" width="62.0" height="28" fill="#00b894"/></g>
+<text x="543.3" y="128.0" fill="#0b0b0b">9.9%</text>
+<g><title>V0, editing: 5.4% of the main agent&#x27;s tokens, 138 k per trial</title><rect x="601.3" y="110.0" width="32.8" height="28" fill="#f2a600"/></g>
+<g><title>V0, redoing subagent work: 4.0% of the main agent&#x27;s tokens, 103 k per trial</title><rect x="636.1" y="110.0" width="24.1" height="28" fill="#ee7fac"/></g>
+<g><title>V0, writing briefs: 1.7% of the main agent&#x27;s tokens, 43.2 k per trial</title><rect x="662.2" y="110.0" width="8.9" height="28" fill="#008a17"/></g>
+<g><title>V0, reading returns: 1.7% of the main agent&#x27;s tokens, 43.7 k per trial</title><rect x="673.1" y="110.0" width="9.1" height="28" fill="#6a4ce2"/></g>
+<g><title>V0, other: 3.1% of the main agent&#x27;s tokens, 78.2 k per trial</title><rect x="684.2" y="110.0" width="19.8" height="28" fill="#b3b3b3"/></g>
+<text x="46.0" y="168.0" text-anchor="end" fill="#191919" font-weight="600">V1</text>
+<g><title>V1, exploring: 43.2% of the main agent&#x27;s tokens, 1.13 M per trial</title><rect x="56.0" y="150.0" width="278.0" height="28" fill="#257de0"/></g>
+<text x="62.0" y="168.0" fill="#0b0b0b">43.2%</text>
+<g><title>V1, checking subagent work: 31.2% of the main agent&#x27;s tokens, 813 k per trial</title><rect x="336.0" y="150.0" width="200.0" height="28" fill="#f47230"/></g>
+<text x="342.0" y="168.0" fill="#0b0b0b">31.2%</text>
+<g><title>V1, fixed prompt: 9.8% of the main agent&#x27;s tokens, 256 k per trial</title><rect x="538.0" y="150.0" width="61.6" height="28" fill="#00b894"/></g>
+<text x="544.0" y="168.0" fill="#0b0b0b">9.8%</text>
+<g><title>V1, editing: 5.5% of the main agent&#x27;s tokens, 144 k per trial</title><rect x="601.6" y="150.0" width="33.8" height="28" fill="#f2a600"/></g>
+<g><title>V1, redoing subagent work: 4.0% of the main agent&#x27;s tokens, 105 k per trial</title><rect x="637.4" y="150.0" width="24.2" height="28" fill="#ee7fac"/></g>
+<g><title>V1, writing briefs: 1.6% of the main agent&#x27;s tokens, 41.4 k per trial</title><rect x="663.5" y="150.0" width="8.3" height="28" fill="#008a17"/></g>
+<g><title>V1, reading returns: 1.6% of the main agent&#x27;s tokens, 42 k per trial</title><rect x="673.8" y="150.0" width="8.4" height="28" fill="#6a4ce2"/></g>
+<g><title>V1, other: 3.0% of the main agent&#x27;s tokens, 79.5 k per trial</title><rect x="684.2" y="150.0" width="19.8" height="28" fill="#b3b3b3"/></g>
+<text x="46.0" y="208.0" text-anchor="end" fill="#191919" font-weight="600">V2</text>
+<g><title>V2, exploring: 43.1% of the main agent&#x27;s tokens, 1.12 M per trial</title><rect x="56.0" y="190.0" width="277.2" height="28" fill="#257de0"/></g>
+<text x="62.0" y="208.0" fill="#0b0b0b">43.1%</text>
+<g><title>V2, checking subagent work: 31.4% of the main agent&#x27;s tokens, 817 k per trial</title><rect x="335.2" y="190.0" width="201.7" height="28" fill="#f47230"/></g>
+<text x="341.2" y="208.0" fill="#0b0b0b">31.4%</text>
+<g><title>V2, fixed prompt: 10.0% of the main agent&#x27;s tokens, 259 k per trial</title><rect x="538.9" y="190.0" width="62.5" height="28" fill="#00b894"/></g>
+<text x="544.9" y="208.0" fill="#0b0b0b">10.0%</text>
+<g><title>V2, editing: 4.8% of the main agent&#x27;s tokens, 125 k per trial</title><rect x="603.4" y="190.0" width="29.1" height="28" fill="#f2a600"/></g>
+<g><title>V2, redoing subagent work: 4.4% of the main agent&#x27;s tokens, 114 k per trial</title><rect x="634.5" y="190.0" width="26.4" height="28" fill="#ee7fac"/></g>
+<g><title>V2, writing briefs: 1.6% of the main agent&#x27;s tokens, 41.4 k per trial</title><rect x="662.9" y="190.0" width="8.3" height="28" fill="#008a17"/></g>
+<g><title>V2, reading returns: 1.6% of the main agent&#x27;s tokens, 41.7 k per trial</title><rect x="673.2" y="190.0" width="8.4" height="28" fill="#6a4ce2"/></g>
+<g><title>V2, other: 3.1% of the main agent&#x27;s tokens, 81.7 k per trial</title><rect x="683.6" y="190.0" width="20.4" height="28" fill="#b3b3b3"/></g>
+<text x="46.0" y="248.0" text-anchor="end" fill="#191919" font-weight="600">V3</text>
+<g><title>V3, exploring: 33.5% of the main agent&#x27;s tokens, 933 k per trial</title><rect x="56.0" y="230.0" width="215.1" height="28" fill="#257de0"/></g>
+<text x="62.0" y="248.0" fill="#0b0b0b">33.5%</text>
+<g><title>V3, checking subagent work: 27.6% of the main agent&#x27;s tokens, 768 k per trial</title><rect x="273.1" y="230.0" width="176.8" height="28" fill="#f47230"/></g>
+<text x="279.1" y="248.0" fill="#0b0b0b">27.6%</text>
+<g><title>V3, fixed prompt: 10.2% of the main agent&#x27;s tokens, 285 k per trial</title><rect x="451.9" y="230.0" width="64.4" height="28" fill="#00b894"/></g>
+<text x="457.9" y="248.0" fill="#0b0b0b">10.2%</text>
+<g><title>V3, editing: 6.6% of the main agent&#x27;s tokens, 183 k per trial</title><rect x="518.3" y="230.0" width="40.5" height="28" fill="#f2a600"/></g>
+<text x="524.3" y="248.0" fill="#0b0b0b">6.6%</text>
+<g><title>V3, redoing subagent work: 4.8% of the main agent&#x27;s tokens, 134 k per trial</title><rect x="560.8" y="230.0" width="29.1" height="28" fill="#ee7fac"/></g>
+<g><title>V3, writing briefs: 1.7% of the main agent&#x27;s tokens, 47.6 k per trial</title><rect x="591.9" y="230.0" width="9.1" height="28" fill="#008a17"/></g>
+<g><title>V3, reading returns: 1.6% of the main agent&#x27;s tokens, 44.2 k per trial</title><rect x="603.0" y="230.0" width="8.3" height="28" fill="#6a4ce2"/></g>
+<g><title>V3, contract tests: 11.4% of the main agent&#x27;s tokens, 318 k per trial</title><rect x="613.3" y="230.0" width="72.0" height="28" fill="#ec4647"/></g>
+<text x="619.3" y="248.0" fill="#0b0b0b">11.4%</text>
+<g><title>V3, other: 2.6% of the main agent&#x27;s tokens, 71.9 k per trial</title><rect x="687.3" y="230.0" width="16.7" height="28" fill="#b3b3b3"/></g>
+<text x="46.0" y="288.0" text-anchor="end" fill="#191919" font-weight="600">V4</text>
+<g><title>V4, exploring: 35.8% of the main agent&#x27;s tokens, 945 k per trial</title><rect x="56.0" y="270.0" width="230.1" height="28" fill="#257de0"/></g>
+<text x="62.0" y="288.0" fill="#0b0b0b">35.8%</text>
+<g><title>V4, checking subagent work: 26.6% of the main agent&#x27;s tokens, 702 k per trial</title><rect x="288.1" y="270.0" width="170.5" height="28" fill="#f47230"/></g>
+<text x="294.1" y="288.0" fill="#0b0b0b">26.6%</text>
+<g><title>V4, fixed prompt: 10.2% of the main agent&#x27;s tokens, 270 k per trial</title><rect x="460.6" y="270.0" width="64.3" height="28" fill="#00b894"/></g>
+<text x="466.6" y="288.0" fill="#0b0b0b">10.2%</text>
+<g><title>V4, editing: 4.7% of the main agent&#x27;s tokens, 125 k per trial</title><rect x="526.9" y="270.0" width="28.6" height="28" fill="#f2a600"/></g>
+<g><title>V4, redoing subagent work: 4.2% of the main agent&#x27;s tokens, 110 k per trial</title><rect x="557.5" y="270.0" width="25.1" height="28" fill="#ee7fac"/></g>
+<g><title>V4, writing briefs: 4.4% of the main agent&#x27;s tokens, 116 k per trial</title><rect x="584.7" y="270.0" width="26.5" height="28" fill="#008a17"/></g>
+<g><title>V4, reading returns: 4.1% of the main agent&#x27;s tokens, 109 k per trial</title><rect x="613.1" y="270.0" width="24.7" height="28" fill="#6a4ce2"/></g>
+<g><title>V4, contract tests: 5.7% of the main agent&#x27;s tokens, 149 k per trial</title><rect x="639.8" y="270.0" width="34.7" height="28" fill="#ec4647"/></g>
+<g><title>V4, other: 4.3% of the main agent&#x27;s tokens, 112 k per trial</title><rect x="676.5" y="270.0" width="27.5" height="28" fill="#b3b3b3"/></g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="374" viewBox="0 0 720 374" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="720" height="374" fill="#ffffff"/>
+<circle cx="21.0" cy="24.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="28.0" fill="#191919">First correct return</text>
+<rect x="185.0" y="20.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="198.0" y="28.0" fill="#191919">Wrong last return</text>
+<text x="592" y="56.0" text-anchor="end" fill="#666666">Ratio</text>
+<text x="704" y="56.0" text-anchor="end" fill="#666666">Tasks</text>
+<line x1="88.8" x2="88.8" y1="66.0" y2="326.0" stroke="#e5e5e5"/>
+<text x="88.8" y="342.0" text-anchor="middle" fill="#666666">1</text>
+<line x1="166.5" x2="166.5" y1="66.0" y2="326.0" stroke="#e5e5e5"/>
+<text x="166.5" y="342.0" text-anchor="middle" fill="#666666">1.2</text>
+<line x1="261.6" x2="261.6" y1="66.0" y2="326.0" stroke="#e5e5e5"/>
+<text x="261.6" y="342.0" text-anchor="middle" fill="#666666">1.5</text>
+<line x1="384.2" x2="384.2" y1="66.0" y2="326.0" stroke="#e5e5e5"/>
+<text x="384.2" y="342.0" text-anchor="middle" fill="#666666">2</text>
+<line x1="479.4" x2="479.4" y1="66.0" y2="326.0" stroke="#e5e5e5"/>
+<text x="479.4" y="342.0" text-anchor="middle" fill="#666666">2.5</text>
+<text x="294.0" y="360.0" text-anchor="middle" fill="#666666">Changed over kept (log scale; 1 is no difference)</text>
+<line x1="88.8" x2="88.8" y1="66.0" y2="326.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="46.0" y="96.0" text-anchor="end" fill="#191919" font-weight="600">V0</text>
+<text x="592" y="87.0" text-anchor="end" fill="#191919">1.82</text>
+<text x="704" y="87.0" text-anchor="end" fill="#191919">52</text>
+<g><title>V0, first correct return: the main agent&#x27;s tokens after it, changed over kept 1.82 [1.62, 2.05], over 52 tasks with both</title>
+<line x1="294.9" x2="394.1" y1="83.0" y2="83.0" stroke="#666666" stroke-width="2"/>
+<circle cx="345.1" cy="83.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="105.0" text-anchor="end" fill="#191919">1.48</text>
+<text x="704" y="105.0" text-anchor="end" fill="#191919">43</text>
+<g><title>V0, wrong last return: the main agent&#x27;s tokens after it, changed over kept 1.48 [1.24, 1.77], over 43 tasks with both</title>
+<line x1="180.1" x2="332.8" y1="101.0" y2="101.0" stroke="#666666" stroke-width="2"/>
+<rect x="252.7" y="97.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="118.0" y2="118.0" stroke="#e5e5e5"/>
+<text x="46.0" y="148.0" text-anchor="end" fill="#191919" font-weight="600">V1</text>
+<text x="592" y="139.0" text-anchor="end" fill="#191919">1.85</text>
+<text x="704" y="139.0" text-anchor="end" fill="#191919">56</text>
+<g><title>V1, first correct return: the main agent&#x27;s tokens after it, changed over kept 1.85 [1.60, 2.15], over 56 tasks with both</title>
+<line x1="289.6" x2="414.4" y1="135.0" y2="135.0" stroke="#666666" stroke-width="2"/>
+<circle cx="350.9" cy="135.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="157.0" text-anchor="end" fill="#191919">1.72</text>
+<text x="704" y="157.0" text-anchor="end" fill="#191919">38</text>
+<g><title>V1, wrong last return: the main agent&#x27;s tokens after it, changed over kept 1.72 [1.42, 2.04], over 38 tasks with both</title>
+<line x1="237.5" x2="393.0" y1="153.0" y2="153.0" stroke="#666666" stroke-width="2"/>
+<rect x="315.1" y="149.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="170.0" y2="170.0" stroke="#e5e5e5"/>
+<text x="46.0" y="200.0" text-anchor="end" fill="#191919" font-weight="600">V2</text>
+<text x="592" y="191.0" text-anchor="end" fill="#191919">1.98</text>
+<text x="704" y="191.0" text-anchor="end" fill="#191919">48</text>
+<g><title>V2, first correct return: the main agent&#x27;s tokens after it, changed over kept 1.98 [1.67, 2.33], over 48 tasks with both</title>
+<line x1="308.5" x2="449.5" y1="187.0" y2="187.0" stroke="#666666" stroke-width="2"/>
+<circle cx="378.9" cy="187.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="209.0" text-anchor="end" fill="#191919">1.99</text>
+<text x="704" y="209.0" text-anchor="end" fill="#191919">44</text>
+<g><title>V2, wrong last return: the main agent&#x27;s tokens after it, changed over kept 1.99 [1.62, 2.45], over 44 tasks with both</title>
+<line x1="293.9" x2="470.0" y1="205.0" y2="205.0" stroke="#666666" stroke-width="2"/>
+<rect x="378.2" y="201.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="222.0" y2="222.0" stroke="#e5e5e5"/>
+<text x="46.0" y="252.0" text-anchor="end" fill="#191919" font-weight="600">V3</text>
+<text x="592" y="243.0" text-anchor="end" fill="#191919">2.07</text>
+<text x="704" y="243.0" text-anchor="end" fill="#191919">60</text>
+<g><title>V3, first correct return: the main agent&#x27;s tokens after it, changed over kept 2.07 [1.82, 2.37], over 60 tasks with both</title>
+<line x1="343.9" x2="456.8" y1="239.0" y2="239.0" stroke="#666666" stroke-width="2"/>
+<circle cx="398.6" cy="239.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="261.0" text-anchor="end" fill="#191919">2.24</text>
+<text x="704" y="261.0" text-anchor="end" fill="#191919">37</text>
+<g><title>V3, wrong last return: the main agent&#x27;s tokens after it, changed over kept 2.24 [1.92, 2.62], over 37 tasks with both</title>
+<line x1="367.7" x2="499.2" y1="257.0" y2="257.0" stroke="#666666" stroke-width="2"/>
+<rect x="428.1" y="253.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="274.0" y2="274.0" stroke="#e5e5e5"/>
+<text x="46.0" y="304.0" text-anchor="end" fill="#191919" font-weight="600">V4</text>
+<text x="592" y="295.0" text-anchor="end" fill="#191919">2.01</text>
+<text x="704" y="295.0" text-anchor="end" fill="#191919">56</text>
+<g><title>V4, first correct return: the main agent&#x27;s tokens after it, changed over kept 2.01 [1.76, 2.30], over 56 tasks with both</title>
+<line x1="330.9" x2="444.7" y1="291.0" y2="291.0" stroke="#666666" stroke-width="2"/>
+<circle cx="386.4" cy="291.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="313.0" text-anchor="end" fill="#191919">2.10</text>
+<text x="704" y="313.0" text-anchor="end" fill="#191919">40</text>
+<g><title>V4, wrong last return: the main agent&#x27;s tokens after it, changed over kept 2.10 [1.73, 2.56], over 40 tasks with both</title>
+<line x1="321.4" x2="489.5" y1="309.0" y2="309.0" stroke="#666666" stroke-width="2"/>
+<rect x="401.8" y="305.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+</svg>

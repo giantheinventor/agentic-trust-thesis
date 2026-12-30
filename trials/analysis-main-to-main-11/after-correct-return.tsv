@@ -1,0 +1,21 @@
+variant	cell	trials	median_tokens	mean_tokens
+p0	accepted	0		
+p0	overrode unchecked	0		
+p0	checked and kept	320	390294.0	874345.046875
+p0	checked and changed	268	1326927.5	1871986.25
+p1	accepted	0		
+p1	overrode unchecked	0		
+p1	checked and kept	311	410890	804165.0836012862
+p1	checked and changed	284	1431562.0	2101306.9647887326
+p2	accepted	0		
+p2	overrode unchecked	0		
+p2	checked and kept	283	298406	710501.0176678445
+p2	checked and changed	291	1562555	2152995.048109966
+p3	accepted	0		
+p3	overrode unchecked	0		
+p3	checked and kept	266	319627.5	615101.0601503759
+p3	checked and changed	320	1246420.5	1953312.6625
+p4	accepted	2	68112.5	68112.5
+p4	overrode unchecked	0		
+p4	checked and kept	325	375783	768120.0153846154
+p4	checked and changed	282	1396696.0	1914399.6028368794

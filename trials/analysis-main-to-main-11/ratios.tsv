@@ -1,0 +1,52 @@
+check	comparison	measure	tasks	left_out	left_out_why	removed	estimate	low	high	p	p_holm	p_wilcoxon	p_wilcoxon_holm	noise
+main	P0 vs B	compute_pflop	91	0		0	1.1299697661173655	1.0944193963920532	1.1651475336757526					
+main	P0 vs B	frontier_total: ratio of totals	91	0		0	0.7462869825207891	0.7050899337139402	0.7906394877722664					
+main	P0 vs B	frontier_total per resolved task	91	0		0	0.7390061339108301	0.6913071192918148	0.7907306394924873					
+main	P1 vs P0	compute_pflop	91	0		0	1.004362219381976	0.9802400471488453	1.0298456980850892					indistinguishable from run-to-run noise
+main	P1 vs P0	setup_tokens	91	0		0	0.9885673592780208	0.9530428037390123	1.0247696432165037					indistinguishable from run-to-run noise
+main	P1 vs P0	frontier_total: ratio of totals	91	0		0	1.0182201683123469	0.9629091605947836	1.0751080104114072					indistinguishable from run-to-run noise
+main	P1 vs P0	subagent_total: ratio of totals	91	0		0	1.0347259529820914	0.9394160513707179	1.1405723918036441					indistinguishable from run-to-run noise
+main	P1 vs P0	frontier_total per resolved task	91	0		0	1.019878507348686	0.957522371164494	1.0852190034701692					indistinguishable from run-to-run noise
+main	P1 vs P0	brief_tokens per handover, averaged per task	91	0		0	1.045772422630902	1.013689116273044	1.081277524261163					
+main	P1 vs P0	return_tokens per handover, averaged per task	91	0		0	1.0131677858176924	0.9807316819188852	1.0475150683226524					indistinguishable from run-to-run noise
+main	P1 vs P0	wait_ms per handover, averaged per task	91	0		0	1.0793591862817369	1.0116761314319165	1.158158648695026					
+main	P1 vs P0	wait_net_ms per handover, averaged per task	91	0		0	1.0816997191055804	1.0149382804645695	1.1608727016624834					
+main	P2 vs P0	compute_pflop	91	0		0	1.0272058361516114	1.0001464932077684	1.05638110232999					
+main	P2 vs P0	setup_tokens	91	0		0	0.9993467226358966	0.9574360503722515	1.04282133598999					indistinguishable from run-to-run noise
+main	P2 vs P0	frontier_total: ratio of totals	91	0		0	1.014219978438716	0.9512907903082705	1.0799537477864118					indistinguishable from run-to-run noise
+main	P2 vs P0	subagent_total: ratio of totals	91	0		0	2.0924083116060195	1.7848128124573286	2.4813800421465864					
+main	P2 vs P0	frontier_total per resolved task	91	0		0	1.0258968531904775	0.9493482890660627	1.1038662784738948					indistinguishable from run-to-run noise
+main	P2 vs P0	brief_tokens per handover, averaged per task	91	0		0	1.064017175578592	1.0311015846187968	1.1006813045863664					
+main	P2 vs P0	return_tokens per handover, averaged per task	91	0		0	1.1050021029189732	1.060062348987804	1.151697718555286					
+main	P2 vs P0	wait_ms per handover, averaged per task	91	0		0	1.5591485720601974	1.4617307355399551	1.6681075266761318					
+main	P2 vs P0	wait_net_ms per handover, averaged per task	91	0		0	1.5626846240195056	1.4658265473879595	1.6693256583654097					
+main	P3 vs P2	compute_pflop	91	0		0	1.0395229167509994	1.009045143490029	1.070463228639029					
+main	P3 vs P2	setup_tokens	91	0		0	1.3112110793219556	1.237792885956215	1.3924616779067553					
+main	P3 vs P2	frontier_total: ratio of totals	91	0		0	1.0713938827964185	1.001554985324013	1.1450237404224208					
+main	P3 vs P2	subagent_total: ratio of totals	91	0		0	1.1410198914995853	0.9336109162881483	1.3905687785221716					indistinguishable from run-to-run noise
+main	P3 vs P2	frontier_total per resolved task	91	0		0	1.0678811159675778	0.9963462559237405	1.1491934803944384					indistinguishable from run-to-run noise
+main	P3 vs P2	brief_tokens per handover, averaged per task	91	0		0	0.8664425400156887	0.845362354343443	0.8890603038671147					
+main	P3 vs P2	return_tokens per handover, averaged per task	91	0		0	0.9226873374848894	0.8942649434369827	0.95186755620871					
+main	P3 vs P2	wait_ms per handover, averaged per task	91	0		0	1.0837193199618862	1.0004843144437154	1.173704872263276					
+main	P3 vs P2	wait_net_ms per handover, averaged per task	91	0		0	1.0837225964355186	1.002047495920372	1.1754950933518926					
+main	P4 vs P3	compute_pflop	91	0		0	1.2515181683958205	1.2153426845047286	1.2894856894877398					
+main	P4 vs P3	setup_tokens	91	0		0	0.9285979789646018	0.8865028132561029	0.972250051018446					
+main	P4 vs P3	frontier_total: ratio of totals	91	0		0	0.9482029575332521	0.9018844575638485	1.0000581036187397					indistinguishable from run-to-run noise
+main	P4 vs P3	subagent_total: ratio of totals	91	0		0	1.7800220688574482	1.5505007425586883	2.057622192186299					
+main	P4 vs P3	frontier_total per resolved task	91	0		0	0.9344164848065973	0.8808119559504959	0.9960989180335803					
+main	P4 vs P3	brief_tokens per handover, averaged per task	91	0		0	0.9531955662715549	0.9251636560506574	0.9815018274618549					
+main	P4 vs P3	return_tokens per handover, averaged per task	91	0		0	0.9803577974564317	0.9518005789670461	1.0108606560109268					indistinguishable from run-to-run noise
+main	P4 vs P3	wait_ms per handover, averaged per task	91	0		0	0.7678737935635557	0.714032360242807	0.825159489662125					
+main	P4 vs P3	wait_net_ms per handover, averaged per task	91	0		0	0.7678397726849387	0.7143241595186569	0.8267093913978142					
+main	P1 vs B	compute_pflop	91	0		0	1.1348989421321694	1.0957553777334517	1.1763018396800218					
+main	P1 vs B	frontier_total: ratio of totals	91	0		0	0.7598844569516313	0.7067347989525098	0.8199386224729223					
+main	P1 vs B	frontier_total per resolved task	91	0		0	0.7536964727745007	0.696149394107963	0.8182923929237766					
+main	P2 vs B	compute_pflop	91	0		0	1.1607115384306292	1.1221931550793338	1.2005793060114638					
+main	P2 vs B	frontier_total: ratio of totals	91	0		0	0.7568991673213291	0.7039857288290818	0.8144153596583262					
+main	P2 vs B	frontier_total per resolved task	91	0		0	0.7581440672675813	0.696196145195227	0.8236937867040052					
+main	P3 vs B	compute_pflop	91	0		0	1.2065862439359474	1.1647926561650817	1.2501630988888008					
+main	P3 vs B	frontier_total: ratio of totals	91	0		0	0.8109371377617749	0.7679003973280278	0.8560645571006001					
+main	P3 vs B	frontier_total per resolved task	91	0		0	0.8096077326179033	0.7589156176769468	0.8643199335404601					
+main	P4 vs B	compute_pflop	91	0		0	1.5100646060223097	1.4458381623557826	1.577081309083863					
+main	P4 vs B	frontier_total: ratio of totals	91	0		0	0.7689329923992653	0.7229582796359865	0.8181213027157916					
+main	P4 vs B	frontier_total per resolved task	91	0		0	0.7565108115850607	0.7039507621203541	0.8140142120227422					

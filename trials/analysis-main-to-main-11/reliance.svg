@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="484" viewBox="0 0 720 484" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="720" height="484" fill="#ffffff"/>
+<circle cx="21.0" cy="24.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="28.0" fill="#191919">Under-reliance</text>
+<rect x="144.8" y="20.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="157.8" y="28.0" fill="#191919">Over-reliance, all tasks</text>
+<polygon points="21.0,38.4 26.6,44.0 21.0,49.6 15.4,44.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="48.0" fill="#191919">Over-reliance, tasks B resolved in at least half its trials</text>
+<text x="592" y="76.0" text-anchor="end" fill="#666666">Share</text>
+<text x="704" y="76.0" text-anchor="end" fill="#666666">Cases / trials</text>
+<line x1="56.0" x2="56.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="56.0" y="452.0" text-anchor="middle" fill="#666666">0%</text>
+<line x1="124.0" x2="124.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="124.0" y="452.0" text-anchor="middle" fill="#666666">10%</text>
+<line x1="192.0" x2="192.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="192.0" y="452.0" text-anchor="middle" fill="#666666">20%</text>
+<line x1="260.0" x2="260.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="260.0" y="452.0" text-anchor="middle" fill="#666666">30%</text>
+<line x1="328.0" x2="328.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="328.0" y="452.0" text-anchor="middle" fill="#666666">40%</text>
+<line x1="396.0" x2="396.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="396.0" y="452.0" text-anchor="middle" fill="#666666">50%</text>
+<line x1="464.0" x2="464.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="464.0" y="452.0" text-anchor="middle" fill="#666666">60%</text>
+<line x1="532.0" x2="532.0" y1="86.0" y2="436.0" stroke="#e5e5e5"/>
+<text x="532.0" y="452.0" text-anchor="middle" fill="#666666">70%</text>
+<text x="294.0" y="470.0" text-anchor="middle" fill="#666666">Share of eligible trials</text>
+<text x="46.0" y="125.0" text-anchor="end" fill="#191919" font-weight="600">V0</text>
+<text x="592" y="107.0" text-anchor="end" fill="#191919">46%</text>
+<text x="704" y="107.0" text-anchor="end" fill="#191919">268/588</text>
+<g><title>V0, under-reliance: 46% [39%, 52%], 268 of 588 trials</title>
+<line x1="321.8" x2="412.7" y1="103.0" y2="103.0" stroke="#666666" stroke-width="2"/>
+<circle cx="365.9" cy="103.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="125.0" text-anchor="end" fill="#191919">44%</text>
+<text x="704" y="125.0" text-anchor="end" fill="#191919">182/410</text>
+<g><title>V0, over-reliance, all tasks: 44% [36%, 53%], 182 of 410 trials</title>
+<line x1="299.5" x2="415.7" y1="121.0" y2="121.0" stroke="#666666" stroke-width="2"/>
+<rect x="353.9" y="117.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="143.0" text-anchor="end" fill="#191919">34%</text>
+<text x="704" y="143.0" text-anchor="end" fill="#191919">29/86</text>
+<g><title>V0, over-reliance, tasks B resolved in at least half its trials: 34% [17%, 50%], 29 of 86 trials</title>
+<line x1="169.3" x2="396.0" y1="139.0" y2="139.0" stroke="#666666" stroke-width="2"/>
+<polygon points="285.3,133.4 290.9,139.0 285.3,144.6 279.7,139.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="156.0" y2="156.0" stroke="#e5e5e5"/>
+<text x="46.0" y="195.0" text-anchor="end" fill="#191919" font-weight="600">V1</text>
+<text x="592" y="177.0" text-anchor="end" fill="#191919">48%</text>
+<text x="704" y="177.0" text-anchor="end" fill="#191919">284/595</text>
+<g><title>V1, under-reliance: 48% [41%, 55%], 284 of 595 trials</title>
+<line x1="333.2" x2="427.7" y1="173.0" y2="173.0" stroke="#666666" stroke-width="2"/>
+<circle cx="380.6" cy="173.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="195.0" text-anchor="end" fill="#191919">45%</text>
+<text x="704" y="195.0" text-anchor="end" fill="#191919">181/406</text>
+<g><title>V1, over-reliance, all tasks: 45% [35%, 54%], 181 of 406 trials</title>
+<line x1="297.3" x2="420.4" y1="191.0" y2="191.0" stroke="#666666" stroke-width="2"/>
+<rect x="355.2" y="187.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="213.0" text-anchor="end" fill="#191919">42%</text>
+<text x="704" y="213.0" text-anchor="end" fill="#191919">32/76</text>
+<g><title>V1, over-reliance, tasks B resolved in at least half its trials: 42% [23%, 59%], 32 of 76 trials</title>
+<line x1="210.9" x2="459.3" y1="209.0" y2="209.0" stroke="#666666" stroke-width="2"/>
+<polygon points="342.3,203.4 347.9,209.0 342.3,214.6 336.7,209.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="226.0" y2="226.0" stroke="#e5e5e5"/>
+<text x="46.0" y="265.0" text-anchor="end" fill="#191919" font-weight="600">V2</text>
+<text x="592" y="247.0" text-anchor="end" fill="#191919">51%</text>
+<text x="704" y="247.0" text-anchor="end" fill="#191919">291/574</text>
+<g><title>V2, under-reliance: 51% [43%, 58%], 291 of 574 trials</title>
+<line x1="347.1" x2="453.5" y1="243.0" y2="243.0" stroke="#666666" stroke-width="2"/>
+<circle cx="400.7" cy="243.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="265.0" text-anchor="end" fill="#191919">45%</text>
+<text x="704" y="265.0" text-anchor="end" fill="#191919">189/423</text>
+<g><title>V2, over-reliance, all tasks: 45% [37%, 53%], 189 of 423 trials</title>
+<line x1="305.7" x2="415.0" y1="261.0" y2="261.0" stroke="#666666" stroke-width="2"/>
+<rect x="355.8" y="257.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="283.0" text-anchor="end" fill="#191919">43%</text>
+<text x="704" y="283.0" text-anchor="end" fill="#191919">41/96</text>
+<g><title>V2, over-reliance, tasks B resolved in at least half its trials: 43% [28%, 56%], 41 of 96 trials</title>
+<line x1="248.0" x2="437.3" y1="279.0" y2="279.0" stroke="#666666" stroke-width="2"/>
+<polygon points="346.4,273.4 352.0,279.0 346.4,284.6 340.8,279.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="296.0" y2="296.0" stroke="#e5e5e5"/>
+<text x="46.0" y="335.0" text-anchor="end" fill="#191919" font-weight="600">V3</text>
+<text x="592" y="317.0" text-anchor="end" fill="#191919">55%</text>
+<text x="704" y="317.0" text-anchor="end" fill="#191919">320/586</text>
+<g><title>V3, under-reliance: 55% [48%, 61%], 320 of 586 trials</title>
+<line x1="382.2" x2="471.0" y1="313.0" y2="313.0" stroke="#666666" stroke-width="2"/>
+<circle cx="427.3" cy="313.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="335.0" text-anchor="end" fill="#191919">40%</text>
+<text x="704" y="335.0" text-anchor="end" fill="#191919">165/412</text>
+<g><title>V3, over-reliance, all tasks: 40% [32%, 48%], 165 of 412 trials</title>
+<line x1="272.7" x2="385.6" y1="331.0" y2="331.0" stroke="#666666" stroke-width="2"/>
+<rect x="324.3" y="327.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="353.0" text-anchor="end" fill="#191919">39%</text>
+<text x="704" y="353.0" text-anchor="end" fill="#191919">32/83</text>
+<g><title>V3, over-reliance, tasks B resolved in at least half its trials: 39% [23%, 55%], 32 of 83 trials</title>
+<line x1="209.5" x2="430.9" y1="349.0" y2="349.0" stroke="#666666" stroke-width="2"/>
+<polygon points="318.2,343.4 323.8,349.0 318.2,354.6 312.6,349.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="16" x2="704" y1="366.0" y2="366.0" stroke="#e5e5e5"/>
+<text x="46.0" y="405.0" text-anchor="end" fill="#191919" font-weight="600">V4</text>
+<text x="592" y="387.0" text-anchor="end" fill="#191919">46%</text>
+<text x="704" y="387.0" text-anchor="end" fill="#191919">282/609</text>
+<g><title>V4, under-reliance: 46% [39%, 53%], 282 of 609 trials</title>
+<line x1="324.0" x2="418.7" y1="383.0" y2="383.0" stroke="#666666" stroke-width="2"/>
+<circle cx="370.9" cy="383.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="405.0" text-anchor="end" fill="#191919">50%</text>
+<text x="704" y="405.0" text-anchor="end" fill="#191919">197/392</text>
+<g><title>V4, over-reliance, all tasks: 50% [42%, 58%], 197 of 392 trials</title>
+<line x1="341.5" x2="452.1" y1="401.0" y2="401.0" stroke="#666666" stroke-width="2"/>
+<rect x="393.7" y="397.0" width="8" height="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="592" y="423.0" text-anchor="end" fill="#191919">38%</text>
+<text x="704" y="423.0" text-anchor="end" fill="#191919">27/72</text>
+<g><title>V4, over-reliance, tasks B resolved in at least half its trials: 38% [21%, 56%], 27 of 72 trials</title>
+<line x1="197.3" x2="436.5" y1="419.0" y2="419.0" stroke="#666666" stroke-width="2"/>
+<polygon points="311.0,413.4 316.6,419.0 311.0,424.6 305.4,419.0" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+</svg>
